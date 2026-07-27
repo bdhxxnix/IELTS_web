@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "[BRAND_NAME] - 雅思冲刺诊断与个性化辅导平台",
+    template: "%s | [BRAND_NAME]",
+  },
+  description:
+    "面向已有雅思基础、目标6.5-7.5分的中国考生。通过免费冲刺诊断、专业作文精批和一对一教师指导，帮你找到真正的卡分点，制定可执行的冲刺计划。",
+  keywords: [
+    "雅思",
+    "IELTS",
+    "雅思备考",
+    "雅思写作",
+    "雅思口语",
+    "作文批改",
+    "口语模考",
+    "一对一雅思",
+    "雅思诊断",
+  ],
+  openGraph: {
+    title: "[BRAND_NAME] - 雅思冲刺诊断平台",
+    description: "找到真正的卡分点，制定可执行的冲刺计划",
+    type: "website",
+    locale: "zh_CN",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="zh-CN">
+      <head>
+        {/* Fonts loaded at runtime via CDN — avoids build-time network dependency */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="antialiased">{children}</body>
+    </html>
+  );
+}
