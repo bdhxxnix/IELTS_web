@@ -85,7 +85,7 @@ export function SampleCard({
           <img
             src={imageUrl}
             alt={imageAlt}
-            className="w-full rounded-lg border border-slate-100"
+            className="mx-auto max-w-lg w-full rounded-lg border border-slate-100"
           />
           <p className="mt-2 text-xs text-slate-400">
             来源：{source}
