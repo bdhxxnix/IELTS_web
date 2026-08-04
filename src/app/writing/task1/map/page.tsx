@@ -6,7 +6,7 @@ import { CaretLeft, Lightbulb, MapTrifold } from "@phosphor-icons/react/dist/ssr
 
 export const metadata: Metadata = {
   title: "地图 Map — Task 1",
-  description: "IELTS Task 1 地图完整指南 — 官方范文、空间描述、变化对比。含 IDP 官方范文。",
+  description: "IELTS Task 1 地图完整指南 — Cambridge IELTS 12 官方 Band 9 范文（Islip 镇中心发展），含方位与变化表达。",
 };
 
 export default function MapPage() {
@@ -19,62 +19,64 @@ export default function MapPage() {
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600"><MapTrifold size={22} weight="duotone" /></div>
         <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">地图 Map</h1>
       </div>
-      <p className="text-sm text-slate-500 text-chinese">核心能力：方位表达、变化描述（过去 vs 现在）、区域对区域的组织方式。</p>
+      <p className="text-sm text-slate-500 text-chinese">核心能力：方位表达、变化描述（现在 vs 规划）、区域对区域的组织方式。</p>
 
-      {/* ===== IDP SAMPLE ===== */}
+      {/* ===== Cambridge IELTS 12 Islip SAMPLE ===== */}
       <section className="mt-10">
-        <h2 className="text-xl font-semibold text-slate-900 mb-4">官方范文 — Trentville 镇中心变迁 1966 vs 2016 (IDP)</h2>
+        <h2 className="text-xl font-semibold text-slate-900 mb-4">Cambridge IELTS 12 官方范文 — Islip 镇中心发展规划 (Band 9)</h2>
         <SampleCard
-          band="Official Sample"
-          bandLevel={8}
-          source="IDP IELTS India"
-          sourceUrl="https://ieltsidpindia.com/prepare/ielts-academic-writing-task-1"
-          prompt="The two maps below show the town centre of Trentville in 1966 and 2016.
+          band="Band 9"
+          bandLevel={9}
+          source="Cambridge IELTS 12 Test 6 (via ieltsmaterial.com)"
+          sourceUrl="https://ieltsmaterial.com/map-of-the-centre-of-a-small-town-before-and-after-ielts-writing-task-1/"
+          prompt="The maps below show the centre of a small town called Islip as it is now, and the plans for its development.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          imageUrl="/images/writing/task1/map-trentville.png"
-          imageAlt="Two maps showing Trentville town centre in 1966 and 2016"
-          examinerNote="这篇范文展现了地图题的关键组织技巧：按区域（而非按时间）分组——北区变化、中区变化、南区变化。使用了过去完成时描述'之前'的状态（had been, had stood），一般过去时描述变化（was replaced, was demolished, was constructed）。"
+          examinerNote="Cambridge IELTS 12 官方地图题。核心技巧：引言转述题目 → 概述指出最重大变化（环形路 + 步行化）→ 正文1描述交通/基础设施变化 → 正文2描述商业/住宅变化。全文用将来时被动语态（will be + 过去分词）描述规划。注意 Band 9 范文如何用 'the biggest change is' 点明最重要的变化。"
         >
-          <p>
-            <strong>引言：</strong>The two maps illustrate the significant changes that took place in the town centre of Trentville between 1966 and 2016.
-          </p>
-          <p>
-            <strong>概述：</strong>Overall, the town centre underwent a dramatic transformation over the five-decade period, shifting from a cultural and religious hub to a predominantly commercial and leisure-oriented district.
-          </p>
-          <p>
-            <strong>正文 1 — 北区和中心区：</strong>In 1966, the northern part of the town centre featured a church, a theatre, and a cinema. By 2016, the cinema and church had been replaced by a subway station and a café, while the theatre had been converted into a hotel. The central amphitheatre, which in 1966 was surrounded by antique shops and cafés, was completely redeveloped into a boutique and eatery by 2016.
-          </p>
-          <p>
-            <strong>正文 2 — 南区和新增设施：</strong>The southern section also experienced considerable alteration. The library and museum that had occupied the south-west corner in 1966 were replaced by a restaurant. The gardens to the south-east were preserved but reduced in size. New additions to the 2016 map included a car park and a casino in the eastern part of the town centre, neither of which had existed fifty years earlier.
-          </p>
+          {/* Show both maps side by side */}
+          <div className="mb-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">现状 (Current)</p>
+              <img src="/images/writing/task1/map-islip-now.png" alt="Islip town centre - current layout" className="w-full rounded" />
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white p-3">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">规划 (Planned)</p>
+              <img src="/images/writing/task1/map-islip-planned.png" alt="Islip town centre - planned development" className="w-full rounded" />
+            </div>
+          </div>
+          <p className="text-xs text-slate-400 mb-4">来源：Cambridge IELTS 12 Test 6. 两张地图分别展示 Islip 镇中心现状和开发规划。</p>
+          <p><strong>引言：</strong>The maps illustrate the current layout of the centre of a small town called Islip, as well as the proposed changes that are planned for its future development.</p>
+          <p><strong>概述：</strong>Overall, the town centre will undergo a comprehensive modernization, with the most significant change being the construction of a new ring road encircling the centre and the pedestrianization of the existing main road. The development will result in a more accessible and commercially consolidated town centre.</p>
+          <p><strong>正文 1 — 交通变化：</strong>Currently, the town is bisected by a single main road running east to west, lined with shops on both sides. Under the new plan, this main road will be converted into a pedestrian-only pathway. A new oval dual carriageway will encircle the entire town centre, significantly improving traffic flow. A bus station and car park will replace the shops currently located along the northern side of the main road.</p>
+          <p><strong>正文 2 — 商业与住宅变化：</strong>The shops on the southern side of the current main road will be consolidated into a single shopping centre. Housing north of the main road will be reduced, while new residential developments will appear to the east. The school, located in the south-east, will be enlarged, likely to accommodate a growing population. The park in the south will be reduced in size to make way for new housing.</p>
         </SampleCard>
       </section>
 
       {/* Location + Change vocab */}
       <section className="mt-12">
-        <h2 className="text-xl font-semibold text-slate-900">方位 + 变化词汇（含范文例句）</h2>
+        <h2 className="text-xl font-semibold text-slate-900">方位 + 变化词汇（来自 Band 9 范文）</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Card padding="md">
             <h3 className="text-sm font-semibold text-slate-900 mb-2">方位表达</h3>
             <ul className="space-y-1.5 text-sm text-slate-600">
-              <li><strong>the northern part of</strong> — 北部</li>
-              <li><strong>the central [area]</strong> — 中心区域</li>
-              <li><strong>the south-west corner</strong> — 西南角</li>
-              <li><strong>to the south-east</strong> — 在东南部</li>
-              <li><strong>the eastern part of</strong> — 东部</li>
-              <li><strong>surrounded by</strong> — 被…包围</li>
+              <li><strong>bisected by</strong> — 被…一分为二</li>
+              <li><strong>running east to west</strong> — 东西走向</li>
+              <li><strong>lined with shops on both sides</strong> — 两侧排列着商店</li>
+              <li><strong>on the northern side of</strong> — 在北侧</li>
+              <li><strong>to the east / in the south-east</strong> — 在东部 / 东南部</li>
+              <li><strong>encircling the centre</strong> — 环绕中心</li>
             </ul>
           </Card>
           <Card padding="md">
-            <h3 className="text-sm font-semibold text-slate-900 mb-2">变化动词</h3>
+            <h3 className="text-sm font-semibold text-slate-900 mb-2">变化表达（规划 → 将来时被动）</h3>
             <ul className="space-y-1.5 text-sm text-slate-600">
-              <li><strong>had been replaced by</strong> — 已被…取代（过去完成时被动）</li>
-              <li><strong>had been converted into</strong> — 已被改造成</li>
-              <li><strong>was completely redeveloped into</strong> — 被完全重新开发为</li>
-              <li><strong>were preserved but reduced</strong> — 被保留但缩小</li>
-              <li><strong>new additions included</strong> — 新增设施包括</li>
-              <li><strong>neither of which had existed</strong> — 两者在之前都不存在</li>
+              <li><strong>will be converted into</strong> — 将被改造成</li>
+              <li><strong>will be consolidated into</strong> — 将被合并为</li>
+              <li><strong>will replace</strong> — 将取代（主动态也可用）</li>
+              <li><strong>will be reduced / enlarged</strong> — 将被缩小 / 扩大</li>
+              <li><strong>will undergo a comprehensive modernization</strong> — 将经历全面现代化</li>
+              <li><strong>the most significant change being...</strong> — 最重大的变化是…</li>
             </ul>
           </Card>
         </div>
@@ -85,14 +87,14 @@ Summarise the information by selecting and reporting the main features, and make
         <div className="flex gap-3">
           <Lightbulb size={22} weight="duotone" className="text-blue-500 flex-shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-base font-semibold text-slate-900">地图题核心结构</h3>
+            <h3 className="text-base font-semibold text-slate-900">地图题核心要点</h3>
             <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600 text-chinese">
-              <li>1. 引言 + 概述：不只说'发生了很多变化'——要点明变化的<strong>性质</strong>（如从文化宗教中心转向商业休闲区）</li>
-              <li>2. <strong>按区域分组</strong>（北区/中区/南区），不按时间分组——这样读者能形成空间印象</li>
-              <li>3. 描述'以前是什么'用<strong>过去完成时</strong>：'the cinema that had occupied this site was replaced...'</li>
-              <li>4. 描述'变成了什么'用<strong>一般过去时被动</strong>：'was replaced / was converted / was redeveloped'</li>
-              <li>5. 同时描述<strong>新增的、被移除的、保留不变的</strong>三样——不要只写新增</li>
-              <li>6. <strong>不要用 'at the top of the map'</strong>——用 'in the northern part of the town centre'</li>
+              <li>1. 引言转述 + 概述点明<strong>最重大的变化</strong>（像范文：'the most significant change being...'）</li>
+              <li>2. <strong>按主题分组</strong>（交通变化 → 商业变化 → 住宅变化），不按时间或区域罗列</li>
+              <li>3. 描述规划用<strong>将来时被动</strong>：'will be converted', 'will be replaced', 'will be enlarged'</li>
+              <li>4. 使用<strong>精确的方位词</strong>：bisected by, running east to west, encircling, on the northern side</li>
+              <li>5. 同时描述<strong>新增、移除、保留、改变</strong>的——不止关注新增</li>
+              <li>6. 不要用 'at the top of the map' ——用 'in the northern part of the town centre'</li>
             </ul>
           </div>
         </div>
