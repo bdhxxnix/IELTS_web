@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
-import { CaretLeft, Star, Lightbulb } from "@phosphor-icons/react/dist/ssr";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "讨论型 Discussion — Task 2",
@@ -82,6 +83,50 @@ Discuss both views and give your opinion."
           </div>
         </div>
       </div>
+
+      {/* Functional Phrases for Discussion Essays */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">讨论型专属短语库</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">引入观点 A</h3><ul className="space-y-1 text-sm text-slate-600"><li>Some observers contend that...</li><li>One school of thought holds that...</li><li>There are those who argue...</li><li>Proponents of [X] maintain that...</li><li>Advocates point to...</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">引入观点 B</h3><ul className="space-y-1 text-sm text-slate-600"><li>However, an opposing view contends...</li><li>On the other side of this debate...</li><li>A contrasting perspective is offered by...</li><li>Critics counter that...</li><li>Opponents of this position argue...</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">综合/给出意见</h3><ul className="space-y-1 text-sm text-slate-600"><li>Both perspectives have merit.</li><li>While neither view is without weakness...</li><li>The most balanced assessment is...</li><li>In my view, the evidence favours...</li><li>Rather than seeing these as mutually exclusive...</li></ul></Card>
+        </div>
+      </section>
+
+      {/* Grammar for Discussion */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">Task 2 通用高分语法</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { p: "While / Whereas 对比", ex: "While some argue that zoos play a vital role in preserving endangered species, others contend that keeping animals in captivity is fundamentally inhumane." },
+            { p: "There is no denying that...", ex: "There is no denying that zoos have achieved notable successes in wildlife conservation. (先承认对方观点——让后续反驳更有力)" },
+            { p: "However + 形容词 + 名词", ex: "However, the conservation argument, however valid, does not justify the conditions in which many zoo animals are kept." },
+            { p: "such... that... / so... that...", ex: "Animals are confined to cramped enclosures that bear no resemblance to their natural environments." },
+            { p: "either... or...", ex: "Zoos should either be required to meet rigorous welfare standards, or they should not be permitted to operate." },
+            { p: "Not only... but also...", ex: "Not only does this cause physical suffering, but it also inflicts psychological harm on the animals." },
+          ].map((g, i) => (
+            <ScrollReveal key={g.p} delay={i * 0.06}><Card padding="md"><p className="text-sm font-semibold text-slate-900">{g.p}</p><p className="mt-1 text-xs text-blue-600 font-mono leading-relaxed">{g.ex}</p></Card></ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Common Mistakes */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">讨论型常见错误</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { m: "用 80% 篇幅写同意的一方，另一方只用 20%", f: "对双方给予大致相等的空间。考官会扣 Task Response 分。" },
+            { m: "没有明确给出自己的意见", f: "'Discuss both views AND give your opinion'——第二部分同样重要。" },
+            { m: "意见仅在结论最后一句话出现", f: "在引言中陈述立场，在正文中发展它。让考官从头到尾知道你怎么想。" },
+            { m: "在正文1中嘲讽你不同意的一方", f: "用 'There is no denying that...' 或 'There is considerable merit in...' 开头——以最强形式呈现对方观点。" },
+            { m: "结论只是 '双方都有道理'，没有判断", f: "综合不等于骑墙。承认双方的贡献，但给出你自己的加权判断。" },
+            { m: "两个正文段互相孤立，没有交叉对比", f: "在正文2中适当参照正文1：'Unlike the pro-zoo argument discussed above, the welfare concerns are...'" },
+          ].map((c, i) => (
+            <Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

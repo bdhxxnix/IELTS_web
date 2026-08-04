@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
-import { CaretLeft, Lightbulb } from "@phosphor-icons/react/dist/ssr";
+import { Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "观点型 Opinion — Task 2",
@@ -88,6 +88,52 @@ To what extent do you agree or disagree?"
               One of the primary reasons for... is... · Another significant factor is... · The long-term consequences are already visible · is contributing to a range of...
             </p>
           </Card>
+        </div>
+      </section>
+
+      {/* Cohesion & Linking */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">衔接与过渡词库</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">递进 / 补充</h3><ul className="space-y-1 text-sm text-slate-600"><li>Furthermore, / Moreover,</li><li>In addition, / Additionally,</li><li>Not only... but also...</li><li>What is more,</li><li>This is compounded by...</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">转折 / 让步</h3><ul className="space-y-1 text-sm text-slate-600"><li>However, / Nevertheless,</li><li>That said, / Having said that,</li><li>While it is true that...</li><li>On the other hand,</li><li>Although / Even though / Despite</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">因果 / 结论</h3><ul className="space-y-1 text-sm text-slate-600"><li>As a result, / Consequently,</li><li>This has led to... / This means that...</li><li>Therefore, / Hence, / Thus,</li><li>In conclusion, / To conclude,</li><li>On balance, / All things considered,</li></ul></Card>
+        </div>
+      </section>
+
+      {/* Grammar for Task 2 */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">Task 2 高分语法模式</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { p: "条件句 (Conditionals)", t1: "If governments were to invest more in public health, rates of preventable illness would decline significantly.", t2: "Had stricter regulations been introduced earlier, the environmental damage might have been mitigated." },
+            { p: "让步从句 (Concessive Clauses)", t1: "While technology has brought undeniable benefits, its impact on social interaction remains a cause for concern.", t2: "Much as I sympathise with this view, the evidence does not support its conclusions." },
+            { p: "强调句 (Cleft Sentences)", t1: "It is the government that bears the primary responsibility for addressing this issue.", t2: "What is often overlooked is the long-term cost of inaction." },
+            { p: "模糊限制 (Hedging)", t1: "It could be argued that the benefits of globalisation have not been evenly distributed.", t2: "This would seem to suggest that a different approach is warranted." },
+            { p: "名词化 (Nominalisation)", t1: "The implementation of stricter regulations → Stricter regulations were implemented.", t2: "The deterioration of public health is a growing concern. → Public health has deteriorated, which concerns many." },
+            { p: "倒装 (Inversion)", t1: "Not only does this policy affect the economy, but it also shapes social behaviour.", t2: "Only by addressing the root causes can we hope to solve this problem." },
+          ].map((g, i) => (
+            <ScrollReveal key={g.p} delay={i * 0.06}>
+              <Card padding="md"><p className="text-sm font-semibold text-slate-900">{g.p}</p><p className="mt-1 text-xs text-blue-600 font-mono leading-relaxed">{g.t1}</p><p className="mt-0.5 text-xs text-blue-400 font-mono leading-relaxed">{g.t2}</p></Card>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Common Mistakes */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-slate-900">观点型作文常见错误</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            { m: "完全骑墙：'It depends on the situation' 无明确立场", f: "可以精细化，但必须有立场。'I largely agree, but...' 是有效的。" },
+            { m: "论点没有支撑，只说 '我觉得这是对的'", f: "每个论点都要有解释（为什么）+ 例子（例如什么）。PEEL 结构。" },
+            { m: "全文只有同意/不同意的断言，无让步", f: "即使完全同意，也应在正文1简扼承认对方观点的合理性再反驳——这让论证更有说服力。" },
+            { m: "引言公式化：'In this modern era...'", f: "考官能即识别模板。用具体话题的实质背景句开场。" },
+            { m: "结论只重复引言，无新增洞察", f: "结论应加入一个新鲜的观察、建议或对未来趋势的展望。" },
+            { m: "使用过于情绪化或绝对化的语言", f: "用 hedging 语言：'This may suggest...' 而非 'This proves...'" },
+          ].map((c, i) => (
+            <Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>
+          ))}
         </div>
       </section>
     </div>
