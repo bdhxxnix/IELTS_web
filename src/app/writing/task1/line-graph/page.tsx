@@ -68,23 +68,10 @@ Summarise the information by selecting and reporting the main features, and make
           prompt="The graph shows the percentage of the population living in cities in four Asian countries — the Philippines, Malaysia, Thailand, and Indonesia — from 1970 to 2020, with projections for 2030 and 2040.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          examinerNote="这篇范文的亮点：概述不包含具体数据（Band 9 特征）、使用将来时态处理预测数据、通过比较不同国家的发展速度（而非逐一描述）来组织内容、善于使用 'is projected to' 和 'is forecast to' 等结构处理推测数据。注：原文来源未提供图表图片下载，以下范文为 IDP 官方发布的分析参考。"
+          imageUrl="/images/writing/task1/line-graph-asia-urban.png"
+          imageAlt="Line graph: urban population percentage in Philippines, Malaysia, Thailand, Indonesia, 1970-2040"
+          examinerNote="这篇范文的亮点：概述不包含具体数据（Band 9 特征）、使用将来时态处理预测数据、通过比较不同国家的发展速度（而非逐一描述）来组织内容、善于使用 'is projected to' 和 'is forecast to' 等结构处理推测数据。"
         >
-          <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50/50 p-4">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">图表数据摘要（原文未提供图表图片下载）</p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-slate-600">
-                <thead><tr className="border-b border-slate-200"><th className="text-left py-1 pr-3">年份</th><th className="text-right py-1 px-2">菲律宾</th><th className="text-right py-1 px-2">马来西亚</th><th className="text-right py-1 px-2">泰国</th><th className="text-right py-1 pl-2">印尼</th></tr></thead>
-                <tbody>
-                  <tr className="border-b border-slate-100"><td className="py-1 pr-3">1970</td><td className="text-right px-2">~31%</td><td className="text-right px-2">~30%</td><td className="text-right px-2">~19%</td><td className="text-right pl-2">~12%</td></tr>
-                  <tr className="border-b border-slate-100"><td className="py-1 pr-3">1990</td><td className="text-right px-2">~49%</td><td className="text-right px-2">~46%</td><td className="text-right px-2">~30%</td><td className="text-right pl-2">~25%</td></tr>
-                  <tr className="border-b border-slate-100"><td className="py-1 pr-3">2010</td><td className="text-right px-2">~43%</td><td className="text-right px-2">~71%</td><td className="text-right px-2">~33%</td><td className="text-right pl-2">~43%</td></tr>
-                  <tr className="border-b border-slate-100"><td className="py-1 pr-3">2020</td><td className="text-right px-2">~46%</td><td className="text-right px-2">~76%</td><td className="text-right px-2">~34%</td><td className="text-right pl-2">~53%</td></tr>
-                  <tr><td className="py-1 pr-3 font-medium">2040 预测</td><td className="text-right px-2 font-medium">~56%</td><td className="text-right px-2 font-medium">~83%</td><td className="text-right px-2 font-medium">~50%</td><td className="text-right pl-2 font-medium">~64%</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p>
             <strong>引言：</strong>The line chart presents data on the proportion of urban residents in four Asian countries — the Philippines, Malaysia, Thailand, and Indonesia — from 1970 to 2020, along with projected figures for 2030 and 2040.
           </p>
