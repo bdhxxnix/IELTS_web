@@ -32,7 +32,7 @@ export default function MapPage() {
           prompt="The two maps below show the town centre of Trentville in 1966 and 2016.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          imageUrl="https://images.ctfassets.net/unrdeg6se4ke/6wxR5gYIbr0uBjT3WWAQ5C/37db3847c8aca3c699d0b8ee882590ac/ielts_map_questions.png"
+          imageUrl="/images/writing/task1/map-trentville.png"
           imageAlt="Two maps showing Trentville town centre in 1966 and 2016"
           examinerNote="这篇范文展现了地图题的关键组织技巧：按区域（而非按时间）分组——北区变化、中区变化、南区变化。使用了过去完成时描述'之前'的状态（had been, had stood），一般过去时描述变化（was replaced, was demolished, was constructed）。"
         >

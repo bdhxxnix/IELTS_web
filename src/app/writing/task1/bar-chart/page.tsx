@@ -34,7 +34,7 @@ export default function BarChartPage() {
           prompt="The bar chart below shows [data comparing categories across a specific time period].
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          imageUrl="https://images.ctfassets.net/unrdeg6se4ke/4xsQ1TIDiYSm1lTb0hnv7f/b6fc88e19bcd7fdbf4e2e750acc83938/9.PNG"
+          imageUrl="/images/writing/task1/bar-chart-sample.png"
           imageAlt="IDP official bar chart sample question"
           examinerNote="IDP 官方柱状图范文（Band 7 水平）。注意 Band 7 与 Band 9 的差距：Band 7 覆盖了所有主要特征，但比较可能不够深入，词汇变化可能不够充分。可以此范文为参照，对照 Band 9 折线图范文中的语言复杂度来提升。"
         >

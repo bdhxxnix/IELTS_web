@@ -33,7 +33,7 @@ export default function PieChartPage() {
           prompt="The pie chart below shows the different ways people in the United Kingdom accessed international news in 2019.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          imageUrl="https://images.ctfassets.net/unrdeg6se4ke/2yfI6B6w1VgjEcVLMKANYc/66c26f57d4c14c840e5dee3552a13199/2.png"
+          imageUrl="/images/writing/task1/pie-chart-news.png"
           imageAlt="Pie chart: UK international news access methods, 2019"
           examinerNote="这篇范文展现了饼图描述的核心要素：将七种获取方式按比例分组（电视主导、互联网次之、传统媒体边缘）、使用分数和比例表达（'the largest share', 'accounted for', 'made up', 'at just'）、清晰指出了最流行与最不流行的渠道。"
         >

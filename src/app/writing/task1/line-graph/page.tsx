@@ -38,7 +38,7 @@ export default function LineGraphPage() {
           prompt="The line chart below shows the number of international students enrolled at four Australian universities (A, B, C, and D) between 2000 and 2015.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
-          imageUrl="https://images.ctfassets.net/unrdeg6se4ke/6VPX8jKIqyR6MLx8csaifw/69dc43f5e9572474125917436a01612f/line_graph_chart.png"
+          imageUrl="/images/writing/task1/line-graph-australian-unis.png"
           imageAlt="Line graph showing international student enrollment at four Australian universities, 2000-2015"
           examinerNote="这篇 Band 9 范文展现了折线图的所有关键要素：清晰的概述（所有大学均增长但速度不同）、数据分组得当（按增长速度分述各大学）、精确的数据引用、多样的趋势词汇。值得特别注意的是范文没有机械地按时间顺序描述每条线，而是围绕'增长速度'这个主线组织内容。"
         >
@@ -67,7 +67,9 @@ Summarise the information by selecting and reporting the main features, and make
           sourceUrl="https://ielts.idp.com/vietnam/about/news-and-articles/article-ielts-writing-task-1-sample-band-9/en-gb"
           prompt="The graph shows the percentage of the population living in cities in four Asian countries — the Philippines, Malaysia, Thailand, and Indonesia — from 1970 to 2020, with projections for 2030 and 2040.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+
+📊 图表数据（四条折线，X轴=1970-2040，Y轴=城市人口%）：1970年菲律宾~31%、马来西亚~30%、泰国~19%、印尼~12%。至2020年马来西亚升至~76%，印尼超越菲律宾达到~53%。2040年预测马来西亚~83%、印尼~64%、菲律宾~56%、泰国~50%。关键趋势：马来西亚始终最高；印尼从最低起点增长最大；菲律宾中期波动下降；泰国增长最缓。"
           examinerNote="这篇范文的亮点：概述不包含具体数据（Band 9 特征）、使用将来时态处理预测数据、通过比较不同国家的发展速度（而非逐一描述）来组织内容、善于使用 'is projected to' 和 'is forecast to' 等结构处理推测数据。"
         >
           <p>
