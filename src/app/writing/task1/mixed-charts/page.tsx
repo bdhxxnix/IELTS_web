@@ -33,9 +33,7 @@ export default function MixedChartsPage() {
           sourceUrl="https://ieltsliz.com/ielts-line-graph-and-bar-chart-model-answer-band-9/"
           prompt="The line graph below shows visits to and from the UK from 1979 to 1999. The bar chart shows the most popular countries visited by UK residents in 1999.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-
-单位：millions of people（百万人）"
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
           imageUrl="/images/writing/task1/mixed-charts-uk-visits.jpg"
           imageAlt="Line graph: UK visits 1979-1999 + Bar chart: top 5 countries visited by UK residents 1999"
           examinerNote="Cambridge 官方 Band 9 范文。双图整合的标准示范：引言同时覆盖两张图 → 概述提取每张图最重要的发现 → 正文1描述折线图 → 正文2描述柱状图。注意：概述中不包含具体数据（Band 9 特征），每个正文段都有具体数字支撑。"
