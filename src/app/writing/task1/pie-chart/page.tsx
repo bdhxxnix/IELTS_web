@@ -32,9 +32,7 @@ export default function PieChartPage() {
           sourceUrl="https://ielts.idp.com/nepal/about/news-and-articles/article-ielts-model-pie-chart-band-score-9"
           prompt="The pie chart below shows the percentage distribution of different types of books sold in a bookstore in a given year.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-
-图表数据：Fiction（小说）35% · Non-Fiction（非虚构）25% · Children&apos;s Books（童书）20% · Science &amp; Technology（科技）15% · Other（其他）5%"
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
           imageUrl="/images/writing/task1/pie-chart-books.png"
           imageAlt="Pie chart: book sales by category - Fiction 35%, Non-Fiction 25%, Children's 20%, Science 15%, Other 5%"
           examinerNote="IDP 官方 Band 9 范文。单张饼图的标准结构：引言转述 → 按份额从大到小描述 → 概述总结分布模式。关键技巧：用 'made up the largest segment' 而非简单说 'was the largest'；用 'accounting for' 精确表达占比；将相关联的类别合并总结（Fiction + Non-Fiction = 60% 主导市场）。"

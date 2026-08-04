@@ -31,9 +31,7 @@ export default function TablePage() {
           sourceUrl="https://ieltsidpindia.com/prepare/ielts-academic-writing-task-1"
           prompt="The table below shows General Practice (GP) appointment attendance in the United Kingdom over six days in January 2020.
 
-Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
-
-Data: Sunday 5th (5,710 appointments; 87% attended; 6% missed) · Monday 6th (1,385,000; 91%; 4%) · Tuesday 7th (1,174,000; 90%; 5%) · Wednesday 8th (1,218,000; 91%; 4%) · Thursday 9th (1,208,000; 91%; 3%) · Friday 10th (1,173,000; 91%; 5%)"
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
           examinerNote="这篇表格范文的核心技巧：没有逐日描述每个数据，而是提取了三个关键模式——预约量在周中激增、出席率相对稳定、缺席率保持在低个位数——并用具体数据作为支撑。这是从'数据报告'到'数据分析'的提升。"
         >
           <p>
