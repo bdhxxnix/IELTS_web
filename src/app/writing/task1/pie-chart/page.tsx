@@ -36,34 +36,14 @@ export default function PieChartPage() {
       </section>
 
       {/* SAMPLE 2: DYNAMIC */}
-      <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900 mb-4">动态饼图范例 — 英国家庭能源消费变化 2005 vs 2022 (Band 9)</h2>
-        <SampleCard band="Band 9 · 动态" bandLevel={9} source="IELTS Training Camp" sourceUrl="https://www.ieltstrainingcamp.com/es/guides/ielts-writing-task-1-pie-chart-band-9-sample" prompt="The two pie charts below show the distribution of household energy consumption by source in the United Kingdom in 2005 and 2022.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant." examinerNote="动态双饼图示范——这是最具挑战性的题型之一。核心策略：概述指出最大的份额转移（Gas 保持主导但下降、Coal 暴跌、Renewables 飙升成为第二大来源）→ 正文1描述 2005 的分布 → 正文2描述 2022 的变化并嵌入与 2005 的对比。关键技巧：在正文2中同时使用比例语言和变化语言（surged, fell sharply, remained unchanged, increased marginally）。注意：这是 178 词的紧凑范文，考官四项全部给 9 分。">
-          <div className="mb-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-slate-200 bg-white p-4">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">2005 年能源分布</p>
-              <table className="w-full text-sm"><tbody className="divide-y divide-slate-100">
-                <tr><td className="py-1.5 text-slate-700">Gas</td><td className="py-1.5 text-right font-medium text-slate-900">35%</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Electricity (coal)</td><td className="py-1.5 text-right font-medium text-slate-900">28%</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Oil</td><td className="py-1.5 text-right font-medium text-slate-900">18%</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Electricity (nuclear)</td><td className="py-1.5 text-right font-medium text-slate-900">12%</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Renewables</td><td className="py-1.5 text-right font-medium text-slate-900">7%</td></tr>
-              </tbody></table>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-4">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">2022 年能源分布</p>
-              <table className="w-full text-sm"><tbody className="divide-y divide-slate-100">
-                <tr><td className="py-1.5 text-slate-700">Gas</td><td className="py-1.5 text-right font-medium text-slate-900">32%</td><td className="text-right text-xs text-red-500">▼ -3pp</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Electricity (renewables)</td><td className="py-1.5 text-right font-medium text-green-600">26%</td><td className="text-right text-xs text-green-600">▲ +19pp</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Oil</td><td className="py-1.5 text-right font-medium text-slate-900">18%</td><td className="text-right text-xs text-slate-400">— 0</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Electricity (nuclear)</td><td className="py-1.5 text-right font-medium text-slate-900">14%</td><td className="text-right text-xs text-green-600">▲ +2pp</td></tr>
-                <tr><td className="py-1.5 text-slate-700">Electricity (coal)</td><td className="py-1.5 text-right font-medium text-slate-900">10%</td><td className="text-right text-xs text-red-500">▼ -18pp</td></tr>
-              </tbody></table>
-            </div>
-          </div>
-          <p><strong>引言：</strong>The two pie charts compare the breakdown of household energy use by source in the UK for the years 2005 and 2022.</p>
-          <p><strong>概述（关键！不包含数字，只提趋势）：</strong>Overall, gas remained the dominant source in both years, accounting for roughly a third of household energy consumption across the period. The most significant change was the steep decline in coal-generated electricity and a corresponding rise in renewable energy, which grew from a minor share to become the second-largest source by 2022.</p>
-          <p><strong>正文 1 — 2005 分布：</strong>In 2005, gas represented 35% of household energy, followed by coal-generated electricity at 28% and oil at 18%. Nuclear electricity accounted for 12%, while renewables contributed a modest 7%.</p>
-          <p><strong>正文 2 — 2022 变化 + 对比：</strong>By 2022, gas had declined slightly to 32%, retaining its position as the leading source. Renewable electricity, however, surged to 26%, making it the second most significant contributor. Coal, by contrast, fell sharply to just 10%, less than half its 2005 figure. Oil remained unchanged at 18%, while nuclear energy&apos;s share increased marginally to 14%.</p>
+      <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900 mb-4">动态饼图范例 — 法国能源生产变化 1995 vs 2005 (IELTS Liz Band 9)</h2>
+        <SampleCard band="Band 9 · 动态" bandLevel={9} source="IELTS Liz (ieltsliz.com)" sourceUrl="https://ieltsliz.com/ielts-pie-chart-task-1-model-score-9/" prompt="The pie charts below show the comparison of different kinds of energy production of France in two years (1995 and 2005).
+
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant." imageUrl="/images/writing/task1/pie-chart-france-energy.png" imageAlt="Two pie charts: France energy production 1995 vs 2005 — Coal, Gas, Petrol, Nuclear, Other" examinerNote="IELTS Liz Band 9 动态双饼图。核心策略：概述指出 Coal+Gas 两年均过半、Petrol 是唯一下降的来源、Nuclear 和 Other 几乎翻倍 → 正文1描述上升的来源（Coal、Gas、Nuclear、Other）→ 正文2单独描述 Petrol 的显著下降。注意范文将四个上升的来源合并为一段而非逐一罗列——这是 Band 7+ 的分组能力。">
+          <p><strong>引言：</strong>The two pie charts illustrate the proportion of five sources of energy production (coal, gas, nuclear, petrol and other sources) in France in two years (1995 and 2005).</p>
+          <p><strong>概述（满分关键——不包含数字！）：</strong>Overall, in both years, coal and gas together accounted for over half of all energy production, while other sources were the smallest. Gas and coal saw only minimal increases of about 1%. Nuclear and other sources almost doubled. Petrol was the only source to experience a decline over the period.</p>
+          <p><strong>正文 1 — 上升的来源（四个合并为一段）：</strong>Coal rose from 29.80% in 1995 to 30.93% in 2005. Gas increased from 29.63% to 30.31%. Nuclear grew significantly from 6.40% to 10.10%, while other sources climbed from 4.90% to 9.10%.</p>
+          <p><strong>正文 2 — 唯一下降的来源：</strong>In contrast, petrol was the only energy source that fell over the period. It dropped from 29.27% in 1995 to 19.55% in 2005 — a significant decline of nearly 10 percentage points. Despite this fall, petrol remained one of the three largest energy sources in France in 2005.</p>
         </SampleCard>
       </section>
 
