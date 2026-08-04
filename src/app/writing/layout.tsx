@@ -13,12 +13,17 @@ export const metadata = {
 export default function WritingLayout({ children }: { children: ReactNode }) {
   return (
     <MainLayout>
-      <div className="mx-auto flex max-w-7xl gap-8 px-4 pt-24 pb-16 lg:px-8 lg:pt-28 lg:pb-24">
-        <WritingSidebar />
-        <div className="min-w-0 flex-1">
+      {/* Sticky breadcrumb bar — sits just below the NavBar */}
+      <div className="sticky top-16 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <WritingBreadcrumb />
-          {children}
         </div>
+      </div>
+
+      {/* Main content area */}
+      <div className="mx-auto flex max-w-7xl gap-8 px-4 pt-6 pb-16 lg:px-8 lg:pb-24">
+        <WritingSidebar />
+        <div className="min-w-0 flex-1">{children}</div>
       </div>
     </MainLayout>
   );
