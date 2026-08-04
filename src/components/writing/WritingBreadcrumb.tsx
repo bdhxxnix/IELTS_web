@@ -51,7 +51,7 @@ export function WritingBreadcrumb() {
   if (crumbs.length <= 1) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 py-3 text-xs">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 py-3 text-sm">
       <Link
         href="/"
         className="flex items-center gap-1 text-slate-400 hover:text-blue-500 transition-colors"
