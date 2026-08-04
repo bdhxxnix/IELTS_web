@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
-import { CaretLeft, Star, Lightbulb, WarningCircle } from "@phosphor-icons/react/dist/ssr";
+import { SampleCard } from "@/components/writing/SampleCard";
+import { CaretLeft, Star, Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "讨论型 Discussion — Task 2",
-  description: "IELTS Task 2 讨论型作文完整指南 — 公正呈现双方、综合观点、范文分析。含官方 Band 8.5 范文。",
+  description: "IELTS Task 2 讨论型作文完整指南 — 官方范文、公正呈现双方、综合观点。含 IDP 官方范文。",
 };
 
 export default function DiscussionPage() {
@@ -17,99 +17,74 @@ export default function DiscussionPage() {
       </Link>
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">讨论型 Discussion</h1>
       <p className="mt-2 text-sm text-slate-500 text-chinese">
-        关键词：&quot;Discuss both views and give your opinion.&quot;
-      </p>
-      <p className="mt-1 text-sm text-slate-500 text-chinese">
-        与观点型的区别：你必须<strong>公平地呈现双方观点</strong>，然后给出自己的意见。不公平处理任何一方都会限制 Task Response 得分。
+        关键词：&quot;Discuss both views and give your opinion.&quot; 与观点型的区别：必须<strong>公平呈现双方</strong>，然后给出自己的意见。
       </p>
 
-      {/* Sample */}
+      {/* ===== IDP SAMPLE ===== */}
       <section className="mt-10">
-        <h2 className="text-xl font-semibold text-slate-900">范文分析 — 经济增长 vs 环境保护</h2>
-        <Card padding="lg" className="mt-4">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700 mb-3">
-            <Star size={12} weight="fill" /> Band 8.5
-          </span>
-          <p className="text-sm text-slate-600 text-chinese">
-            <strong>题目：</strong>有人认为经济增长是消除贫困的唯一途径，也有人认为经济增长正在破坏环境。讨论双方观点并给出你的意见。
+        <h2 className="text-xl font-semibold text-slate-900 mb-4">官方范文 — 动物园是否应该关闭 (IDP Official)</h2>
+        <SampleCard
+          band="Official Sample (est. Band 8+)"
+          bandLevel={8}
+          source="IDP IELTS Vietnam"
+          sourceUrl="https://ielts.idp.com/vietnam/about/news-and-articles/article-ielts-writing-task-2-discussion-essay/en-gb"
+          prompt="Some people think that zoos are cruel and should be closed down. Others believe that zoos can help protect wild animals.
+
+Discuss both views and give your opinion."
+          examinerNote="IDP 官方指南指出讨论型作文最常见的错误是：忘记给出自己的意见（这直接损害 Task Response 得分）、对双方分析不平衡、以及结论中没有综合双方观点。这篇范文的结构是讨论型的标准模板：引言 → 正文1（你不同意的一方）→ 正文2（你同意的一方）→ 结论（综合双方 + 明确立场）。"
+        >
+          <p>
+            <strong>引言：</strong>The role of zoos in modern society has become a contentious issue. While some argue that zoos play a vital role in preserving endangered species, others contend that keeping animals in captivity is fundamentally inhumane. In my view, although zoos have contributed to conservation efforts, the suffering inflicted on animals in substandard facilities means they should not continue in their current form.
           </p>
-          <p className="mt-2 text-sm text-slate-600 text-chinese">
-            <strong>论点立场：</strong>经济增长是必要的，但必须重新定义为在地球生态边界内运行的可持续增长。
+          <p>
+            <strong>正文 1 — 动物园的保护作用（你不同意的一方——但要公正呈现）：</strong>There is no denying that zoos have achieved notable successes in wildlife conservation. Many zoos run captive breeding programmes that have saved species from the brink of extinction. For instance, the golden lion tamarin, a small monkey native to Brazil, was nearly wiped out by deforestation. Coordinated breeding efforts across several zoos worldwide helped restore its population, with some individuals eventually reintroduced into protected areas of their natural habitat. Without zoos, this species might no longer exist.
           </p>
-          <div className="mt-4 space-y-3">
-            {[
-              { part: "正文 1 — 支持增长", content: "展示了经济增长消除贫困的能力——中国和韩国的经济转型在一代人之内将数亿人从绝对贫困中解救出来。增长产生的税收为公共服务提供资金。公平呈现此观点，不带有讽刺或弱化。" },
-              { part: "正文 2 — 反对增长", content: "同样公平地呈现环境视角：无节制的扩张与地球边界不相容。资源开采、温室气体积累、生物多样性丧失是增长至上模式的直接后果。GDP衡量经济活动而非真正的人类福祉——耗尽自然资本的国家在表面上经济增长，实际上在让未来变穷。" },
-              { part: "结论 — 综合", content: "增长与环境保护的二分法是错误的。问题不在于经济是否应该增长，而在于追求什么样的增长。'绿色增长'——由可再生能源、循环材料和再生农业驱动的经济发展——代表了一条兼顾贫困消除和生态边界的道路。" },
-            ].map((s) => (
-              <div key={s.part} className="rounded-xl border border-slate-100 bg-slate-50/50 p-4">
-                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{s.part}</p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600 text-chinese">{s.content}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
+          <p>
+            <strong>正文 2 — 动物园的残忍性（你同意的一方）：</strong>However, the conservation argument, however valid, does not justify the conditions in which many zoo animals are kept. In numerous facilities around the world, animals are confined to cramped enclosures that bear no resemblance to their natural environments. Large mammals such as lions and elephants are often observed pacing repetitively — a recognised sign of psychological distress. Birds of prey are kept in enclosures too small to allow flight. These conditions cause genuine suffering, both physical and psychological, that cannot be justified by the conservation benefits alone.
+          </p>
+          <p>
+            <strong>结论：</strong>In conclusion, while zoos have made genuine contributions to species preservation, the physical and emotional harm caused by inadequate living conditions is unacceptable. I believe that zoos should either be required to meet rigorous welfare standards that prioritise animal well-being, or they should not be permitted to operate.
+          </p>
+        </SampleCard>
       </section>
 
-      {/* What makes it Band 8.5 */}
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold text-slate-900">Band 8.5 的关键特征</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {[
-            "两种观点都得到了认真的智力对待——没有一个被讽刺",
-            "作者的观点从讨论中自然浮现——不是强行加上的",
-            "结论综合而非选择一方——'解决之道不是停止增长，而是在生态边界内重新定义增长'",
-            "每个主体段都充实——每种观点都得到了充分的展开",
-            "没有'稻草人'论证——每种观点都以最强形式呈现",
-          ].map((f, i) => (
-            <Card key={i} padding="md" className="flex gap-2">
-              <Star size={16} weight="fill" className="text-amber-400 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-slate-600 text-chinese">{f}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Fair presentation */}
+      {/* Fair presentation comparison */}
       <section className="mt-12">
         <Card padding="lg" className="border-l-4 border-l-amber-400 bg-amber-50/50">
-          <h3 className="text-sm font-semibold text-slate-900">公平呈现的对比</h3>
+          <h3 className="text-sm font-semibold text-slate-900">讨论型核心对比：公平呈现 vs 不公平呈现</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 text-sm">
             <div>
               <p className="text-red-600 font-medium mb-1">Band 6（不公平）</p>
-              <p className="text-slate-600">"Some people wrongly think..."</p>
-              <p className="text-slate-600">"This argument makes no sense..."</p>
-              <p className="text-slate-600">稻草人论证，轻易驳斥</p>
+              <p className="text-slate-600">&quot;Some people wrongly think...&quot;</p>
+              <p className="text-slate-600">&quot;This argument makes no sense...&quot;</p>
+              <p className="text-slate-600">只呈现弱化版本的对方观点（稻草人）</p>
             </div>
             <div>
               <p className="text-green-600 font-medium mb-1">Band 8+（公平）</p>
-              <p className="text-slate-600">"Advocates of this view contend that..."</p>
-              <p className="text-slate-600">"However, this view faces the challenge that..."</p>
-              <p className="text-slate-600">最强版本，认真对待</p>
+              <p className="text-slate-600">正文1 以 &quot;There is no denying that zoos have achieved notable successes&quot; 开头</p>
+              <p className="text-slate-600">用真实案例（金狮面狨）支持对方观点</p>
+              <p className="text-slate-600">把对方观点最强有力的版本呈现出来</p>
             </div>
           </div>
         </Card>
       </section>
 
-      {/* Common mistakes */}
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {[
-            { mistake: "用 80% 篇幅写你同意的一方", fix: "对双方给予相等或接近相等的对待" },
-            { mistake: "没有明确意见——'双方都有道理'", fix: "必须表明立场，即使是有细微差别的立场" },
-            { mistake: "意见只出现在最后一句话", fix: "在引言中陈述意见，在正文中发展意见" },
-            { mistake: "把不同意的一方写成'稻草人'", fix: "呈现对方观点最强有力的版本" },
-          ].map((m, i) => (
-            <Card key={i} padding="md" className="border-l-4 border-l-red-300">
-              <div className="flex gap-2">
-                <WarningCircle size={16} weight="fill" className="text-red-400 flex-shrink-0 mt-0.5" />
-                <div><p className="text-sm font-medium text-red-700">{m.mistake}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{m.fix}</p></div>
-              </div>
-            </Card>
-          ))}
+      {/* Key lessons */}
+      <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/50 p-6">
+        <div className="flex gap-3">
+          <Lightbulb size={22} weight="duotone" className="text-blue-500 flex-shrink-0 mt-0.5" />
+          <div>
+            <h3 className="text-base font-semibold text-slate-900">讨论型作文核心要点</h3>
+            <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600 text-chinese">
+              <li>1. <strong>正文1 写你不同意的一方</strong>——但要给它最强的论证和最具体的例子</li>
+              <li>2. <strong>正文2 写你同意的一方</strong>——更详细地发展，但不要诋毁另一方</li>
+              <li>3. <strong>引言必须包含你的立场</strong>——不要让考官等到最后才知道你怎么想</li>
+              <li>4. <strong>结论要综合而非重复</strong>——不要只是说 &quot;双方都有道理&quot;，要有自己的判断</li>
+              <li>5. <strong>每个段落有清晰的论点</strong>——IDP 范文正文1的论点 = 动物园在保护方面有成就</li>
+            </ul>
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

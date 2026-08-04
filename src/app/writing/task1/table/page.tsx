@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
-import { CaretLeft, Star, Lightbulb, WarningCircle, Table } from "@phosphor-icons/react/dist/ssr";
+import { SampleCard } from "@/components/writing/SampleCard";
+import { CaretLeft, Lightbulb, WarningCircle, Table } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "表格 Table — Task 1",
-  description: "IELTS Task 1 表格完整指南 — 数据选择、范围描述、高效比较、范文分析。含官方 Band 8.0 范文。",
+  description: "IELTS Task 1 表格完整指南 — 官方范文、数据选择、高效比较。含 IDP 官方范文。",
 };
 
 export default function TablePage() {
@@ -15,15 +15,44 @@ export default function TablePage() {
       <Link href="/writing/task1" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
         <CaretLeft size={16} /> 返回 Task 1 概览
       </Link>
-
       <div className="flex items-center gap-3 mb-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600"><Table size={22} weight="duotone" /></div>
         <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">表格 Table</h1>
       </div>
       <p className="text-sm text-slate-500 text-chinese">表格数据量最大，选择能力最关键。核心能力：识别模式、比较行列、避免'流水账'。</p>
 
-      {/* Table Strategy */}
+      {/* ===== IDP SAMPLE ===== */}
       <section className="mt-10">
+        <h2 className="text-xl font-semibold text-slate-900 mb-4">官方范文 — GP 预约就诊 (IDP Official Sample)</h2>
+        <SampleCard
+          band="Official Sample"
+          bandLevel={8}
+          source="IDP IELTS India"
+          sourceUrl="https://ieltsidpindia.com/prepare/ielts-academic-writing-task-1"
+          prompt="The table below shows General Practice (GP) appointment attendance in the United Kingdom over six days in January 2020.
+
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+
+Data: Sunday 5th (5,710 appointments; 87% attended; 6% missed) · Monday 6th (1,385,000; 91%; 4%) · Tuesday 7th (1,174,000; 90%; 5%) · Wednesday 8th (1,218,000; 91%; 4%) · Thursday 9th (1,208,000; 91%; 3%) · Friday 10th (1,173,000; 91%; 5%)"
+          examinerNote="这篇表格范文的核心技巧：没有逐日描述每个数据，而是提取了三个关键模式——预约量在周中激增、出席率相对稳定、缺席率保持在低个位数——并用具体数据作为支撑。这是从'数据报告'到'数据分析'的提升。"
+        >
+          <p>
+            <strong>引言：</strong>The table presents data on the number of GP appointments made in the United Kingdom over six consecutive days in January 2020, along with the percentages of appointments attended and missed.
+          </p>
+          <p>
+            <strong>概述：</strong>Overall, the highest number of GP appointments was recorded on Monday, while Sunday had by far the fewest. Attendance rates remained relatively stable across all six days, consistently exceeding 85%.
+          </p>
+          <p>
+            <strong>正文 1 — 预约量变化：</strong>The volume of appointments varied dramatically across the week. Monday saw the highest figure at 1,385,000, followed closely by Wednesday (1,218,000), Thursday (1,208,000), Tuesday (1,174,000), and Friday (1,173,000). In stark contrast, Sunday recorded only 5,710 appointments — less than 0.5% of Monday&apos;s total. This pattern reflects the fact that most GP surgeries are closed or operate reduced hours on Sundays.
+          </p>
+          <p>
+            <strong>正文 2 — 出席率与缺席率：</strong>Despite the enormous variation in appointment numbers, attendance rates were remarkably consistent. From Monday to Friday, the proportion of patients attending their appointments ranged narrowly from 90% to 91%. Sunday recorded a slightly lower attendance rate of 87%. Missed appointments remained low across the period, ranging from 3% on Thursday to 5% on Tuesday and Friday.
+          </p>
+        </SampleCard>
+      </section>
+
+      {/* Table Strategy */}
+      <section className="mt-12">
         <h2 className="text-xl font-semibold text-slate-900">表格应对策略</h2>
         <div className="mt-4 space-y-4">
           {[
@@ -44,42 +73,15 @@ export default function TablePage() {
         </div>
       </section>
 
-      {/* Sample */}
+      {/* Key expressions */}
       <section className="mt-12">
-        <h2 className="text-xl font-semibold text-slate-900">官方范文分析 — 消费者支出 (5国 × 3类)</h2>
-        <Card padding="lg" className="mt-4">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700 mb-3">
-            <Star size={12} weight="fill" /> Band 8.0
-          </span>
-          <p className="text-sm leading-relaxed text-slate-600 text-chinese">
-            表格展示了五个国家消费者在三大类别（食品/饮料/烟草、服装/鞋类、休闲/教育）上的支出百分比。范文总概述：食品消费占主导，土耳其和爱尔兰支出比例最高。
-          </p>
-          <div className="mt-4 space-y-3">
-            {[
-              { part: "正文 1 — 食品/饮料/烟草（主导类）", content: "土耳其最高 (32.1%)，爱尔兰紧随 (28.9%)。瑞典和意大利投入比例显著较低 (15.8% 和 16.4%)。西班牙处于中间 (18.8%)。" },
-              { part: "正文 2 — 其余两类合并", content: "服装支出相对一致 (5.4%-9.0%)。休闲/教育始终最低 (1.9%-4.3%)。值得注意：土耳其在所有三个类别中均排名第一或并列第一。" },
-            ].map((s) => (
-              <div key={s.part} className="rounded-xl border border-slate-100 bg-slate-50/50 p-4">
-                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{s.part}</p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600 text-chinese">{s.content}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs text-slate-400">
-            <strong>关键技巧：</strong>将数值较小的两个类别（服装、休闲/教育）合并为一个段落，而非各自单独一段。展示分析性分组能力。
-          </p>
-        </Card>
-      </section>
-
-      {/* Key Vocabulary */}
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold text-slate-900">关键表达</h2>
+        <h2 className="text-xl font-semibold text-slate-900">表格范文关键表达</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[
-            { title: "范围描述", items: "ranged from X to Y / varied considerably / showed a narrow range / clustered around" },
-            { title: "高效成对比较", items: "respectively / while/whereas / the corresponding figure for / compared with" },
-            { title: "极值突出", items: "Notably / The most striking feature / Consistently / Across the board / Without exception" },
-            { title: "总结概括", items: "in every case / across all countries / with the exception of / a similar pattern emerged in" },
+            { title: "极值对比", items: "by far the fewest / in stark contrast / less than 0.5% of / the highest figure at..." },
+            { title: "稳定/范围", items: "ranged narrowly from X to Y / remarkably consistent / relatively stable across / remained low" },
+            { title: "成对比较", items: "followed closely by / respectively / despite the enormous variation in X, Y were..." },
+            { title: "模式总结", items: "This pattern reflects the fact that... / Despite..., ...were remarkably consistent" },
           ].map((v) => (
             <Card key={v.title} padding="md">
               <h3 className="text-sm font-semibold text-slate-900">{v.title}</h3>
