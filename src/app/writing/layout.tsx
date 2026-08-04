@@ -13,8 +13,8 @@ export const metadata = {
 export default function WritingLayout({ children }: { children: ReactNode }) {
   return (
     <MainLayout>
-      {/* Sticky breadcrumb bar */}
-      <div className="sticky top-16 z-30 border-b border-slate-100 bg-white">
+      {/* Sticky breadcrumb bar — matches NavBar transparency */}
+      <div className="sticky top-16 z-30 border-b border-slate-200/60 bg-white/90 backdrop-blur-lg">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <WritingBreadcrumb />
         </div>
