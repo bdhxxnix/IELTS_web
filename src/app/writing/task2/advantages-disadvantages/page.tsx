@@ -24,6 +24,15 @@ export default function AdvantagesPage() {
         </SampleCard>
       </section>
 
+      {/* Expressions from the Essay */}
+      <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">学术词汇</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>unparalleled convenience</strong> — 无与伦比的便利</li><li><strong>operating overheads</strong> — 运营成本</li><li><strong>vacancy rates</strong> — 空置率</li><li><strong>structural inequalities</strong> — 结构性不平等</li><li><strong>deliberate policy intervention</strong> — 有意的政策干预</li><li><strong>digital literacy</strong> — 数字素养</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">搭配</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>erode community fabric</strong> — 侵蚀社区结构</li><li><strong>translate into more competitive pricing</strong> — 转化为更有竞争力的定价</li><li><strong>create a growing carbon footprint</strong> — 产生日益增长的碳足迹</li><li><strong>accelerate urban decline</strong> — 加速城市衰退</li><li><strong>gain access to global customer bases</strong> — 获得全球客户群</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">句型模式</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>While this transition offers..., it also carries...</strong></li><li><strong>The effects are felt most acutely by...</strong></li><li><strong>These disadvantages do not nullify the gains of...</strong></li><li><strong>X requires deliberate policy intervention</strong></li></ul></Card>
+        </div>
+      </section>
+
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">优劣势型短语库</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">引入优势</h3><ul className="space-y-1 text-sm text-slate-600"><li>One of the primary benefits is...</li><li>X offers unparalleled convenience.</li><li>A key advantage is that...</li><li>Perhaps the most significant merit...</li></ul></Card>

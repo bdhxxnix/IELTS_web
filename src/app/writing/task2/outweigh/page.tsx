@@ -24,6 +24,14 @@ export default function OutweighPage() {
         </SampleCard>
       </section>
 
+      <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">学术词汇</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>enormous advantages over</strong> — 对…的巨大优势</li><li><strong>categorise and organise</strong> — 分类整理</li><li><strong>specialist subjects</strong> — 专业学科</li><li><strong>instant access</strong> — 即时获取</li><li><strong>numerous gains</strong> — 众多收益</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">搭配</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>with the click of a button</strong> — 一键点击</li><li><strong>have an impact on eye sight</strong> — 对视力的影响</li><li><strong>be glued to a device</strong> — 粘在设备上</li><li><strong>be preferable from time to time</strong> — 偶尔可能更好</li><li><strong>minor drawbacks</strong> — 微小的缺点（用形容词暗示权衡结果）</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">句型模式</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>I believe there are significant benefits to... with only a few minor drawbacks</strong></li><li><strong>The main issue is that...</strong></li><li><strong>Another point to consider is that...</strong></li><li><strong>X have brought numerous gains to people&apos;s lives through...</strong></li></ul></Card>
+        </div>
+      </section>
+
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">论证'压倒'的标准</h2>
         <p className="mt-1 text-sm text-slate-500 text-chinese">不能说'劣势更大'就完了——需要<strong>衡量标准</strong>解释为什么。</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">

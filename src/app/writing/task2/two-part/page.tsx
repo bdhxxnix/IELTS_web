@@ -31,6 +31,14 @@ export default function TwoPartPage() {
         </div>
       </section>
 
+      <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">学术词汇</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>collaborate effectively</strong> — 有效协作</li><li><strong>work-life balance</strong> — 工作生活平衡</li><li><strong>job satisfaction</strong> — 工作满意度</li><li><strong>increased productivity</strong> — 提高的生产力</li><li><strong>can largely be attributed to</strong> — 很大程度上可归因于</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">搭配</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>manage their time more independently</strong> — 更独立地管理时间</li><li><strong>avoid long commutes</strong> — 避免长时间通勤</li><li><strong>feel isolated or less connected</strong> — 感到孤立或较少联系</li><li><strong>save several hours each week</strong> — 每周节省数小时</li><li><strong>have more control over their schedules</strong> — 更好地控制日程</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">句型模式</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>Turning to the causes, one possible explanation is that...</strong></li><li><strong>When it comes to the effects, X does have some drawbacks, although...</strong></li><li><strong>For these reasons, I believe that the overall impact is positive</strong></li><li><strong>This trend has become increasingly popular across many industries</strong></li></ul></Card>
+        </div>
+      </section>
+
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "只完整回答一个问题，另一个草草带过", f: "写前列提纲，为每个问题分配大致相等的字数" },{ m: "两个问题的答案混在同一段", f: "正文1 = Q1，正文2 = Q2。清晰分离。" },{ m: "不读题——没数有几个问号", f: "先圈出所有问号，确定需要回答的问题数量。常有两个问题。" },{ m: "Q2 没有明确立场", f: "'Is this positive or negative?' 必须选择一边或明确说混合——不能回避。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>

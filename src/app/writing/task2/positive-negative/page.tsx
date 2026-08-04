@@ -39,6 +39,14 @@ export default function PositiveNegativePage() {
         </div>
       </section>
 
+      <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">学术词汇</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>self-reliant</strong> — 自力更生的</li><li><strong>in equal measure</strong> — 同等程度地</li><li><strong>emotional support</strong> — 情感支持</li><li><strong>bear the weight of</strong> — 承担…的重量</li><li><strong>detrimental effects</strong> — 有害影响</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">搭配</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>become more independent and self-reliant</strong> — 变得更独立和自力更生</li><li><strong>miss out on the emotional support</strong> — 错过情感支持</li><li><strong>push up property prices and rents</strong> — 推高房价和租金</li><li><strong>a whole host of other companies</strong> — 大量其他公司</li><li><strong>be faced with rising living costs</strong> — 面临上涨的生活成本</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">句型模式</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>In my opinion, this trend is having both positive and negative consequences in equal measure</strong></li><li><strong>X can be seen as positive for both personal and broader economic reasons</strong></li><li><strong>However, the arguments given above can be considered from the opposite angle</strong></li><li><strong>While this may benefit..., the general population will be faced with...</strong></li></ul></Card>
+        </div>
+      </section>
+
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "描述趋势但不评价", f: "必须判断它是好是坏——不是仅描述。用 evaluative language。" },{ m: "评估错误的对象", f: "评估的是 SHIFT/TREND（转变/趋势本身），不是评估事物" },{ m: "立场不一致——引言说正面，正文又说负面", f: "可以平衡，但立场必须从引言到结论一致" },{ m: "没有考虑时间维度或多利益相关者", f: "短期正面可能长期负面。消费者受益可能工人受损。提及这些复杂性。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>

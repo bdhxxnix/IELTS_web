@@ -38,6 +38,14 @@ export default function ProblemsPage() {
         </tbody></table></div>
       </section>
 
+      <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">学术词汇</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>brain-drain</strong> — 人才流失</li><li><strong>negated</strong> — 被否定/抵消</li><li><strong>state-of-the-art equipment</strong> — 最先进的设备</li><li><strong>entice</strong> — 吸引/引诱</li><li><strong>implement these changes</strong> — 实施这些变革</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">搭配</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>struggle to develop</strong> — 艰难发展</li><li><strong>hinder their ability to compete</strong> — 阻碍竞争能力</li><li><strong>break the poverty cycle</strong> — 打破贫困循环</li><li><strong>offer incentives to stay</strong> — 提供留下来的激励</li><li><strong>look to developed countries for aid</strong> — 向发达国家寻求援助</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-green-700 uppercase mb-2">句型模式</h3><ul className="space-y-1 text-sm text-slate-600"><li><strong>As a result, poorer countries will struggle to...</strong></li><li><strong>One effective solution is for [谁] to [做什么] by [怎么做]</strong></li><li><strong>This in turn will hinder their ability to...</strong></li><li><strong>However, these solutions are financially demanding</strong></li></ul></Card>
+        </div>
+      </section>
+
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "混淆 Causes 与 Problems", f: "读题时圈出关键词——问的是 'problems caused' 还是 'causes'？" },{ m: "方案不回应前面提出的问题", f: "检查每个方案是否直接对应前文识别的某个问题" },{ m: "空洞方案：'政府应该解决这个问题'", f: "具体化：谁？怎么做？资金从哪来？预期效果？" },{ m: "只有问题没有方案（或反之）", f: "大致 50/50 或 40/60 分配。两个部分都需要充分展开。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
