@@ -67,7 +67,8 @@ export function NavBar() {
                 href={link.href}
                 className={cn(
                   "flex-shrink-0 rounded-full px-2 py-1.5 text-xs font-medium transition-colors duration-200 lg:px-3 lg:py-2 lg:text-sm",
-                  pathname === link.href
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname.startsWith(link.href + "/"))
                     ? "text-blue-500 bg-blue-50"
                     : "text-slate-600 hover:text-blue-500 hover:bg-slate-50",
                 )}
