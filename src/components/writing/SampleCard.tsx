@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Card } from "@/components/shared/Card";
 import { Star, ArrowSquareOut } from "@phosphor-icons/react/dist/ssr";
 
@@ -82,10 +83,13 @@ export function SampleCard({
             题目图表
           </p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={imageUrl}
             alt={imageAlt}
-            className="mx-auto max-w-lg w-full rounded-lg border border-slate-100"
+            width={800}
+            height={500}
+            unoptimized
+            className="mx-auto max-w-lg w-full rounded-lg border border-slate-100 h-auto"
           />
           <p className="mt-2 text-xs text-slate-400">
             来源：{source}
