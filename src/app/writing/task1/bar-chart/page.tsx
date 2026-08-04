@@ -81,21 +81,9 @@ Summarise the information by selecting and reporting the main features, and make
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
           examinerNote="动态柱状图（Bar Chart of Change Over Time）——IELTS Liz 指出这类图'更像折线图而非普通柱状图'。核心策略：概述指出总体趋势（四国各有增长但模式不同）→ 按趋势模式分组（持续增长的 vs 先升后降的）→ 趋势语言 + 比较语言并用 → 找准峰值和交叉点（Denmark 在 2000 年超越 US）。"
+          imageUrl="/images/writing/task1/bar-chart-wind-energy.png"
+          imageAlt="Bar chart: wind energy production in India, Denmark, Germany, USA — 1985, 1990, 1995, 2000"
         >
-          <div className="mb-4 rounded-lg border border-slate-200 bg-white p-4">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">图表数据</p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead><tr className="border-b-2 border-slate-200 text-left"><th className="py-2 pr-4 text-xs font-semibold text-slate-500">国家</th><th className="py-2 pr-4 text-xs font-semibold text-slate-500 text-right">1985</th><th className="py-2 pr-4 text-xs font-semibold text-slate-500 text-right">1990</th><th className="py-2 pr-4 text-xs font-semibold text-slate-500 text-right">1995</th><th className="py-2 text-xs font-semibold text-slate-500 text-right">2000</th></tr></thead>
-                <tbody className="divide-y divide-slate-100">
-                  <tr><td className="py-2 pr-4 font-medium text-slate-700">USA</td><td className="py-2 pr-4 text-right text-slate-600">1,200</td><td className="py-2 pr-4 text-right text-amber-600 font-medium">1,600+</td><td className="py-2 pr-4 text-right text-slate-600">~1,550</td><td className="py-2 text-right text-slate-600">~1,500</td></tr>
-                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Denmark</td><td className="py-2 pr-4 text-right text-slate-600">~200</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 text-right text-green-600 font-medium">~1,600+</td></tr>
-                  <tr><td className="py-2 pr-4 font-medium text-slate-700">India</td><td className="py-2 pr-4 text-right text-slate-600">~200</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 text-right text-slate-600">~1,200</td></tr>
-                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Germany</td><td className="py-2 pr-4 text-right text-slate-600">~400</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 pr-4 text-right text-slate-600">—</td><td className="py-2 text-right text-slate-600">~800+</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p><strong>引言：</strong>The bar chart illustrates how much energy was produced by wind in four countries (India, Denmark, Germany and the United States) in four years (1985, 1990, 1995 and 2000). Units are measured in megawatts.</p>
           <p><strong>概述：</strong>Overall, the US produced the most wind energy over the period given except in the final year when Denmark produced the most. India, Denmark and Germany witnessed a steady climb over the years in the amount of energy they generated, whereas the US showed an initial increase followed by a slight decline.</p>
           <p><strong>正文 1 — USA (先升后降)：</strong>In terms of the US, energy production stood at 1,200 megawatts in 1985. It peaked in 1990 at just over 1,600 before falling by around 100 to 1,500 in the final year.</p>
