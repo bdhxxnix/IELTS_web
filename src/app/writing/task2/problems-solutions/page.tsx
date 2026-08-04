@@ -12,9 +12,6 @@ export const metadata: Metadata = {
 export default function ProblemsPage() {
   return (
     <div>
-      <Link href="/writing/task2" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回 Task 2 概览
-      </Link>
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">问题解决型 Problem & Solution</h1>
       <p className="mt-2 text-sm text-slate-500 text-chinese">
         关键词：&quot;What problems does this cause?&quot; · &quot;What can be done?&quot; · &quot;What are the causes and solutions?&quot;

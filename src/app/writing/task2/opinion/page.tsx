@@ -13,9 +13,6 @@ export const metadata: Metadata = {
 export default function OpinionPage() {
   return (
     <div>
-      <Link href="/writing/task2" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回 Task 2 概览
-      </Link>
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">观点型 Opinion</h1>
       <p className="mt-2 text-sm text-slate-500 text-chinese">
         关键词：&quot;To what extent do you agree or disagree?&quot; · &quot;Do you agree or disagree?&quot; · &quot;What is your opinion?&quot;

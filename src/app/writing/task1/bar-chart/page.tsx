@@ -13,9 +13,6 @@ export const metadata: Metadata = {
 export default function BarChartPage() {
   return (
     <div>
-      <Link href="/writing/task1" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回 Task 1 概览
-      </Link>
       <div className="flex items-center gap-3 mb-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600"><ChartBar size={22} weight="duotone" /></div>
         <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">柱状图 Bar Chart</h1>

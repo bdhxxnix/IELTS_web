@@ -101,14 +101,6 @@ const keyPrinciples = [
 export default function Task1HubPage() {
   return (
     <div>
-      <Link
-        href="/writing"
-        className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6"
-      >
-        <CaretLeft size={16} />
-        返回写作资料库
-      </Link>
-
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">Task 1 — 图表作文</h1>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-500 text-chinese">
         学术类 Task 1 要求你在 20 分钟内写一篇至少 150 词的报告，描述和总结图表中的数据。

@@ -12,9 +12,6 @@ export const metadata: Metadata = {
 export default function TwoPartPage() {
   return (
     <div>
-      <Link href="/writing/task2" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回 Task 2 概览
-      </Link>
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">双问题型 Two-Part</h1>
       <p className="mt-2 text-sm text-slate-500 text-chinese">
         关键词：两个明确的问题（如 &quot;Why is this happening? What can be done?&quot;）

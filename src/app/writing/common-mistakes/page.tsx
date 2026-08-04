@@ -58,9 +58,6 @@ const top10Mistakes = [
 export default function CommonMistakesPage() {
   return (
     <div>
-      <Link href="/writing" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回写作资料库
-      </Link>
       <div className="flex items-center gap-3 mb-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-green-600"><WarningCircle size={22} weight="duotone" /></div>
         <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">常见错误</h1>

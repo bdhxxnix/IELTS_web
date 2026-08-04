@@ -13,10 +13,6 @@ export const metadata: Metadata = {
 export default function LineGraphPage() {
   return (
     <div>
-      <Link href="/writing/task1" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-blue-500 transition-colors mb-6">
-        <CaretLeft size={16} /> 返回 Task 1 概览
-      </Link>
-
       <div className="flex items-center gap-3 mb-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
           <ChartLine size={22} weight="duotone" />
