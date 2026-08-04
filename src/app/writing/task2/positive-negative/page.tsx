@@ -1,88 +1,47 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
-import { CaretLeft, Star, Lightbulb, WarningCircle } from "@phosphor-icons/react/dist/ssr";
+import { SampleCard } from "@/components/writing/SampleCard";
 
 export const metadata: Metadata = {
-  title: "正负面型 Positive/Negative — Task 2",
-  description: "IELTS Task 2 正负面发展型作文完整指南 — 评估趋势、给出判断。含官方 Band 8.0 范文。",
+  title: "正负面型 P/N — Task 2",
+  description: "IELTS Task 2 正负面发展型作文完整指南 — Simon 考官 Band 9 范文、平衡论证策略。",
 };
 
 export default function PositiveNegativePage() {
   return (
     <div>
       <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">正负面型 Positive/Negative</h1>
-      <p className="mt-2 text-sm text-slate-500 text-chinese">
-        关键词：&quot;Is this a positive or negative development?&quot;
-      </p>
-      <p className="mt-1 text-sm text-slate-500 text-chinese">
-        核心：评估一个<strong>趋势或变化</strong>是正面还是负面——不只是描述，而是要做出判断。
-      </p>
+      <p className="mt-2 text-sm text-slate-500 text-chinese">关键词：&quot;Is this a positive or negative development?&quot; · 评估趋势，给出判断。</p>
 
-      {/* Sample */}
       <section className="mt-10">
-        <h2 className="text-xl font-semibold text-slate-900">范文分析 — 线上购物取代实体店</h2>
-        <Card padding="lg" className="mt-4">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700 mb-3">
-            <Star size={12} weight="fill" /> Band 8.0
-          </span>
-          <p className="text-sm text-slate-600 text-chinese">
-            <strong>立场：</strong>总体上是积极的发展，但有重大保留。只有通过政策主动管理其负面外部性，才是积极的。
-          </p>
-          <div className="mt-4 space-y-3">
-            {[
-              { part: "正面 1 — 消费者利益", content: "消费者可在几秒钟内比较数十家供应商的价格、阅读详细产品评价、随时购买——实体零售无法匹敌的效率。" },
-              { part: "正面 2 — 普惠获取", content: "对行动不便者、偏远地区居民、时间紧张的工薪父母——送货上门不仅是一种便利，更是生活质量的真正改善。" },
-              { part: "负面 1 — 零售业失业", content: "商店关闭消灭了数百万就业岗位，这些岗位对没有高等教育的工人和弱势地区的居民来说，曾是少数可及的稳定就业途径。" },
-              { part: "负面 2 — 城市空心化", content: "商业街和市中心——数个世纪以来社区的商业和社交心脏——因商店关门而被掏空，留下空置店面压低房产价值，阻碍剩余商家依赖的客流量。" },
-              { part: "结论 — 有条件的裁决", content: "虽然我认为线上购物的崛起是净正面的——主要是因为其对消费者获取的民主化效应——但这个裁决是有条件的。如果没有干预措施来支持失业工人、振兴市中心并使电商物流绿色化，这一转型的成本可能累积到压倒收益的程度。" },
-            ].map((s) => (
-              <div key={s.part} className="rounded-xl border border-slate-100 bg-slate-50/50 p-4">
-                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{s.part}</p>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600 text-chinese">{s.content}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <h2 className="text-xl font-semibold text-slate-900 mb-4">Simon 考官 Band 9 范文 — 独居趋势</h2>
+        <SampleCard band="Band 9（考官范文）" bandLevel={9} source="Simon (Ex-IELTS Examiner, ielts-simon.com)" sourceUrl="http://ieltsliz.com/positive-or-negative-development-ielts-model-essay/" prompt="In some countries, many more people are choosing to live alone nowadays than in the past. Do you think this is a positive or negative development?" examinerNote="前考官 Simon 的 13 句 4 段式 Band 9 范文。结构：引言（背景+混合立场）→ 正文1（个人+经济正面）→ 正文2（从相反角度看待——个人孤独+经济压力）→ 结论。关键：采取了 'both positive and negative in equal measure' 的平衡立场——这是有效的正负面型立场之一。">
+          <p><strong>引言：</strong>In recent years it has become far more normal for people to live alone, particularly in large cities in the developed world. In my opinion, this trend is having both positive and negative consequences in equal measure.</p>
+          <p><strong>正文 1 — 正面（个人+经济）：</strong>The rise in one-person households can be seen as positive for both personal and broader economic reasons. On an individual level, people who choose to live alone may become more independent and self-reliant than those who live with family members. A young adult who lives alone, for example, will need to learn to cook, clean, pay bills and manage his or her budget, all of which are valuable life skills. From an economic perspective, the trend towards living alone will result in greater demand for housing. This is likely to benefit the construction industry, estate agents and a whole host of other companies.</p>
+          <p><strong>正文 2 — 负面（反面视角）：</strong>However, the personal and economic arguments given above can be considered from the opposite angle. Firstly, rather than the positive feeling of increased independence, people who live alone may experience feelings of loneliness, isolation and worry. They miss out on the emotional support and daily conversation that family or flatmates can provide, and they must bear the weight of all household bills and responsibilities. Secondly, from the financial point of view, a rise in demand for housing is likely to push up property prices and rents. While this may benefit some businesses, the general population, including those who live alone, will be faced with rising living costs.</p>
+          <p><strong>结论：</strong>In conclusion, the increase in one-person households will have both beneficial and detrimental effects on individuals and on the economy.</p>
+        </SampleCard>
       </section>
 
-      {/* Key lessons */}
-      <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/50 p-6">
-        <div className="flex gap-3">
-          <Lightbulb size={22} weight="duotone" className="text-blue-500 flex-shrink-0 mt-0.5" />
-          <div>
-            <h3 className="text-base font-semibold text-slate-900">核心要点</h3>
-            <ul className="mt-2 space-y-1.5 text-sm text-slate-600 text-chinese">
-              <li>1. 'Development'指的是<strong>趋势或变化</strong>——不要评估事物本身，评估<strong>向它的转变</strong></li>
-              <li>2. 可以得出'混合'的结论——但必须解释<strong>在哪些方面</strong>是正面，<strong>在哪些方面</strong>是负面</li>
-              <li>3. 考虑<strong>多个利益相关者</strong>——对消费者是正面的可能对工人是负面的</li>
-              <li>4. <strong>时间跨度</strong>很重要——短期正面可能长期负面，或反之</li>
-              <li>5. 最佳作文会考虑<strong>二阶效应</strong>——不仅描述直接明显的影响</li>
-              <li>6. 使用评估性语言——'这是一个受欢迎的发展，因为...' 或 '这一趋势令人担忧，因为...'</li>
-            </ul>
-          </div>
+      <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">正负面型两种立场</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Card padding="md" className="border-l-4 border-l-blue-400"><h3 className="text-sm font-semibold text-blue-700">单边立场</h3><p className="mt-1 text-sm text-slate-500 text-chinese">明确说是正面或负面。如 IELTS Liz 社交化在线范文：&apos;this is a negative development which can lead to isolation...&apos;。用 2-3 段论证你的立场。</p></Card>
+          <Card padding="md" className="border-l-4 border-l-orange-400"><h3 className="text-sm font-semibold text-orange-700">平衡立场</h3><p className="mt-1 text-sm text-slate-500 text-chinese">说是两者兼有。如 Simon 范文：&apos;both positive and negative in equal measure&apos;。正文1=正面，正文2=负面。结论总结双方。</p></Card>
         </div>
-      </div>
+      </section>
 
-      {/* Common mistakes */}
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {[
-            { mistake: "描述发展而非评估", fix: "你必须判断它是好是坏，而非仅描述" },
-            { mistake: "骑墙：'既好又坏'", fix: "可以——但要解释在哪方面、哪个更占主导" },
-            { mistake: "评估错误的对象", fix: "'线上购物是...' vs '从实体店向线上购物的转变是...'" },
-            { mistake: "没有评估标准", fix: "解释为什么某事是正面/负面的（谁受益、谁受损、什么标准？）" },
-          ].map((m, i) => (
-            <Card key={i} padding="md" className="border-l-4 border-l-red-300">
-              <div className="flex gap-2">
-                <WarningCircle size={16} weight="fill" className="text-red-400 flex-shrink-0 mt-0.5" />
-                <div><p className="text-sm font-medium text-red-700">{m.mistake}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{m.fix}</p></div>
-              </div>
-            </Card>
-          ))}
+      <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">正负面型短语</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">正面评价</h3><ul className="space-y-1 text-sm text-slate-600"><li>This is a welcome development in that...</li><li>This trend has brought numerous gains.</li><li>can be seen as positive for both... and...</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">负面评价</h3><ul className="space-y-1 text-sm text-slate-600"><li>This is a negative development which can lead to...</li><li>This trend is concerning because...</li><li>The negative ramifications are likely to intensify.</li></ul></Card>
+          <Card padding="md"><h3 className="text-xs font-semibold text-blue-600 uppercase mb-2">混合评价</h3><ul className="space-y-1 text-sm text-slate-600"><li>both positive and negative in equal measure</li><li>can be considered from the opposite angle</li><li>The net effect depends largely on...</li></ul></Card>
         </div>
+      </section>
+
+      <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">常见错误</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[{ m: "描述趋势但不评价", f: "必须判断它是好是坏——不是仅描述。用 evaluative language。" },{ m: "评估错误的对象", f: "评估的是 SHIFT/TREND（转变/趋势本身），不是评估事物" },{ m: "立场不一致——引言说正面，正文又说负面", f: "可以平衡，但立场必须从引言到结论一致" },{ m: "没有考虑时间维度或多利益相关者", f: "短期正面可能长期负面。消费者受益可能工人受损。提及这些复杂性。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
     </div>
   );
