@@ -21,7 +21,7 @@ export default function WritingLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Main content area */}
-      <div className="mx-auto flex max-w-7xl gap-8 px-4 pt-6 pb-16 lg:px-8 lg:pb-24">
+      <div className="mx-auto flex max-w-7xl gap-8 px-4 pt-10 pb-16 lg:px-8 lg:pb-24">
         <WritingSidebar />
         <div className="min-w-0 flex-1">{children}</div>
       </div>
