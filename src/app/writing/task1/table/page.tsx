@@ -34,6 +34,29 @@ export default function TablePage() {
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
           examinerNote="这篇表格范文的核心技巧：没有逐日描述每个数据，而是提取了三个关键模式——预约量在周中激增、出席率相对稳定、缺席率保持在低个位数——并用具体数据作为支撑。这是从'数据报告'到'数据分析'的提升。"
         >
+          <div className="mb-4 rounded-lg border border-slate-200 bg-white p-4">
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">GP Appointment Attendance — UK, January 2020</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b-2 border-slate-200 text-left">
+                    <th className="py-2 pr-4 text-xs font-semibold text-slate-500">Day</th>
+                    <th className="py-2 pr-4 text-xs font-semibold text-slate-500 text-right">Appointments</th>
+                    <th className="py-2 pr-4 text-xs font-semibold text-slate-500 text-right">Attended</th>
+                    <th className="py-2 text-xs font-semibold text-slate-500 text-right">Missed</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Sunday 5th</td><td className="py-2 pr-4 text-right text-slate-600">5,710</td><td className="py-2 pr-4 text-right text-green-600">87%</td><td className="py-2 text-right text-red-500">6%</td></tr>
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Monday 6th</td><td className="py-2 pr-4 text-right text-slate-600">1,385,000</td><td className="py-2 pr-4 text-right text-green-600">91%</td><td className="py-2 text-right text-red-500">4%</td></tr>
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Tuesday 7th</td><td className="py-2 pr-4 text-right text-slate-600">1,174,000</td><td className="py-2 pr-4 text-right text-green-600">90%</td><td className="py-2 text-right text-red-500">5%</td></tr>
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Wednesday 8th</td><td className="py-2 pr-4 text-right text-slate-600">1,218,000</td><td className="py-2 pr-4 text-right text-green-600">91%</td><td className="py-2 text-right text-red-500">4%</td></tr>
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Thursday 9th</td><td className="py-2 pr-4 text-right text-slate-600">1,208,000</td><td className="py-2 pr-4 text-right text-green-600">91%</td><td className="py-2 text-right text-red-500">3%</td></tr>
+                  <tr><td className="py-2 pr-4 font-medium text-slate-700">Friday 10th</td><td className="py-2 pr-4 text-right text-slate-600">1,173,000</td><td className="py-2 pr-4 text-right text-green-600">91%</td><td className="py-2 text-right text-red-500">5%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
           <p>
             <strong>引言：</strong>The table presents data on the number of GP appointments made in the United Kingdom over six consecutive days in January 2020, along with the percentages of appointments attended and missed.
           </p>
