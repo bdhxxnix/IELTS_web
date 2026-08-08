@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Lightbulb, ChartDonut } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -92,6 +93,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

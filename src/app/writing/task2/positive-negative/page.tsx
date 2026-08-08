@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 
 export const metadata: Metadata = {
   title: "正负面型 P/N — Task 2",
@@ -51,6 +52,7 @@ export default function PositiveNegativePage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "描述趋势但不评价", f: "必须判断它是好是坏——不是仅描述。用 evaluative language。" },{ m: "评估错误的对象", f: "评估的是 SHIFT/TREND（转变/趋势本身），不是评估事物" },{ m: "立场不一致——引言说正面，正文又说负面", f: "可以平衡，但立场必须从引言到结论一致" },{ m: "没有考虑时间维度或多利益相关者", f: "短期正面可能长期负面。消费者受益可能工人受损。提及这些复杂性。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

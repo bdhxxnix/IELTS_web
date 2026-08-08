@@ -16,6 +16,7 @@ const pathLabels: Record<string, string> = {
   "common-mistakes": "常见错误",
   checklists: "检查清单",
   "study-plan": "学习计划",
+  practice: "计时练习",
   "line-graph": "折线图",
   "bar-chart": "柱状图",
   "pie-chart": "饼图",

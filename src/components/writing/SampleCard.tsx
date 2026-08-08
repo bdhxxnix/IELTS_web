@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { Card } from "@/components/shared/Card";
 import { Star, ArrowSquareOut } from "@phosphor-icons/react/dist/ssr";
+import { basePath } from "@/lib/utils/path";
 
 interface SampleCardProps {
   /** e.g. "Band 8.5" or "Official Sample" */
@@ -82,13 +82,9 @@ export function SampleCard({
           <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
             题目图表
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Image
-            src={imageUrl}
+          <img
+            src={basePath(imageUrl)}
             alt={imageAlt}
-            width={800}
-            height={500}
-            unoptimized
             className="mx-auto max-w-lg w-full rounded-lg border border-slate-100 h-auto"
           />
           <p className="mt-2 text-xs text-slate-400">

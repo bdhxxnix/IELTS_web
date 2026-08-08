@@ -45,9 +45,8 @@ export function NavBar() {
       <nav
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          isScrolled
-            ? "bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm"
-            : "bg-transparent",
+          "bg-white/90 backdrop-blur-lg border-b border-slate-200",
+          isScrolled && "shadow-sm",
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 lg:px-8">

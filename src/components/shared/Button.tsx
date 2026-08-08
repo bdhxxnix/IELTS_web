@@ -9,13 +9,13 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 shadow-sm",
-  cta: "bg-orange-500 text-white hover:bg-orange-600 active:bg-orange-700 shadow-sm",
+    "bg-blue-500 text-white border-b-[3px] border-blue-700 hover:bg-blue-600 hover:border-blue-800 active:border-b-0 active:translate-y-[2px] shadow-sm",
+  cta: "bg-orange-500 text-white border-b-[3px] border-orange-700 hover:bg-orange-600 hover:border-orange-800 active:border-b-0 active:translate-y-[2px] shadow-sm",
   secondary:
-    "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 active:bg-slate-100",
-  ghost: "text-blue-500 hover:bg-blue-50 active:bg-blue-100",
+    "bg-white text-slate-700 border border-slate-300 border-b-[3px] border-b-slate-400 hover:bg-slate-50 active:border-b hover:border-slate-300 active:translate-y-[2px]",
+  ghost: "text-blue-500 border-b-[3px] border-transparent hover:bg-blue-50 active:border-b-blue-200 active:translate-y-[2px]",
   white:
-    "bg-white text-orange-600 hover:bg-orange-50 active:bg-orange-100 shadow-sm",
+    "bg-white text-orange-600 border-b-[3px] border-orange-300 hover:bg-orange-50 active:border-b-0 active:translate-y-[2px] shadow-sm",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -54,7 +54,7 @@ export function Button({
     "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-200 ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500",
     "disabled:opacity-50 disabled:pointer-events-none",
-    "active:scale-[0.97]",
+    "active:scale-[0.98]",
     variantClasses[variant],
     sizeClasses[size],
     className,

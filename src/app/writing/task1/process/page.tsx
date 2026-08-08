@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Star, Lightbulb, WarningCircle, Gear } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -151,6 +152,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

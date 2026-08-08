@@ -1,5 +1,6 @@
 import { MainLayout } from "@/components/layout/MainLayout";
 import { HeroSection } from "@/components/home/HeroSection";
+import { SectionConnector } from "@/components/home/SectionConnector";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { AudienceSection } from "@/components/home/AudienceSection";
 import { FeaturesSection } from "@/components/home/FeaturesSection";
@@ -13,13 +14,19 @@ export default function HomePage() {
   return (
     <MainLayout>
       <HeroSection />
+      <SectionConnector />
       <BenefitsSection />
-      <AudienceSection />
+      <SectionConnector />
       <FeaturesSection />
+      <SectionConnector />
       <TestimonialsSection />
+      <SectionConnector />
       <ToolsSection />
+      <SectionConnector />
       <PricingSection />
+      <SectionConnector />
       <FAQSection />
+      <SectionConnector />
       <FinalCTASection />
     </MainLayout>
   );

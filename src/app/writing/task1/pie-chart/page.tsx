@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Lightbulb, WarningCircle, ChartPie, ArrowsLeftRight } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -69,6 +70,7 @@ Summarise the information by selecting and reporting the main features, and make
       </section>
 
       <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/50 p-6"><div className="flex gap-3"><Lightbulb size={22} weight="duotone" className="text-blue-500 flex-shrink-0 mt-0.5" /><div><h3 className="text-base font-semibold text-slate-900">核心要点</h3><ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600 text-chinese"><li>1. <strong>先数有几张饼图</strong>——一张 = 静态，两张或更多 = 动态</li><li>2. 静态从大到小描述，概述强调分布模式</li><li>3. 动态概述强调<strong>份额转移</strong>（最大的变化是什么）</li><li>4. 正文2中<strong>同时嵌入对比</strong>——不要单独描述第二年再回头比较</li><li>5. 区分 <strong>percentage points</strong>（百分点）和 <strong>percent</strong>（百分比）</li></ul></div></div></div>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

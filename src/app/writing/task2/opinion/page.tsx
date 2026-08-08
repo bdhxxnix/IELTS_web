@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -136,6 +137,7 @@ To what extent do you agree or disagree?"
           ))}
         </div>
       </section>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

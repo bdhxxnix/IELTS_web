@@ -2,6 +2,7 @@
 
 import { AssessmentProvider } from "@/hooks/useAssessment";
 import { AssessmentForm } from "@/components/assessment/AssessmentForm";
+import { DiagnosticSample } from "@/components/home/DiagnosticSample";
 import { MainLayout } from "@/components/layout/MainLayout";
 
 export default function AssessmentPage() {
@@ -18,6 +19,11 @@ export default function AssessmentPage() {
                 完成以下步骤，生成你的个性化冲刺诊断报告
               </p>
             </div>
+
+            <div className="mb-8">
+              <DiagnosticSample />
+            </div>
+
             <AssessmentForm />
           </div>
         </section>

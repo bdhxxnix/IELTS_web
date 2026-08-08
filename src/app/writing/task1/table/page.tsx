@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Lightbulb, WarningCircle, Table, ArrowsLeftRight } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ Summarise the information by selecting and reporting the main features, and make
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">表格应对策略</h2>
         <div className="mt-4 space-y-4">{[{ step: 1, title: "判断静态/动态", desc: "看行/列标题——有年份、日期、时间段吗？有 = 动态，没有 = 静态。" },{ step: 2, title: "扫描极值", desc: "最高值、最低值、最大差距、最一致/最不一致的行或列。" },{ step: 3, title: "识别关系", desc: "行与行之间、列与列之间有没有稳定的关系？(如 A 始终三倍于 B)" },{ step: 4, title: "形成概述", desc: "1-2句话概括最重要的整体模式。这是最重要的段落。" },{ step: 5, title: "选择数据", desc: "选 4-8 个最有意义的数据点。绝不能逐行描述！" },].map((s) => (<Card key={s.step} padding="md" className="flex gap-4"><div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-sm font-bold">{s.step}</div><div><p className="text-sm font-semibold text-slate-900">{s.title}</p><p className="mt-1 text-sm text-slate-500 text-chinese">{s.desc}</p></div></Card>))}</div>
       </section>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

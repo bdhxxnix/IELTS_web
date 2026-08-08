@@ -93,6 +93,30 @@ export default function WritingHubPage() {
         </div>
       </div>
 
+      {/* Practice CTA Banner */}
+      <div className="mb-16 rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 to-white p-5 lg:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+              <Pencil size={22} weight="duotone" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-slate-900">计时写作练习</h3>
+              <p className="mt-0.5 text-sm text-slate-500 text-chinese">
+                模拟真实考试环境 — 限时写作 + 字数统计 + 自评清单
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/writing/practice"
+            className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 transition-colors flex-shrink-0"
+          >
+            开始练习
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+
       {/* Task 1 Section */}
       <section className="mb-16">
         <div className="flex items-center gap-3 mb-6">

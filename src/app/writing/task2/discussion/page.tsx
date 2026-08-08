@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
@@ -127,6 +128,7 @@ Discuss both views and give your opinion."
           ))}
         </div>
       </section>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

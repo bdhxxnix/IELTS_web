@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Lightbulb, MapTrifold } from "@phosphor-icons/react/dist/ssr";
+import { basePath } from "@/lib/utils/path";
 
 export const metadata: Metadata = {
   title: "地图 Map — Task 1",
@@ -35,11 +36,11 @@ Summarise the information by selecting and reporting the main features, and make
           <div className="mb-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-slate-200 bg-white p-3">
               <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">现状 (Current)</p>
-              <Image src="/images/writing/task1/map-islip-now.png" alt="Islip town centre - current layout" width={400} height={300} unoptimized className="w-full rounded h-auto" />
+              <img src={basePath("/images/writing/task1/map-islip-now.png")} alt="Islip town centre - current layout" className="w-full rounded h-auto" />
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-3">
               <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">规划 (Planned)</p>
-              <Image src="/images/writing/task1/map-islip-planned.png" alt="Islip town centre - planned development" width={400} height={300} unoptimized className="w-full rounded h-auto" />
+              <img src={basePath("/images/writing/task1/map-islip-planned.png")} alt="Islip town centre - planned development" className="w-full rounded h-auto" />
             </div>
           </div>
           <p className="text-xs text-slate-400 mb-4">来源：Cambridge IELTS 12 Test 6. 两张地图分别展示 Islip 镇中心现状和开发规划。</p>
@@ -96,6 +97,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

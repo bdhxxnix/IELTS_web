@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 
 export const metadata: Metadata = {
   title: "优劣势型 Adv & Disadv — Task 2",
@@ -45,6 +46,7 @@ export default function AdvantagesPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "只罗列不发展（'优势一...优势二...优势三...'）", f: "选 2 个最强的优势 + 2 个最强的劣势，每个充分展开——解释 + 例子 + 影响" },{ m: "优势段 80%，劣势段 20%", f: "给予大致相等的空间，否则 TR 扣分" },{ m: "结论只重复 'both sides have merit'", f: "加上前瞻性观察或政策建议，如范文所示" },{ m: "混淆优劣势型与权衡型", f: "仔细读题——如果没有 'outweigh'，就不需要裁决哪方更重" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }

@@ -27,6 +27,7 @@ import {
   WarningCircle,
   CheckSquare,
   CalendarCheck,
+  Timer,
 } from "@phosphor-icons/react/dist/ssr";
 
 const sidebarLinks = [
@@ -89,6 +90,21 @@ export function WritingSidebar() {
         >
           写作资料库
         </Link>
+
+        {/* Practice link */}
+        <Link
+          href="/writing/practice"
+          className={cn(
+            "flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+            pathname === "/writing/practice"
+              ? "bg-orange-50 text-orange-600"
+              : "text-orange-600 hover:bg-orange-50 hover:text-orange-700",
+          )}
+        >
+          <Timer size={14} weight={pathname === "/writing/practice" ? "fill" : "regular"} />
+          <span>计时写作练习</span>
+        </Link>
+
         {sidebarLinks.map((group) => (
           <div key={group.group}>
             <div className="flex items-center gap-1.5 mb-2">

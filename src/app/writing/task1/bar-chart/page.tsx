@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Card } from "@/components/shared/Card";
 import { SampleCard } from "@/components/writing/SampleCard";
+import { PracticeCTA } from "@/components/writing/PracticeCTA";
 import { CaretLeft, Lightbulb, WarningCircle, ChartBar, ArrowsLeftRight } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -135,6 +136,7 @@ Summarise the information by selecting and reporting the main features, and make
               <li>5. 用 <strong>with + 分词</strong> 和 <strong>respectively</strong> 压缩信息</li>
             </ul></div></div>
       </div>
+      <PracticeCTA className="mt-12" />
     </div>
   );
 }
