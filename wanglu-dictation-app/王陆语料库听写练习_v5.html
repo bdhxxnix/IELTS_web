@@ -7629,7 +7629,7 @@ function playbackIsCurrent(playId){
 
 function initVoices(){
   if(!('speechSynthesis'in window))return;
-  const v=speechSynthesis.getVoices();
+  const v=speechSynthesis.getVoices().filter(v=>v.localService);
   if(v.length){voices=v;voicesLoaded=true;}
 }
 initVoices();
@@ -7928,40 +7928,9 @@ function fetchRealUrl(w){
 }
 
 async function playWordAudio(text,rate,playId){
-  const single=!/[\s]/.test(text)&&/^[A-Za-z'’-]+$/.test(text);
-  const useDictionary=audioSettings.voice==='real'&&single;
-  const fallback=()=>ttsChain(text,rate,playId,playActiveWord);
-  if(!useDictionary){
-    if(audioSettings.voice==='real'&&!single){
-      showAudioStatus('短语使用合成语音',{duration:1600});
-    }
-    return fallback();
-  }
-
-  let url=audioUrls[text]||null;
-  if(url){
-    const result=await playRemoteAudio(url,'词典发音',rate,playId);
-    if(result==='ended')return true;
-    if(result==='cancelled')return false;
-    delete audioUrls[text];
-    try{setLS(AURL_KEY,audioUrls);}catch(e){}
-  }
-
-  const failedAt=realFailures.get(text)||0;
-  if(!failedAt||Date.now()-failedAt>60000){
-    showAudioStatus('正在获取词典发音…',{duration:1800});
-    url=await fetchRealUrl(text);
-    if(!playbackIsCurrent(playId))return false;
-    if(url){
-      try{audioUrls[text]=url;setLS(AURL_KEY,audioUrls);}catch(e){}
-      const result=await playRemoteAudio(url,'词典发音',rate,playId);
-      if(result==='ended')return true;
-      if(result==='cancelled')return false;
-    }
-  }
-  showAudioStatus('词典发音不可用，正在尝试合成语音',{duration:2400});
-  if(!await waitPlaybackNotice(700,playId))return false;
-  return fallback();
+  const ok=await ttsPlay(text,rate,playId);
+  if(ok===false)showAudioStatus('请先安装并启用系统本地英语语音包',{duration:4000});
+  return !!ok;
 }
 
 function flashRow(i,on){

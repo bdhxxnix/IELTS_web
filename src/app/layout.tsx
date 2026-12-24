@@ -1,4 +1,3 @@
-import { StudySession } from "@/components/study/StudySession";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -37,23 +36,8 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.dataset.theme = localStorage.getItem("ielts_theme") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }' }} />
-        {/* Fonts loaded at runtime via CDN — avoids build-time network dependency */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.googleapis.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
       </head>
-      <body className="antialiased" suppressHydrationWarning><StudySession>{children}</StudySession></body>
+      <body className="antialiased" suppressHydrationWarning>{children}</body>
     </html>
   );
 }

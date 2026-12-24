@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "offline": "npm run build && python3 offline/package.py"
   },
   "dependencies": {
     "@cloudbase/js-sdk": "^3.12.1",

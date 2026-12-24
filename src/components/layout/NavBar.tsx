@@ -48,7 +48,7 @@ export function NavBar() {
               </Link>
             ))}
           </div>
-          {process.env.NEXT_PUBLIC_CLOUDBASE_KEY && <Link href="/account" className="text-sm font-medium whitespace-nowrap">账号</Link>}
+          <Link href="/account" className="text-sm font-medium whitespace-nowrap">本地数据</Link>
           <div className="site-settings">
             <button className="settings-trigger" aria-label="网站设置" aria-expanded={settingsOpen} aria-controls="site-settings-menu" onClick={() => setSettingsOpen(value => !value)}>
               <GearSix size={21} aria-hidden="true" />

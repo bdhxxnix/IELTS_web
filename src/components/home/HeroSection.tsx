@@ -5,7 +5,7 @@ import { Button } from "@/components/shared/Button";
 import { ArrowRight, Sparkle } from "@phosphor-icons/react";
 
 const BG_IMAGE =
-  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1920&auto=format&fit=crop";
+  "/IELTS_web/offline.svg";
 
 export function HeroSection() {
   return (
