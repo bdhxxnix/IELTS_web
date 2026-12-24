@@ -32,11 +32,21 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          NEXT_PUBLIC_CLOUDBASE_KEY: ${{ secrets.NEXT_PUBLIC_CLOUDBASE_KEY }}
 
+      - name: Read GitHub Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site for the configured domain
+        run: node scripts/prepare-pages.mjs
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: pages-dist
 
   deploy:
     environment:
