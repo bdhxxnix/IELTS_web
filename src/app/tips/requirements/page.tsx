@@ -1,3 +1,4 @@
+import { bandRequirements } from "@/lib/guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MainLayout } from "@/components/layout/MainLayout";
@@ -5,155 +6,12 @@ import { Card } from "@/components/shared/Card";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProgressBar } from "@/components/shared/ProgressBar";
 import { PillBadge } from "@/components/shared/PillBadge";
-import { CaretLeft, Star, GraduationCap, Globe, Brain, ChatCircleText, Pencil } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeft, Star, GraduationCap } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "能力需求 — 提分技巧",
   description: "不同目标分数段需要掌握的雅思核心能力，以及词汇、语法、逻辑和表达方面的具体要求。",
 };
-
-const bandRequirements = [
-  {
-    band: "Band 5.0-5.5",
-    tagline: "基础运用者",
-    description: "能够在熟悉场景中进行基本交流，但表达有限且常有错误。",
-    color: "amber" as const,
-    skills: [
-      { name: "Listening", score: 5.0 },
-      { name: "Reading", score: 5.0 },
-      { name: "Writing", score: 5.5 },
-      { name: "Speaking", score: 5.0 },
-    ],
-    requirements: [
-      {
-        area: "词汇",
-        icon: Globe,
-        detail: "掌握2000-3000常用词汇；能应对日常生活话题；学术词汇量有限",
-      },
-      {
-        area: "语法",
-        icon: Pencil,
-        detail: "以简单句为主；尝试使用复合句但错误较多；时态使用不稳定",
-      },
-      {
-        area: "逻辑与结构",
-        icon: Brain,
-        detail: "能表达基本观点但缺乏展开；段落结构不清晰；衔接手段有限",
-      },
-      {
-        area: "表达与交流",
-        icon: ChatCircleText,
-        detail: "能进行基本日常对话；对不熟悉话题表达困难；流利度受词汇和语法限制",
-      },
-    ],
-    focus: "重点提升基础词汇量，练习基本句型的准确使用，建立段落写作的基本概念。",
-  },
-  {
-    band: "Band 6.0-6.5",
-    tagline: "合格运用者",
-    description: "能够有效使用英语进行交流，虽然在某些复杂场景中存在不准确和不恰当的用法。",
-    color: "blue" as const,
-    skills: [
-      { name: "Listening", score: 6.0 },
-      { name: "Reading", score: 6.0 },
-      { name: "Writing", score: 6.0 },
-      { name: "Speaking", score: 6.0 },
-    ],
-    requirements: [
-      {
-        area: "词汇",
-        icon: Globe,
-        detail: "掌握4000-5000词汇；能讨论大多数常见话题；有一定的同义替换能力",
-      },
-      {
-        area: "语法",
-        icon: Pencil,
-        detail: "能正确使用多种基本句型；尝试使用复杂句但偶有错误；时态使用基本正确",
-      },
-      {
-        area: "逻辑与结构",
-        icon: Brain,
-        detail: "能组织基本清晰的段落结构；使用基础衔接词（firstly, however, for example）；论证展开不够深入",
-      },
-      {
-        area: "表达与交流",
-        icon: ChatCircleText,
-        detail: "能较流畅地讨论熟悉话题；对不熟悉话题能进行基本交流但表达不够精准；能进行基本释义",
-      },
-    ],
-    focus: "提升复杂句使用准确率，丰富衔接手段，加强观点展开和例证能力。",
-  },
-  {
-    band: "Band 7.0-7.5",
-    tagline: "良好运用者",
-    description: "能够流利、准确、灵活地使用英语，理解复杂语境并有逻辑地展开论证。",
-    color: "green" as const,
-    skills: [
-      { name: "Listening", score: 7.0 },
-      { name: "Reading", score: 7.0 },
-      { name: "Writing", score: 7.0 },
-      { name: "Speaking", score: 7.0 },
-    ],
-    requirements: [
-      {
-        area: "词汇",
-        icon: Globe,
-        detail: "掌握6000-8000词汇；能使用不太常见的词汇和习语；搭配使用自然；同义替换灵活",
-      },
-      {
-        area: "语法",
-        icon: Pencil,
-        detail: "能灵活使用多种复杂句式；语法错误较少且不影响交流；能根据语境选择合适的语法结构",
-      },
-      {
-        area: "逻辑与结构",
-        icon: Brain,
-        detail: "段落结构清晰，每段有明确的中心句；衔接手段多样且自然；论证逻辑严密，例证精准有效",
-      },
-      {
-        area: "表达与交流",
-        icon: ChatCircleText,
-        detail: "能流畅深入地讨论各类话题；能精准表达细微含义和抽象概念；语速自然，几乎没有不自然的停顿",
-      },
-    ],
-    focus: "提升用词精准度和搭配自然度，练习复杂论证结构，减少高频语法微错误。",
-  },
-  {
-    band: "Band 8.0+",
-    tagline: "非常良好/专家运用者",
-    description: "能够自如、精准地使用英语，几乎在所有场景中都能进行有效且有深度的交流。",
-    color: "blue" as const,
-    skills: [
-      { name: "Listening", score: 8.0 },
-      { name: "Reading", score: 8.0 },
-      { name: "Writing", score: 8.0 },
-      { name: "Speaking", score: 8.0 },
-    ],
-    requirements: [
-      {
-        area: "词汇",
-        icon: Globe,
-        detail: "掌握8000+词汇；能精准使用学术和抽象词汇；搭配和习语使用自如；几乎无限的释义能力",
-      },
-      {
-        area: "语法",
-        icon: Pencil,
-        detail: "语法使用精准，错误极少；能根据需要灵活选用各种句式结构；复杂语法使用恰到好处",
-      },
-      {
-        area: "逻辑与结构",
-        icon: Brain,
-        detail: "论证层层递进，段落之间过渡流畅；衔接手段精准且不露痕迹；能处理复杂的多层论证",
-      },
-      {
-        area: "表达与交流",
-        icon: ChatCircleText,
-        detail: "表达流畅自然，接近母语水平；能精准传达细微的语义差别和隐含含义；在各种话题上都能自如展开深入讨论",
-      },
-    ],
-    focus: "减少所有类型的微错误，提升论述的深度和精确度，在考试环境下保持稳定输出。",
-  },
-];
 
 export default function RequirementsPage() {
   return (

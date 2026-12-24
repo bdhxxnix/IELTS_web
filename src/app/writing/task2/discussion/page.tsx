@@ -45,6 +45,7 @@ Discuss both views and give your opinion."
             <strong>结论：</strong>In conclusion, while zoos have made genuine contributions to species preservation, the physical and emotional harm caused by inadequate living conditions is unacceptable. I believe that zoos should either be required to meet rigorous welfare standards that prioritise animal well-being, or they should not be permitted to operate.
           </p>
         </SampleCard>
+        <PracticeCTA promptId="discussion-zoos" />
       </section>
 
       {/* Fair presentation comparison */}
@@ -128,7 +129,7 @@ Discuss both views and give your opinion."
           ))}
         </div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

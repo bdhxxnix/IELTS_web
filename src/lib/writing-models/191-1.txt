@@ -1,0 +1,11 @@
+活动参与人数
+
+将稳定的两项活动放在一起，用 2010 年的交点对比乒乓球和业余戏剧。
+
+The graph compares attendance at five activities offered by a social centre in Melbourne at five-year intervals between 2000 and 2020.
+
+Overall, the film club remained the most popular activity throughout. Table tennis attracted the largest number of new participants, whereas amateur dramatics lost much of its following and finished in last place.
+
+Around 64 people belonged to the film club in 2000. Membership dipped to 60 in 2010 before recovering to approximately 66 by 2020. Participation in martial arts fluctuated within a relatively narrow range, ending at about 36, almost exactly where it had started.
+
+In contrast, table tennis and amateur dramatics followed increasingly different paths. In 2010, both attracted 20 participants, compared with 16 and 26 respectively a decade earlier. Over the next ten years, the figure for table tennis climbed to approximately 54, while that for drama fell to just six. Musical performances, which had attracted nobody in either 2000 or 2005, drew around 18 participants by the end of the period.

@@ -1,5 +1,7 @@
 "use client";
 
+import { Annotations } from "@/components/study/Annotations";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
@@ -26,19 +28,17 @@ import {
   countWords,
   generateSessionId,
 } from "@/lib/practice-storage";
-import {
-  Article,
-  Pencil,
-  Shuffle,
-  ArrowLeft,
-  ArrowRight,
-  CaretRight,
-  Check,
-  ClockCounterClockwise,
-  ChartLine,
-  Timer as TimerIcon,
-  X,
-} from "@phosphor-icons/react";
+import { Article } from "@phosphor-icons/react/dist/csr/Article";
+import { Pencil } from "@phosphor-icons/react/dist/csr/Pencil";
+import { Shuffle } from "@phosphor-icons/react/dist/csr/Shuffle";
+import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft";
+import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
+import { CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight";
+import { Check } from "@phosphor-icons/react/dist/csr/Check";
+import { ClockCounterClockwise } from "@phosphor-icons/react/dist/csr/ClockCounterClockwise";
+import { ChartLine } from "@phosphor-icons/react/dist/csr/ChartLine";
+import { Timer as TimerIcon } from "@phosphor-icons/react/dist/csr/Timer";
+import { X } from "@phosphor-icons/react/dist/csr/X";
 
 type Phase = "mode-select" | "type-select" | "writing" | "results";
 type TaskMode = "task1" | "task2";
@@ -459,6 +459,7 @@ export function PracticeWorkspace() {
         </p>
         <p className="text-sm leading-relaxed text-slate-700 text-chinese whitespace-pre-line">
           {selectedPrompt?.prompt}
+          <Annotations scope={"writing-" + selectedPromptId} />
         </p>
         {selectedPrompt && isTask1(selectedPrompt) && selectedPrompt.imageUrl && (
           <div className="mt-3 rounded-lg border border-slate-200 bg-white p-3">

@@ -1,0 +1,11 @@
+公共图书馆布局
+
+用入口确定左右，追踪同一位置的用途变化，避免把两个时间点写成两份清单。
+
+The plans illustrate how the interior of Central Library has been reorganised over the last twenty years.
+
+Overall, the entrance and the general outline of the building have remained the same, but the central seating area has disappeared. The library now offers a wider range of facilities, including a café and a room for lectures.
+
+Previously, visitors entering the library found a newspaper and magazine reading room on their left and an enquiry desk on their right. Computers have taken over the former reading room, while the desk has given way to a café. The tables and chairs that once occupied the centre of the building have been removed, leaving an open space.
+
+At the back on the left, an enlarged room containing sofas and children’s fiction now hosts storytelling events. It formerly housed recorded media and computer games. The old children’s section opposite has become a lecture room. Adult fiction has moved from the left side of the library to the right, where readers can also find an information desk and self-service machines.

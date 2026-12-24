@@ -46,6 +46,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>阶段 2 — 干燥与烧制：</strong>Those fresh bricks are then kept in a drying oven for at least 24 and a maximum of 48 hours, several dozens if not hundreds of bricks at a time. The dried bricks are then transferred to a so-called kiln, another type of high temperature oven. First they are kept at a moderate temperature of 200°C-1300°C. This process is followed by cooling down the finished bricks for 48 to 72 hours in a cooling chamber.</p>
           <p><strong>阶段 3 — 包装与交付：</strong>Once the bricks have cooled down and have become hard, they get packaged and delivered to their final destination, be it a building site or storage.</p>
         </SampleCard>
+        <PracticeCTA promptId="process-bricks" />
       </section>
 
       {/* Process Types */}
@@ -152,7 +153,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

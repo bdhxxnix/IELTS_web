@@ -48,6 +48,7 @@ To what extent do you agree or disagree?"
             <strong>结论：</strong>In conclusion, while technology brings certain health-related conveniences, the combined effects of poor diet, sedentary behaviour, and insufficient physical activity are likely to drive health standards downward in the coming decades.
           </p>
         </SampleCard>
+        <PracticeCTA promptId="opinion-health" />
       </section>
 
       {/* Three structures */}
@@ -137,7 +138,7 @@ To what extent do you agree or disagree?"
           ))}
         </div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

@@ -23,6 +23,7 @@ export default function OutweighPage() {
           <p><strong>正文 2 — 劣势（承认但弱化）：</strong>On the other hand, there is a downside to choosing an e-book over a paper book. The main issue is that it can be hard to find books on specialist subjects in electronic form. Many specialist and old books are only available as a paper book and can only be found in libraries. Another point to consider is that e-books are yet another device which people are glued to and that does have an impact on eye sight and health in general. It has long been known that people spend too much time on their devices and therefore reading a paper book might actually be preferable from time to time.</p>
           <p><strong>结论：</strong>In conclusion, I think e-books have brought numerous gains to people&apos;s lives through accessibility and convenience, but there are disadvantages that should not be ignored.</p>
         </SampleCard>
+        <PracticeCTA promptId="outweigh-ebooks" />
       </section>
 
       <section className="mt-8"><h2 className="text-lg font-semibold text-slate-900 mb-3">范文精选表达</h2>
@@ -43,7 +44,7 @@ export default function OutweighPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "没有明确裁决——'双方平等'", f: "必须表明立场。'大致相等'也需论证。" },{ m: "优劣部分互不关联", f: "展示为什么一方压倒另一方——使用一个衡量标准。" },{ m: "弱方被写成稻草人", f: "以最强形式呈现弱方，再解释为什么仍较弱。" },{ m: "裁决声明但从未论证为什么", f: "用标准解释：'劣势更重因为它是永久性的，而优势只是暂时的'" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

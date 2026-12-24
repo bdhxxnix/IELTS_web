@@ -1,0 +1,11 @@
+纽约人口分布
+
+用曼哈顿人口数量与全市占比的不同变化解释人口重心转移。
+
+The tables show how the population of New York City changed between 1800 and 2000 and compare Manhattan with the other four districts combined.
+
+Overall, the city grew to more than a hundred times its original size. Manhattan, home to about three quarters of New Yorkers in 1800, accounted for less than a fifth of the population two centuries later.
+
+In 1800, 60,515 of the city’s 79,216 residents lived in Manhattan. Over the next hundred years, its population rose dramatically to 1.85 million. Despite this growth, its share of the total fell from 76% to 54%, as the population of the other districts increased from just 18,701 to nearly 1.59 million.
+
+During the twentieth century, New York’s population more than doubled, from 3.44 million to just over 8 million. All of the net increase occurred outside Manhattan. The other four districts together gained nearly 4.9 million residents, reaching 6.47 million in 2000, while Manhattan lost over 300,000 people and ended the period with 1.54 million.

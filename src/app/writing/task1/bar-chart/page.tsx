@@ -65,6 +65,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>概述：</strong>Overall, Toyota emerged as the leading manufacturer in terms of sales, followed by Ford and then Honda. The most notable trend is that all three manufacturers had their highest sales in North America, while South America saw the lowest sales figures for all three brands.</p>
           <p><strong>正文 — 按地区分组：</strong>In North America, Toyota sold the most at ~500,000 units. Ford followed with ~400,000, and Honda trailed with just over 300,000. Europe showed Toyota maintaining its lead at ~300,000, with Ford (~250,000) slightly ahead of Honda (~200,000). In Asia, Toyota reached ~400,000, Ford ~300,000, and Honda ~250,000. South America had the lowest figures — Toyota ~150,000, Ford and Honda both ~100,000, with Honda slightly lagging.</p>
         </SampleCard>
+        <PracticeCTA promptId="bar-chart-cars" />
       </section>
 
       {/* ===== SAMPLE 2: DYNAMIC — IELTS Liz Model ===== */}
@@ -87,6 +88,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — USA (先升后降)：</strong>In terms of the US, energy production stood at 1,200 megawatts in 1985. It peaked in 1990 at just over 1,600 before falling by around 100 to 1,500 in the final year.</p>
           <p><strong>正文 2 — Denmark, India, Germany (持续上升)：</strong>On the other hand, the energy generated in Denmark was just over 200 megawatts in 1985 and then rose almost eight-fold over the years to peak at just over 1,600 in 2000. India also saw a significant rise in energy generation, starting at 200 and ending at 1,200. Lastly, Germany saw a much lower growth rate, only doubling over the period to reach just over 800.</p>
         </SampleCard>
+        <PracticeCTA promptId="bar-chart-wind" />
       </section>
 
       {/* Static vs Dynamic comparison table */}
@@ -136,7 +138,7 @@ Summarise the information by selecting and reporting the main features, and make
               <li>5. 用 <strong>with + 分词</strong> 和 <strong>respectively</strong> 压缩信息</li>
             </ul></div></div>
       </div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

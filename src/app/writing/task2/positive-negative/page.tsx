@@ -23,6 +23,7 @@ export default function PositiveNegativePage() {
           <p><strong>正文 2 — 负面（反面视角）：</strong>However, the personal and economic arguments given above can be considered from the opposite angle. Firstly, rather than the positive feeling of increased independence, people who live alone may experience feelings of loneliness, isolation and worry. They miss out on the emotional support and daily conversation that family or flatmates can provide, and they must bear the weight of all household bills and responsibilities. Secondly, from the financial point of view, a rise in demand for housing is likely to push up property prices and rents. While this may benefit some businesses, the general population, including those who live alone, will be faced with rising living costs.</p>
           <p><strong>结论：</strong>In conclusion, the increase in one-person households will have both beneficial and detrimental effects on individuals and on the economy.</p>
         </SampleCard>
+        <PracticeCTA promptId="positive-negative-living-alone" />
       </section>
 
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">正负面型两种立场</h2>
@@ -52,7 +53,7 @@ export default function PositiveNegativePage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "描述趋势但不评价", f: "必须判断它是好是坏——不是仅描述。用 evaluative language。" },{ m: "评估错误的对象", f: "评估的是 SHIFT/TREND（转变/趋势本身），不是评估事物" },{ m: "立场不一致——引言说正面，正文又说负面", f: "可以平衡，但立场必须从引言到结论一致" },{ m: "没有考虑时间维度或多利益相关者", f: "短期正面可能长期负面。消费者受益可能工人受损。提及这些复杂性。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

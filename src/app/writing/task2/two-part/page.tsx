@@ -23,6 +23,7 @@ export default function TwoPartPage() {
           <p><strong>正文 2 — 回答 Q2（正负面+立场）：</strong>When it comes to the effects, working from home does have some drawbacks, although it also brings a number of benefits. On the negative side, it may result in reduced social interaction and weaker communication between colleagues, making some employees feel isolated or less connected to their team. However, remote work can also improve work-life balance and reduce stress levels, as people have more control over their schedules. This often leads to higher job satisfaction and, in some cases, increased productivity. For these reasons, I believe that the overall impact of working from home is positive.</p>
           <p><strong>结论：</strong>In conclusion, the rise in remote work can largely be attributed to technological developments and the desire for greater flexibility. While it may create some challenges, I believe that it is generally a beneficial development for many workers.</p>
         </SampleCard>
+        <PracticeCTA promptId="two-part-remote-work" />
       </section>
 
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">双问题型结构要点</h2>
@@ -44,7 +45,7 @@ export default function TwoPartPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "只完整回答一个问题，另一个草草带过", f: "写前列提纲，为每个问题分配大致相等的字数" },{ m: "两个问题的答案混在同一段", f: "正文1 = Q1，正文2 = Q2。清晰分离。" },{ m: "不读题——没数有几个问号", f: "先圈出所有问号，确定需要回答的问题数量。常有两个问题。" },{ m: "Q2 没有明确立场", f: "'Is this positive or negative?' 必须选择一边或明确说混合——不能回避。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

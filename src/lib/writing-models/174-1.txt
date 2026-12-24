@@ -1,0 +1,11 @@
+商店开业与停业
+
+抓住 2015 年停业数的异常低点，比较低点前后两条线的位置。
+
+The line graph tracks the annual numbers of shop openings and closures in a country over the eight years from 2011 to 2018.
+
+Overall, both figures ended the period below their initial levels. The decline in openings was particularly marked, while the most striking feature of the closures series was a sharp but temporary fall in 2015.
+
+Around 8,500 shops opened in 2011, compared with approximately 6,400 that closed. The following year, openings fell to just under 4,000. They subsequently recovered to about 6,200 in 2014, by which time the gap between the two figures had narrowed to only a few hundred shops. Closures had meanwhile reached a peak of roughly 7,200 in 2013.
+
+In 2015, fewer than 1,000 shops closed, while some 4,000 opened. This relationship was reversed a year later when closures rebounded to just over 5,000. They remained close to that level for the final two years, whereas openings fell to a low of 3,000 in 2018.

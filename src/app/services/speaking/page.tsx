@@ -4,7 +4,6 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { Card } from "@/components/shared/Card";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/shared/Button";
-import { SPEAKING_PRICE } from "@/lib/constants";
 import { Check, Microphone, ChatCircleText, Clock, Target } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -56,7 +55,7 @@ export default function SpeakingServicePage() {
       <ServiceHero
         eyebrow="服务详情"
         title="口语模拟考试"
-        subtitle={`¥${SPEAKING_PRICE} / 次`}
+        subtitle="按次预约，费用请在预约前确认"
         description="通过一对一口语模考，了解你的真实口语水平，获得针对个人表现的详细分析和改进建议。"
         ctaLabel="预约口语模考"
         ctaHref="/assessment"

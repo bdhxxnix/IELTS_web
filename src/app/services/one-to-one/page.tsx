@@ -4,7 +4,6 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { Card } from "@/components/shared/Card";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/shared/Button";
-import { ONE_TO_ONE_PRICE } from "@/lib/constants";
 import { Check, User, CalendarCheck, ChartLine, ChatCircleText } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -56,7 +55,7 @@ export default function OneToOneServicePage() {
       <ServiceHero
         eyebrow="服务详情"
         title="一对一冲刺课程"
-        subtitle={`¥${ONE_TO_ONE_PRICE}`}
+        subtitle="按目标分数定制学习计划"
         description="针对已有雅思基础、希望在4-12周内通过系统指导集中突破瓶颈的考生。从诊断到训练到复盘，每一步都有教师指导。"
         ctaLabel="预约课程咨询"
         ctaHref="/assessment"

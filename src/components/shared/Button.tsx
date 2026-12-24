@@ -9,7 +9,7 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue-500 text-white border-b-[3px] border-blue-700 hover:bg-blue-600 hover:border-blue-800 active:border-b-0 active:translate-y-[2px] shadow-sm",
+    "bg-[#2b50cd] text-white hover:bg-blue-800 hover:-translate-y-0.5",
   cta: "bg-orange-500 text-white border-b-[3px] border-orange-700 hover:bg-orange-600 hover:border-orange-800 active:border-b-0 active:translate-y-[2px] shadow-sm",
   secondary:
     "bg-white text-slate-700 border border-slate-300 border-b-[3px] border-b-slate-400 hover:bg-slate-50 active:border-b hover:border-slate-300 active:translate-y-[2px]",
@@ -51,7 +51,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center rounded-full font-semibold transition-all duration-200 ease-out",
+    "inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-200 ease-out",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500",
     "disabled:opacity-50 disabled:pointer-events-none",
     "active:scale-[0.98]",

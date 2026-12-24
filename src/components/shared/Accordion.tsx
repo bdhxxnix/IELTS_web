@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils/cn";
-import { CaretDown } from "@phosphor-icons/react";
+import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown";
 
 interface AccordionItemProps {
   id: string;

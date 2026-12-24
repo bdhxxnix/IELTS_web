@@ -1,0 +1,11 @@
+警务预算
+
+区分金额与占比。先比较三项资金来源的增量，再写支出结构中相同的百分点变化。
+
+The table identifies the sources of funding for a British police force in 2017 and 2018, while the pie charts show how its budget was allocated in each year.
+
+Overall, the budget increased, largely because of a rise in revenue from local taxes. Central government remained the biggest contributor, and salaries continued to account for most expenditure despite a shift towards technology.
+
+The police had £304.7 million to spend in 2017, rising to £318.6 million the following year. Of this £13.9 million increase, £11.1 million came from local taxes, which brought in £102.3 million in 2018. National government funding rose more modestly, from £175.5 million to £177.8 million, while other contributions edged up by just half a million pounds to £38.5 million.
+
+In 2017, three quarters of the budget went on pay for officers and staff. This proportion fell to 69% in 2018. The share allocated to technology rose by precisely the same margin, from 8% to 14%, leaving buildings and transport unchanged at 17%.

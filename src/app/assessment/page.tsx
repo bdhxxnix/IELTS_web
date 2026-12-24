@@ -13,7 +13,7 @@ export default function AssessmentPage() {
           <div className="mx-auto max-w-3xl px-4 lg:px-8">
             <div className="mb-8 text-center">
               <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">
-                免费冲刺诊断
+                免费诊断
               </h1>
               <p className="mt-2 text-sm text-slate-500">
                 完成以下步骤，生成你的个性化冲刺诊断报告
@@ -24,7 +24,7 @@ export default function AssessmentPage() {
               <DiagnosticSample />
             </div>
 
-            <AssessmentForm />
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-9"><AssessmentForm /></div>
           </div>
         </section>
       </MainLayout>

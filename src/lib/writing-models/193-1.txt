@@ -1,0 +1,11 @@
+乙醇生产循环
+
+沿原料变化写生产流程，再回到二氧化碳如何重新进入植物生长环节。
+
+The diagram illustrates how plant material is converted into ethanol and how carbon dioxide circulates during the production and use of this fuel.
+
+Overall, ethanol production involves growing and harvesting plants, extracting sugars from them and using microbes to turn these sugars into fuel. The carbon dioxide released at various points in the process is subsequently absorbed by growing vegetation.
+
+At the beginning of the cycle, plants and trees grow with the aid of sunlight and carbon dioxide from the atmosphere. Once mature, they are harvested mechanically and undergo an initial stage of preparation. Some carbon dioxide is released at this point, and the material obtained from this treatment contains cellulose.
+
+The cellulose is then sent to a processing facility, where it is broken down into sugars. Microbes are introduced to these sugars to produce ethanol. The resulting fuel can be used to power several forms of transport, including cars, lorries and aircraft. As these vehicles burn ethanol, carbon dioxide returns to the atmosphere, completing the cycle shown in the diagram.

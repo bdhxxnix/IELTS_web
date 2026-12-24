@@ -49,6 +49,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — 交通变化：</strong>Currently, the town is bisected by a single main road running east to west, lined with shops on both sides. Under the new plan, this main road will be converted into a pedestrian-only pathway. A new oval dual carriageway will encircle the entire town centre, significantly improving traffic flow. A bus station and car park will replace the shops currently located along the northern side of the main road.</p>
           <p><strong>正文 2 — 商业与住宅变化：</strong>The shops on the southern side of the current main road will be consolidated into a single shopping centre. Housing north of the main road will be reduced, while new residential developments will appear to the east. The school, located in the south-east, will be enlarged, likely to accommodate a growing population. The park in the south will be reduced in size to make way for new housing.</p>
         </SampleCard>
+        <PracticeCTA promptId="map-islip" />
       </section>
 
       {/* Location + Change vocab */}
@@ -97,7 +98,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

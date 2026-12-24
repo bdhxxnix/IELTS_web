@@ -1,8 +1,6 @@
+import { TopicPractice } from "@/components/writing/TopicPractice";
+import { Lightbulb } from "@phosphor-icons/react/dist/ssr/Lightbulb";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { Card } from "@/components/shared/Card";
-import { CaretLeft, BookOpen, Lightbulb } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "词汇数据库 — 写作备考",
@@ -34,31 +32,8 @@ const academicStyle = [
 export default function VocabularyPage() {
   return (
     <div>
-      <div className="flex items-center gap-3 mb-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-green-600"><BookOpen size={22} weight="duotone" /></div>
-        <h1 className="text-3xl font-semibold tracking-[-0.01em] text-slate-900">词汇数据库</h1>
-      </div>
-      <p className="text-sm text-slate-500 text-chinese">按雅思话题组织的学术词汇。不要只收集单词——收集<strong>搭配</strong>和<strong>使用语境</strong>。</p>
-
-      {/* Topics */}
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {topics.map((t, i) => (
-          <ScrollReveal key={t.name} delay={i * 0.06}>
-            <Card padding="lg">
-              <h3 className="text-lg font-semibold text-slate-900">{t.name}</h3>
-              <div className="mt-3">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">核心词汇</p>
-                <p className="text-sm text-slate-600 font-mono leading-relaxed">{t.words}</p>
-              </div>
-              <div className="mt-3">
-                <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">搭配</p>
-                <p className="text-sm text-slate-600 leading-relaxed text-chinese">{t.collocations}</p>
-              </div>
-            </Card>
-          </ScrollReveal>
-        ))}
-      </div>
-
+      <h1 className="text-3xl font-bold">话题词汇</h1>
+      <TopicPractice topics={topics}/>
       {/* Academic Style */}
       <section className="mt-12">
         <h2 className="text-xl font-semibold text-slate-900">学术风格对照表</h2>

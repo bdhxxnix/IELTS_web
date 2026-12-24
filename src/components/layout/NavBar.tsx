@@ -1,167 +1,69 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { List, X } from "@phosphor-icons/react";
-import { Button } from "@/components/shared/Button";
+import { LinkProgress } from "./LinkProgress";
+import Link from "next/link";
+import { Books } from "@phosphor-icons/react/dist/csr/Books";
+import { GearSix } from "@phosphor-icons/react/dist/csr/GearSix";
+import { List } from "@phosphor-icons/react/dist/csr/List";
+import { X } from "@phosphor-icons/react/dist/csr/X";
 import { BRAND_NAME, NAV_LINKS } from "@/lib/constants";
-import { cn } from "@/lib/utils/cn";
 
 export function NavBar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+  const path = usePathname();
 
-  const handleScroll = useCallback(() => {
-    setIsScrolled(window.scrollY > 10);
+  useEffect(() => {
+    const syncTheme = () => setDark(document.documentElement.dataset.theme === "dark");
+    syncTheme();
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
   }, []);
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
+  function toggleTheme() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("ielts_theme", next);
+    setDark(next === "dark");
+  }
 
   return (
-    <>
-      <nav
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          "bg-white/90 backdrop-blur-lg border-b border-slate-200",
-          isScrolled && "shadow-sm",
-        )}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 lg:px-8">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="text-base font-semibold tracking-[-0.01em] text-slate-900 flex-shrink-0 lg:text-lg"
-          >
-            {BRAND_NAME}
-          </Link>
-
-          {/* Nav links — always visible, compact on mobile */}
-          <div className="flex flex-1 items-center justify-center gap-0.5 overflow-x-auto">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "flex-shrink-0 rounded-full px-2 py-1.5 text-xs font-medium transition-colors duration-200 lg:px-3 lg:py-2 lg:text-sm",
-                  pathname === link.href ||
-                  (link.href !== "/" && pathname.startsWith(link.href + "/"))
-                    ? "text-blue-500 bg-blue-50"
-                    : "text-slate-600 hover:text-blue-500 hover:bg-slate-50",
-                )}
-              >
-                {link.label}
+    <nav aria-label="主导航" className="site-nav fixed inset-x-0 top-0 z-50"
+      onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
+      <div className="site-nav-inner mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <Link href="/" onClick={() => setOpen(false)} className="brand-link" aria-label={BRAND_NAME + "首页"}>
+          <span className="brand-mark"><Books weight="fill" size={24} aria-hidden="true" /></span>
+          <span>{BRAND_NAME}</span>
+        </Link>
+        <div className="nav-actions">
+          <div id="primary-navigation" className={`primary-navigation ${open ? "is-open" : ""}`}>
+            {NAV_LINKS.map(({ href, label }) => (
+              <Link key={href} href={href === "/writing" ? "/writing/skills" : href} onClick={() => setOpen(false)}
+                aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}
+                className={href === "/assessment" ? "nav-link nav-link-cta" : "nav-link"}>
+                {label}<LinkProgress />
               </Link>
             ))}
           </div>
-
-          {/* Right side */}
-          <div className="hidden items-center gap-2 flex-shrink-0 sm:flex">
-            <Link
-              href="/login"
-              className="rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-blue-500 hover:bg-slate-50 lg:px-4 lg:py-2 lg:text-sm"
-            >
-              登录
-            </Link>
-            <Button variant="primary" size="sm" href="/assessment">
-              <span className="hidden lg:inline">免费冲刺诊断</span>
-              <span className="lg:hidden">免费诊断</span>
-            </Button>
+          {process.env.NEXT_PUBLIC_CLOUDBASE_KEY && <Link href="/account" className="text-sm font-medium whitespace-nowrap">账号</Link>}
+          <div className="site-settings">
+            <button className="settings-trigger" aria-label="网站设置" aria-expanded={settingsOpen} aria-controls="site-settings-menu" onClick={() => setSettingsOpen(value => !value)}>
+              <GearSix size={21} aria-hidden="true" />
+            </button>
+            {settingsOpen && <div id="site-settings-menu" className="settings-menu">
+              <button type="button" className="theme-option" role="switch" aria-checked={dark} onClick={toggleTheme}>
+                <span>夜间模式</span><span className={`theme-switch ${dark ? "is-on" : ""}`} aria-hidden="true"><span /></span>
+              </button>
+            </div>}
           </div>
+          <button className="nav-menu-button md:hidden" aria-expanded={open} aria-controls="primary-navigation" aria-label={open ? "关闭菜单" : "打开菜单"} onClick={() => setOpen(!open)}>
+            {open ? <X size={24} aria-hidden="true"/> : <List size={24} aria-hidden="true"/>}
+          </button>
         </div>
-      </nav>
-
-      {/* Mobile menu overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl lg:hidden"
-          >
-            <div className="flex h-full flex-col justify-center px-6">
-              <nav className="flex flex-col items-center gap-6">
-                {NAV_LINKS.map((link, i) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 12 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: 0.1 + i * 0.08,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                  >
-                    <Link
-                      href={link.href}
-                      className="text-2xl font-medium text-slate-700 transition-colors hover:text-blue-500"
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  transition={{
-                    duration: 0.3,
-                    delay: 0.1 + NAV_LINKS.length * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="mt-4"
-                >
-                  <Button variant="primary" size="lg" href="/assessment">
-                    免费冲刺诊断
-                  </Button>
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  transition={{
-                    duration: 0.3,
-                    delay: 0.1 + (NAV_LINKS.length + 1) * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  <Link
-                    href="/login"
-                    className="text-base text-slate-500 transition-colors hover:text-blue-500"
-                  >
-                    登录
-                  </Link>
-                </motion.div>
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      </div>
+    </nav>
   );
 }

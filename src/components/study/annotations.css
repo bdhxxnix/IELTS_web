@@ -1,0 +1,53 @@
+::highlight(study-marker), ::highlight(marked-note) {
+  background-color: #ffeb63;
+  color: #172033;
+}
+::highlight(study-note), ::highlight(marked-note) {
+  text-decoration: underline dotted #b45309 2px;
+}
+.study-annotation {
+  position: fixed;
+  z-index: 10000;
+  padding: 5px;
+  min-width: 144px;
+  background: white;
+  color: #172033;
+  border: 1px solid #dbe2eb;
+  border-radius: 11px;
+  box-shadow: 0 6px 24px #17203326;
+  font-size: 14px;
+}
+.study-annotation button, .study-annotation header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.study-annotation button {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.study-annotation button:hover { background: #1720330d; }
+.study-annotation svg { font-size: 19px; }
+.study-annotation > button:first-child svg { background: #ffeb63; border-radius: 4px; }
+.study-annotation.sticky-paper {
+  width: min(268px, 100vw - 16px);
+  background: #fff6b3;
+  border-color: #ecd774;
+  border-bottom-right-radius: 24px;
+}
+.sticky-paper header { padding-left: 9px; border-bottom: 1px solid #ecd774; }
+.sticky-paper strong { margin-right: auto; }
+.sticky-paper button { width: auto; padding: 7px; }
+.sticky-paper textarea {
+  display: block;
+  width: 100%;
+  height: min(140px, 60dvh);
+  resize: none;
+  padding: 9px;
+  line-height: 1.65;
+  background: transparent;
+}
+.sticky-paper textarea:focus-visible { outline: 1px solid #a16207; border-radius: 6px; }
+.exam-work button.exam-option { user-select: text; }

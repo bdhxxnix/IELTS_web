@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AccordionItem } from "@/components/shared/Accordion";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { RETURN_TIME } from "@/lib/constants";
 
 const faqItems = [
   {
@@ -22,7 +21,7 @@ const faqItems = [
   {
     id: "q3",
     question: "作文精批需要多长时间？",
-    answer: `具体返回时间将在服务页面和下单前明确显示。正式上线前使用${RETURN_TIME}作为占位符。`,
+    answer: "请在预约时与老师确认批改周期和反馈方式。",
   },
   {
     id: "q4",
@@ -52,7 +51,7 @@ const faqItems = [
     id: "q8",
     question: "课程如何预约、改期或退款？",
     answer:
-      "具体规则请查看退款与预约政策。正式上线前使用真实规则替换占位内容。",
+      "具体规则请查看退款与预约政策。",
   },
   {
     id: "q9",

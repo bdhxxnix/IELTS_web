@@ -1,0 +1,11 @@
+美国四个行业的就业人数
+
+比较起点与终点的行业排名，区分制造业的先升后降和农业的总体下滑。
+
+The line graph compares employment in manufacturing, retail, agriculture and healthcare in the United States at twenty-year intervals from 1960 to 2020.
+
+Overall, manufacturing was the largest employer for most of the period but had fallen behind both retail and healthcare by 2020. Agriculture was the only sector to experience a decline or no change in every interval.
+
+Manufacturing provided 15 million jobs in 1960, more than twice as many as either retail or agriculture. Its workforce peaked at 20 million in 1980 before falling to 17 million in 2000 and 13 million in 2020. Agricultural employment dropped from about 6 million to 3 million in the first twenty years, remained steady until 2000 and then declined to 2 million.
+
+By contrast, employment in healthcare rose from just 2 million to approximately 16 million. The greatest increase occurred between 1980 and 2000, when the number of jobs more than doubled. Retail employment grew from 6 million to 15 million over the first forty years, reaching roughly the same level as healthcare by 2020.

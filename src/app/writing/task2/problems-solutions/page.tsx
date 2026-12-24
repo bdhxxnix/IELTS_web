@@ -27,6 +27,7 @@ export default function ProblemsPage() {
           <p><strong>正文 2 — 方案：</strong>One effective solution is for their government to encourage professionals to stay by offering better work conditions — increasing wages and investing in state-of-the-art equipment and training. Another possible answer is for poorer countries to offer better standards of living, more tolerance and a positive future as a way to entice their professionals back after they have completed their training abroad. However, these solutions are financially demanding which means poorer governments may have to look to developed countries for aid.</p>
           <p><strong>结论：</strong>In conclusion, poorer countries are unable to develop due to the brain-drain which can only be tackled by enticing professionals to remain in their country of origin through better conditions.</p>
         </SampleCard>
+        <PracticeCTA promptId="problem-solution-brain-drain" />
       </section>
 
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">方案对应策略</h2>
@@ -51,7 +52,7 @@ export default function ProblemsPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {[{ m: "混淆 Causes 与 Problems", f: "读题时圈出关键词——问的是 'problems caused' 还是 'causes'？" },{ m: "方案不回应前面提出的问题", f: "检查每个方案是否直接对应前文识别的某个问题" },{ m: "空洞方案：'政府应该解决这个问题'", f: "具体化：谁？怎么做？资金从哪来？预期效果？" },{ m: "只有问题没有方案（或反之）", f: "大致 50/50 或 40/60 分配。两个部分都需要充分展开。" },].map((c, i) => (<Card key={i} padding="md" className="border-l-4 border-l-red-300"><div className="flex gap-2"><div className="mt-0.5 h-5 w-5 flex-shrink-0 rounded-full bg-red-100 text-red-500 flex items-center justify-center text-xs font-bold">!</div><div><p className="text-sm font-medium text-red-700">{c.m}</p><p className="mt-1 text-xs text-slate-500 text-chinese"><strong>改正：</strong>{c.f}</p></div></div></Card>))}</div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

@@ -41,6 +41,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — 折线图细节：</strong>In 1979, the number of visits abroad by UK residents was just under 15 million. This figure rose significantly to reach over 50 million in 1999. Visits to the UK by overseas residents started at around 10 million in 1979, climbing steadily to just under 30 million by the final year.</p>
           <p><strong>正文 2 — 柱状图细节：</strong>In 1999, France was visited by over 10 million UK residents, followed by Spain at approximately 9 million. The USA and Greece had about 4 million and 3 million visitors respectively. The least popular country visited was Turkey, which had only about 2 million UK residents going there.</p>
         </SampleCard>
+        <PracticeCTA promptId="mixed-uk-visits" />
       </section>
 
       {/* Two strategies */}
@@ -93,7 +94,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

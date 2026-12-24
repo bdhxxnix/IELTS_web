@@ -1,0 +1,128 @@
+import { database, session } from "./cloud";
+
+type Entry = { payload: string | null; revision?: string; pending?: boolean };
+type Row = Entry & { item: string };
+let owner = "";
+let timer: ReturnType<typeof setTimeout>;
+let active: Promise<void> | undefined;
+const prefix = (uid: string) => "study/" + uid + "/";
+const guestKey = /^(ielts:(c\d+|reading-type|type-practice|marks):|writing:|ielts-practice-(draft|history)$)/;
+export const accountKey = "study-user";
+export const syncEvent = "study-sync";
+
+export function selectOwner(uid: string) {
+  owner = uid;
+  localStorage.setItem(accountKey, uid);
+}
+
+function read(key: string): Entry | null {
+  const raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : null;
+}
+
+export function status(message: string) {
+  window.dispatchEvent(new CustomEvent(syncEvent, { detail: message }));
+}
+
+function write(item: string, payload: string | null) {
+  if (!owner) {
+    if (payload === null) localStorage.removeItem(item);
+    else localStorage.setItem(item, payload);
+    return;
+  }
+  if (localStorage.getItem(accountKey) !== owner) throw new Error("账号已切换");
+  const key = prefix(owner) + item;
+  try {
+    const entry = read(key);
+    localStorage.setItem(key, JSON.stringify({ ...entry, payload, pending: true }));
+  } catch (error) {
+    status("空间不足，未保存");
+    throw error;
+  }
+  status("待同步");
+  clearTimeout(timer);
+  timer = setTimeout(() => void flush().catch(() => status("待同步，请重试")), 1200);
+}
+
+export const studyStore = {
+  getItem(item: string) {
+    return owner ? read(prefix(owner) + item)?.payload ?? null : localStorage.getItem(item);
+  },
+  setItem: write,
+  removeItem(item: string) { write(item, null); },
+};
+
+export function importGuest() {
+  if (!owner) return;
+  for (const item of Object.keys(localStorage).filter(key => guestKey.test(key))) {
+    if (!read(prefix(owner) + item)) write(item, localStorage.getItem(item));
+  }
+}
+
+export function pending(uid: string) {
+  return Object.keys(localStorage).filter(k => k.startsWith(prefix(uid)) && read(k)?.pending);
+}
+
+async function upload(uid: string) {
+  const db = await database();
+  while (uid && uid === owner) {
+    const key = pending(uid)[0];
+    if (!key) { status("已同步"); return; }
+    if (await session() !== uid) throw new Error("请重新登录");
+    const before = read(key)!;
+    const item = key.slice(prefix(uid).length);
+    const revision = crypto.randomUUID();
+    const values = { payload: before.payload, revision };
+    const table = db.from("ielts_records");
+    const result = before.revision
+      ? await table.update(values).eq("owner_id", uid).eq("item", item).eq("revision", before.revision).select("revision")
+      : await table.insert({ ...values, owner_id: uid, item }).select("revision");
+    if (result.error || !result.data?.length) {
+      const remote = await db.from("ielts_records").select("payload,revision").eq("owner_id", uid).eq("item", item);
+      const row = remote.data?.[0];
+      if (remote.error || !row) throw new Error("上传失败");
+      if (row.payload !== before.payload) {
+        // Preserve both versions for explicit reconciliation on the account page.
+        localStorage.setItem("conflict/" + key, JSON.stringify(row));
+        throw new Error("存在不同版本");
+      }
+      values.revision = String(row.revision);
+    }
+    const latest = read(key)!;
+    localStorage.setItem(key, JSON.stringify({ ...latest, revision: values.revision, pending: latest.payload !== before.payload }));
+  }
+}
+
+export async function flush() {
+  if (!owner) return;
+  if (!active) active = upload(owner).finally(() => { active = undefined; });
+  await active;
+}
+
+export function conflicts(uid: string) {
+  return pending(uid).filter(k => localStorage.getItem("conflict/" + k));
+}
+
+export function resolveConflict(key: string, local: boolean) {
+  if (!owner || !key.startsWith(prefix(owner))) return;
+  const remote = read("conflict/" + key);
+  if (!remote) return;
+  localStorage.setItem(key, JSON.stringify(local ? { ...read(key), revision: remote.revision } : remote));
+  localStorage.removeItem("conflict/" + key);
+}
+
+export async function restore(uid: string) {
+  if (owner !== uid || !uid) return;
+  const db = await database();
+  for (let offset = 0; ; offset += 50) {
+    const { data, error } = await db.from("ielts_records").select("item,payload,revision")
+      .eq("owner_id", uid).order("item").range(offset, offset + 49);
+    if (error || !data || uid !== owner) throw new Error("读取失败");
+    for (const row of data as Row[]) {
+      const key = prefix(uid) + row.item;
+      if (!read(key)?.pending) localStorage.setItem(key, JSON.stringify({ payload: row.payload, revision: row.revision }));
+    }
+    if (data.length < 50) break;
+  }
+  await flush();
+}

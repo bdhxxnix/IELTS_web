@@ -1,0 +1,11 @@
+家庭每周开支
+
+以食品和休闲的排名变化开篇，再将其余类别按占比上升、下降和持平分组。
+
+The bar chart compares the proportions of weekly household income that families in one country spent on eight categories of goods and services in 1968 and 2018.
+
+Overall, food dominated family budgets in 1968, whereas leisure accounted for the largest share fifty years later. Housing and transport also took up considerably more of the typical family income by the end of the period.
+
+In 1968, families spent 35% of their income on food, more than three times the figure for any other category. By 2018, this share had fallen to approximately 17%. Spending on clothing and footwear also halved, from 10% to 5%, and the proportion devoted to personal goods fell from roughly 8% to 4%. Fuel and power recorded a smaller decline.
+
+The pattern for leisure was almost the reverse of that for food. Its share rose from about 9% to 22%, overtaking housing, which itself increased from 10% to 19%. Transport rose by six percentage points to 14%, while household goods remained at around 8%.

@@ -39,6 +39,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — Food &amp; Leisure（极值对比）：</strong>In Turkey, food, drinks and tobacco accounted for 32.14% of consumer spending, the highest proportion recorded. Sweden had the lowest percentage, at 15.77%. Leisure and education attracted under 5% of spending in every country. Turkey&apos;s figure was highest at 4.35%, roughly double that of Spain, which had the lowest at just 1.98%.</p>
           <p><strong>正文 2 — Clothing（中位类别）：</strong>Expenditure on clothing and footwear was notably lower than on food and drink. Italy devoted the highest share to this category at 9%, while Sweden allocated the lowest at 5.40%. The remaining three countries averaged around 6.5%.</p>
         </SampleCard>
+        <PracticeCTA promptId="table-consumer-spending" />
       </section>
 
       {/* SAMPLE 2: DYNAMIC — GP Appointments */}
@@ -61,6 +62,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — 预约量波动：</strong>The volume of appointments varied dramatically across the week. Monday saw the highest figure at 1,385,000, followed closely by Wednesday (1,218,000), Thursday (1,208,000), Tuesday (1,174,000), and Friday (1,173,000). In stark contrast, Sunday recorded only 5,710 appointments — less than 0.5% of Monday&apos;s total.</p>
           <p><strong>正文 2 — 出席率稳定：</strong>Despite the enormous variation in appointment numbers, attendance rates were remarkably consistent. From Monday to Friday, attendance ranged narrowly from 90% to 91%. Sunday recorded a slightly lower rate of 87%. Missed appointments remained low, ranging from 3% on Thursday to 5% on Tuesday and Friday.</p>
         </SampleCard>
+        <PracticeCTA promptId="table-gp-appointments" />
       </section>
 
       {/* Strategy comparison */}
@@ -86,7 +88,7 @@ Summarise the information by selecting and reporting the main features, and make
       <section className="mt-12"><h2 className="text-xl font-semibold text-slate-900">表格应对策略</h2>
         <div className="mt-4 space-y-4">{[{ step: 1, title: "判断静态/动态", desc: "看行/列标题——有年份、日期、时间段吗？有 = 动态，没有 = 静态。" },{ step: 2, title: "扫描极值", desc: "最高值、最低值、最大差距、最一致/最不一致的行或列。" },{ step: 3, title: "识别关系", desc: "行与行之间、列与列之间有没有稳定的关系？(如 A 始终三倍于 B)" },{ step: 4, title: "形成概述", desc: "1-2句话概括最重要的整体模式。这是最重要的段落。" },{ step: 5, title: "选择数据", desc: "选 4-8 个最有意义的数据点。绝不能逐行描述！" },].map((s) => (<Card key={s.step} padding="md" className="flex gap-4"><div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-sm font-bold">{s.step}</div><div><p className="text-sm font-semibold text-slate-900">{s.title}</p><p className="mt-1 text-sm text-slate-500 text-chinese">{s.desc}</p></div></Card>))}</div>
       </section>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

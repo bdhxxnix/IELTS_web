@@ -1,0 +1,11 @@
+三种金属的价格变化
+
+描述月度涨跌幅。负数表示当月价格下降，不能写成价格为负。
+
+The graph shows the percentage change in the prices of copper, nickel and zinc each month in 2014 relative to the previous month.
+
+Overall, nickel experienced the widest swings in price, while copper was comparatively stable. All three metals registered a fall in June and finished the year with positive monthly growth.
+
+Nickel prices rose by 6% in January, three times the increase recorded for copper. By March, however, the monthly rise in nickel had slowed to just 1%. Zinc initially moved in the opposite direction, with its rate of increase climbing from 1% in January to 3% in February before gradually declining.
+
+In June, nickel fell by 3%, compared with declines of about 1% for zinc and half a percentage point for copper. From July to September, copper recovered to record monthly gains of around 1%, whereas the other two metals continued to fall slightly. Following a dip in October, all three improved. Zinc recorded the strongest increase in December, at approximately 2%.

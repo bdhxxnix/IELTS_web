@@ -4,7 +4,6 @@ import { ServiceHero } from "@/components/services/ServiceHero";
 import { Card } from "@/components/shared/Card";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { Button } from "@/components/shared/Button";
-import { ESSAY_PRICE } from "@/lib/constants";
 import { Check, Pencil, ChartBar, ChatCircleText, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -56,7 +55,7 @@ export default function WritingServicePage() {
       <ServiceHero
         eyebrow="服务详情"
         title="单篇作文精批"
-        subtitle={`¥${ESSAY_PRICE} / 篇`}
+        subtitle="按次预约，费用请在预约前确认"
         description="好的批改不只是告诉你哪里错了，还要帮助你理解为什么错，以及下一篇应该如何避免。"
         ctaLabel="提交作文"
         ctaHref="/assessment"

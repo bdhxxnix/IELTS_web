@@ -3,7 +3,7 @@
 // Replace all [BRACKETED] values before launch
 // ============================================
 
-export const BRAND_NAME = "[BRAND_NAME]";
+export const BRAND_NAME = "IELTS 自习室";
 export const ESSAY_PRICE = "[ESSAY_PRICE]";
 export const SPEAKING_PRICE = "[SPEAKING_PRICE]";
 export const ONE_TO_ONE_PRICE = "[ONE_TO_ONE_PRICE]";
@@ -88,14 +88,11 @@ export const PREP_DURATION_OPTIONS = [
 // ============================================
 
 export const NAV_LINKS = [
-  { href: "/assessment", label: "免费诊断" },
-  { href: "/tips/scoring", label: "评分标准" },
-  { href: "/tips/strategies", label: "答题技巧" },
-  { href: "/tips/requirements", label: "能力需求" },
   { href: "/listening", label: "听力" },
+  { href: "/reading", label: "阅读" },
   { href: "/writing", label: "写作" },
-  { href: "/services/writing", label: "作文精批" },
-  { href: "/services/speaking", label: "口语模考" },
+  { href: "/speaking", label: "口语" },
+  { href: "/assessment", label: "免费诊断" },
   { href: "/services/one-to-one", label: "一对一课程" },
 ];
 

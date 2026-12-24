@@ -1,5 +1,7 @@
 // localStorage persistence for writing practice sessions
 
+import { studyStore } from "@/lib/study-store";
+
 export interface PracticeSession {
   id: string;
   date: string;
@@ -24,19 +26,20 @@ const DRAFT_KEY = "ielts-practice-draft";
 
 // ─── History ────────────────────────────────────────────────────
 
-export function savePracticeSession(session: PracticeSession): void {
+export function savePracticeSession(session: PracticeSession): boolean {
   try {
     const history = loadPracticeHistory();
     history.push(session);
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    studyStore.setItem(HISTORY_KEY, JSON.stringify(history));
+    return true;
   } catch {
-    // Silently fail — storage full or unavailable
+    return false;
   }
 }
 
 export function loadPracticeHistory(): PracticeSession[] {
   try {
-    const raw = localStorage.getItem(HISTORY_KEY);
+    const raw = studyStore.getItem(HISTORY_KEY);
     if (!raw) return [];
     return JSON.parse(raw) as PracticeSession[];
   } catch {
@@ -46,7 +49,7 @@ export function loadPracticeHistory(): PracticeSession[] {
 
 export function clearPracticeHistory(): void {
   try {
-    localStorage.removeItem(HISTORY_KEY);
+    studyStore.removeItem(HISTORY_KEY);
   } catch {
     // Silently fail
   }
@@ -56,7 +59,7 @@ export function clearPracticeHistory(): void {
 
 export function savePracticeDraft(draft: PracticeDraft): void {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    studyStore.setItem(DRAFT_KEY, JSON.stringify(draft));
   } catch {
     // Silently fail
   }
@@ -64,7 +67,7 @@ export function savePracticeDraft(draft: PracticeDraft): void {
 
 export function loadPracticeDraft(): PracticeDraft | null {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
+    const raw = studyStore.getItem(DRAFT_KEY);
     if (!raw) return null;
     return JSON.parse(raw) as PracticeDraft;
   } catch {
@@ -74,7 +77,7 @@ export function loadPracticeDraft(): PracticeDraft | null {
 
 export function clearPracticeDraft(): void {
   try {
-    localStorage.removeItem(DRAFT_KEY);
+    studyStore.removeItem(DRAFT_KEY);
   } catch {
     // Silently fail
   }

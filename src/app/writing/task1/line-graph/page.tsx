@@ -52,6 +52,7 @@ Summarise the information by selecting and reporting the main features, and make
             <strong>正文 2 — 大学 B、C、D：</strong>University B also experienced considerable growth, rising from 3,000 in 2000 to 9,000 in 2015, though at a notably slower pace than University A. The most pronounced increase occurred between 2005 and 2010. University C displayed a more modest upward trend, growing consistently from 1,000 to 6,000 over the period. University D recorded the least growth among the four institutions, with numbers increasing from just 500 students in 2000 to 3,000 by 2015 — a steady but unremarkable rise with no significant fluctuations.
           </p>
         </SampleCard>
+        <PracticeCTA promptId="line-graph-aus-unis" />
       </section>
 
       {/* ===== SAMPLE 2: IDP Band 9 Asia Urban ===== */}
@@ -82,6 +83,7 @@ Summarise the information by selecting and reporting the main features, and make
             <strong>正文 2 — 印尼和泰国 (低起点，快速增长)：</strong>In contrast, Indonesia and Thailand started from lower bases in 1970, at around 12% and 19% respectively. Indonesia grew steadily throughout the period, overtaking Thailand in 2000 and the Philippines in 2010, and is forecast to reach approximately 55% by 2040. Thailand increased gradually and is expected to reach around 40% by the end of the projection period.
           </p>
         </SampleCard>
+        <PracticeCTA promptId="line-graph-asia-urban" />
       </section>
 
       {/* Trend Vocabulary */}
@@ -253,7 +255,7 @@ Summarise the information by selecting and reporting the main features, and make
           </div>
         </div>
       </div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

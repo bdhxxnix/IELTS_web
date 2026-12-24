@@ -1,0 +1,11 @@
+舞蹈课场地与舞种
+
+饼图看场地占比，柱状图看人数。比较两个年龄组偏好相反的舞种。
+
+The charts describe where young people in an Australian town take dance lessons and compare enrolment in three styles of dance across two age groups.
+
+Overall, private studios host nearly half of all classes. Ballet is the most popular choice among children under eleven, whereas modern dance attracts the largest number of older students. Tap has a more even age distribution.
+
+Private studios account for 48% of classes, exactly twice the share held in school halls after lessons finish. Community halls and other venues together accommodate a further 18%, leaving college studios with the smallest proportion, at 10%.
+
+Approximately 600 younger children attend ballet lessons, double the corresponding number of students aged eleven to sixteen. The pattern is reversed for modern dance, which attracts just over 500 older students but only about 300 younger ones. The gap between the groups is much smaller in tap classes. Around 450 children under eleven study tap, compared with roughly 420 in the older age group.

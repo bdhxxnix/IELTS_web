@@ -35,6 +35,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 — 从大到小：</strong>Fiction books made up the largest segment, accounting for 35% of total sales. Non-Fiction followed as the second most popular category, representing a quarter of all books sold. Children&apos;s Books accounted for one-fifth of the total, at 20%. Science and Technology titles contributed 15% of overall sales, while the remaining 5% fell into the Other category.</p>
           <p><strong>概述：</strong>Overall, Fiction and Non-Fiction books dominate the bookstore&apos;s sales, together making up 60% of the total. The remaining 40% is distributed across Children&apos;s Books, Science &amp; Technology, and Other categories, with the latter two representing more niche interests.</p>
         </SampleCard>
+        <PracticeCTA promptId="pie-chart-books" />
       </section>
 
       {/* SAMPLE 2: DYNAMIC */}
@@ -47,6 +48,7 @@ Summarise the information by selecting and reporting the main features, and make
           <p><strong>正文 1 — 上升的来源（四个合并为一段）：</strong>Coal rose from 29.80% in 1995 to 30.93% in 2005. Gas increased from 29.63% to 30.31%. Nuclear grew significantly from 6.40% to 10.10%, while other sources climbed from 4.90% to 9.10%.</p>
           <p><strong>正文 2 — 唯一下降的来源：</strong>In contrast, petrol was the only energy source that fell over the period. It dropped from 29.27% in 1995 to 19.55% in 2005 — a significant decline of nearly 10 percentage points. Despite this fall, petrol remained one of the three largest energy sources in France in 2005.</p>
         </SampleCard>
+        <PracticeCTA promptId="pie-chart-france-energy" />
       </section>
 
       {/* Strategy comparison */}
@@ -70,7 +72,7 @@ Summarise the information by selecting and reporting the main features, and make
       </section>
 
       <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/50 p-6"><div className="flex gap-3"><Lightbulb size={22} weight="duotone" className="text-blue-500 flex-shrink-0 mt-0.5" /><div><h3 className="text-base font-semibold text-slate-900">核心要点</h3><ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600 text-chinese"><li>1. <strong>先数有几张饼图</strong>——一张 = 静态，两张或更多 = 动态</li><li>2. 静态从大到小描述，概述强调分布模式</li><li>3. 动态概述强调<strong>份额转移</strong>（最大的变化是什么）</li><li>4. 正文2中<strong>同时嵌入对比</strong>——不要单独描述第二年再回头比较</li><li>5. 区分 <strong>percentage points</strong>（百分点）和 <strong>percent</strong>（百分比）</li></ul></div></div></div>
-      <PracticeCTA className="mt-12" />
+      
     </div>
   );
 }

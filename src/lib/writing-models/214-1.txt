@@ -1,0 +1,11 @@
+大学图书馆满意度
+
+将非常满意与比较满意相加，对比服务评价和资源可用性。
+
+The pie chart shows the composition of a university library’s users, while the table summarises their opinions of five aspects of the service.
+
+Overall, full-time students made up more than two thirds of library users. Staff received particularly favourable ratings, whereas the availability of journals and the reliability of the wireless network attracted the greatest levels of dissatisfaction.
+
+Full-time undergraduates accounted for 44% of users, followed by full-time postgraduates at 25%. A further 16% were postgraduate students studying part time. Distance learners and academic staff represented much smaller proportions, at 8% and 7% respectively.
+
+All respondents were at least fairly satisfied with both staff helpfulness and opening hours. However, the proportion who were very satisfied was considerably higher for staff than for opening hours, at 95% compared with 65%. Half of those surveyed were very satisfied with the availability of books, and only 10% were dissatisfied. The corresponding dissatisfaction rate was twice as high for journals, at 20%, closely followed by Wi-Fi reliability at 19%.

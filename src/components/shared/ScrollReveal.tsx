@@ -28,6 +28,7 @@ export function ScrollReveal({
 
   return (
     <motion.div
+      data-scroll-reveal=""
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}

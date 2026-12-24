@@ -1,0 +1,30 @@
+.pen-card,.pen-focus {
+  background:white; color:var(--text-strong); border:1px solid var(--line);
+  border-radius:16px; padding:clamp(16px,2vw,28px); min-width:0; overflow-wrap:anywhere;
+}
+.pen-card h2 { font-size:1.15rem; font-weight:700; }
+.pen-row { display:grid; grid-template-columns:minmax(6em,30%) 1fr; gap:12px; border-top:1px solid var(--line); padding:15px 0; }
+.pen-row a,.pen-link { font-size:.93rem; font-weight:600; }
+.pen-row div a,.pen-link,.pen-tabs [aria-current] { display:block; color:var(--ink); }
+.pen-row div a+a { margin-top:10px; }
+.pen-row a:hover,.pen-link:hover { text-decoration:underline; text-underline-offset:4px; }
+.pen-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-block:18px; }
+.pen-tabs button { border-radius:9px; font-weight:600; padding:9px 12px; font-size:14px; }
+.pen-tabs button:hover,.pen-tabs [aria-current] { background:#e6edff; }
+.pen-tip { margin-top:16px; border-left:3px solid #7396ee; padding:10px 15px; background:var(--color-page); line-height:1.8; }
+.pen-columns { display:grid; gap:20px; grid-template-columns:1fr 1.15fr; align-items:start; margin-top:16px; }
+.pen-card [lang=en] { line-height:1.85; font-size:17px; }
+.pen-card :is(textarea,input[type=text]),.pen-card .exam-clock { border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.pen-card :is(textarea,input[type=text]) { display:block; width:100%; margin-top:7px; font-size:16px; font-weight:400; }
+.pen-primary { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; font-size:14px; font-weight:600; border-radius:10px; color:white; background:var(--ink); }
+.pen-primary:hover { background:#193ca7; }
+.pen-primary:disabled,.pen-tabs button:disabled { opacity:.48; cursor:default; }
+.pen-focus { position:fixed; inset:0; border:0; border-radius:0; z-index:100; overflow:auto; }
+.pen-card summary { cursor:pointer; font-weight:600; }
+html[data-theme=dark] :is(.pen-card,.pen-focus) { background:#1a2638; }
+html[data-theme=dark] :is(.pen-link,.pen-row div a,.pen-card .text-blue-700,.pen-tabs [aria-current],.pen-card .exam-clock b) { color:#afc8ff; }
+html[data-theme=dark] .pen-tabs :is(button:hover,[aria-current]) { background:#293b5e; }
+@media(max-width:800px) {
+  .pen-columns { grid-template-columns:minmax(0,1fr); }
+  .pen-tabs button { padding-inline:7px; }
+}

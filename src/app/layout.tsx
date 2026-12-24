@@ -1,10 +1,11 @@
+import { StudySession } from "@/components/study/StudySession";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "[BRAND_NAME] - 雅思冲刺诊断与个性化辅导平台",
-    template: "%s | [BRAND_NAME]",
+    default: "IELTS 自习室 - 雅思冲刺诊断与个性化辅导平台",
+    template: "%s | IELTS 自习室",
   },
   description:
     "面向已有雅思基础、目标6.5-7.5分的中国考生。通过免费冲刺诊断、专业作文精批和一对一教师指导，帮你找到真正的卡分点，制定可执行的冲刺计划。",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "雅思诊断",
   ],
   openGraph: {
-    title: "[BRAND_NAME] - 雅思冲刺诊断平台",
+    title: "IELTS 自习室 - 雅思冲刺诊断平台",
     description: "找到真正的卡分点，制定可执行的冲刺计划",
     type: "website",
     locale: "zh_CN",
@@ -33,8 +34,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.dataset.theme = localStorage.getItem("ielts_theme") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }' }} />
         {/* Fonts loaded at runtime via CDN — avoids build-time network dependency */}
         <link
           rel="stylesheet"
@@ -51,7 +53,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased" suppressHydrationWarning><StudySession>{children}</StudySession></body>
     </html>
   );
 }
