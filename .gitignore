@@ -1,0 +1,7 @@
+
+# Local AI skills
+.agents/skills/
+.claude/skills/
+.codex/skills/
+.chatgpt/skills/
+skills-lock.json
