@@ -32,7 +32,8 @@ export function groupExercises(paper: PaperText, volume: Volume, test: number): 
   for (let part = 1; part <= 4; part++) {
     const lines = paper["l" + part] || [];
     const headings = lines.map((line, index) => /^Questions?\b/i.test(line) ? index : -1).filter(index => index >= 0);
-    const ranges = headings.length ? headings.map((start, i) => [start, headings[i + 1] ?? lines.length] as const) : [[0, lines.length] as const];
+    if (headings[0] !== 0) headings.unshift(0);
+    const ranges = headings.map((start, i) => [start, headings[i + 1] ?? lines.length] as const);
     for (const [start, end] of ranges) {
       const block = lines.slice(start, end);
       const questions = [...new Set(block.flatMap(markers))].sort((a, b) => a - b);
