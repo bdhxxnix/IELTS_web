@@ -96,7 +96,7 @@ export function EssayGrade(input: EssayGradeProps) {
         }, undefined, { timeout: 70000 });
         if (controller.signal.aborted || uid !== await session() || request.current !== controller) return;
         if (reply?.code === "LOGIN") return setLogin(true);
-        if (reply?.code === "LIMIT") return setMessage("今天的 3 次 AI 批改已用完，北京时间零点重置。");
+        if (reply?.code === "LIMIT") return setMessage("今日账号或全站 AI 批改额度已用完，北京时间零点重置。");
         if (reply?.code === "INVALID") return setMessage("无法评估这篇作文，请检查题目和英文正文。");
         if (reply?.code !== "OK" || !reply.result) throw new Error("Unavailable");
         const assessment: EssayResult = reply.result;
