@@ -413,5 +413,20 @@
     "What do you think are the most important scientific discoveries in the last 100 years?",
     "Do you agree or disagree that there are no more major scientific discoveries left to make?",
     "Who should pay for scientific research — governments or private companies?"
+  ],
+  "w1": [
+    "WRITING TASK 1",
+    "You should spend about 20 minutes on this task.",
+    "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years.",
+    "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "Write at least 150 words.",
+    "@chart"
+  ],
+  "w2": [
+    "You should spend about 40 minutes on this task.",
+    "Write about the following topic:",
+    "In some cultures, children are often told that they can achieve anything if they try hard enough. What are the advantages and disadvantages of giving children this message?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+    "Write at least 250 words."
   ]
 }

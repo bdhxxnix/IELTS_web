@@ -1,0 +1,11 @@
+方便面的生产流程
+
+按面团加工和面饼包装分段，说明水、油和调味料分别在哪一步加入。
+
+The diagram illustrates the eight stages involved in manufacturing instant noodles, from the storage of flour to the sealing of individual cups.
+
+Overall, the process begins with the preparation of dough, which is progressively shaped into portions of noodles. These portions are cooked and dried before other ingredients are added and the finished product is packaged.
+
+First, a tanker delivers flour to a pair of large storage silos. Flour from the silos is fed into a mixer, where it is combined with water and oil to make dough. The dough passes through a series of rollers that flatten it into continuous sheets. These sheets are then cut into narrow strips of equal width.
+
+In the fifth stage, the strips are formed into circular discs. The discs are cooked in oil and subsequently dried. Each portion is placed in a cup, to which vegetables and spices are added. Finally, the filled cups are labelled and sealed, ready for distribution.

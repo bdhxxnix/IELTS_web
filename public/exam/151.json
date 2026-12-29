@@ -381,5 +381,20 @@
     "Do you think hotel work is a good career for life?",
     "How does working in a big hotel compare with working in a small hotel?",
     "What skills are needed to be a successful hotel manager?"
+  ],
+  "w1": [
+    "WRITING TASK 1",
+    "You should spend about 20 minutes on this task.",
+    "The chart below shows the results of a survey about people’s coffee and tea buying and drinking habits in five Australian cities.",
+    "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "Write at least 150 words.",
+    "@chart"
+  ],
+  "w2": [
+    "You should spend about 40 minutes on this task.",
+    "Write about the following topic:",
+    "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+    "Write at least 250 words."
   ]
 }

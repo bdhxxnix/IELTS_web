@@ -1,0 +1,11 @@
+家电普及率与家务时间
+
+概括两组趋势的方向，避免把时间上的相关性直接写成因果关系。
+
+The two graphs compare household ownership of three electrical appliances with the average time spent on housework each week in one country between 1920 and 2019.
+
+Overall, all three appliances became more common, with refrigerators and vacuum cleaners eventually reaching every household. Over the same period, weekly housework fell to a fifth of its original level.
+
+In 1920, washing machines were the most widely owned appliance, found in 40% of homes, compared with 30% for vacuum cleaners and almost zero for refrigerators. Refrigerator ownership rose particularly rapidly, reaching 90% in 1960 and 100% in 1980. Vacuum cleaners achieved universal coverage twenty years later. Washing machine ownership, by contrast, dipped slightly between 1960 and 1980 before recovering to approximately 75% in 2019.
+
+Households spent an average of 50 hours per week on domestic tasks in 1920. This figure dropped by 30 hours over the next four decades up to 1960, when it stood at 20 hours. It then decreased more slowly to ten hours by 2019.

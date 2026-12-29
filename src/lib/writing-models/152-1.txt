@@ -1,0 +1,11 @@
+加勒比海岛游客人数
+
+区分游客总数和两类住宿人数，用 2016 年两条曲线的交叉说明结构变化。
+
+The graph shows how many visitors a Caribbean island received each year from 2010 to 2017, distinguishing between those who stayed on the island and those who slept on cruise ships.
+
+Overall, annual arrivals more than tripled. Visitors staying on the island initially outnumbered those accommodated on ships, but the position was reversed in the final two years.
+
+In 2010, three quarters of the island’s one million visitors stayed ashore. That number remained unchanged in 2011 and then doubled to 1.5 million by 2013. It held steady for another two years before falling to 1.25 million in 2016 and recovering in 2017.
+
+The number staying aboard ships fluctuated between a quarter and half a million until 2012. It then increased every year, reaching two million in 2017. In 2016, growth in this group exactly offset the decline in visitors staying ashore, leaving the total unchanged at 2.75 million. A year later the combined figure reached 3.5 million.

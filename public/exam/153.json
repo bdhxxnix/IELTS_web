@@ -379,5 +379,20 @@
     "Do you think it is easy for famous people to earn a lot of money?",
     "Why might famous people enjoy having fans?",
     "In what ways could famous people use their influence to do good things in the world?"
+  ],
+  "w1": [
+    "WRITING TASK 1",
+    "You should spend about 20 minutes on this task.",
+    "The diagram below shows how instant noodles are manufactured.",
+    "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "Write at least 150 words.",
+    "@chart"
+  ],
+  "w2": [
+    "You should spend about 40 minutes on this task.",
+    "Write about the following topic:",
+    "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it. Discuss both these views and give your own opinion.",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+    "Write at least 250 words."
   ]
 }

@@ -6,19 +6,19 @@ export const metadata = { title: "写作题型练习" };
 
 // Paper numbers follow the Cambridge volume and Test number.
 const papers: Record<string, string[]> = {
-  "line-graph": ["174", "181", "184", "191", "211"],
-  "bar-chart": ["173", "182"],
+  "line-graph": ["152", "161", "174", "181", "184", "191", "211"],
+  "bar-chart": ["151", "173", "182"],
   "pie-chart": [],
   table: ["201"],
-  process: ["193", "204", "213"],
-  map: ["171", "183", "192", "202", "212"],
-  "mixed-charts": ["172", "194", "203", "214"],
-  opinion: ["181", "192", "193", "201", "211"],
-  discussion: ["173", "182", "191", "212"],
-  "advantages-disadvantages": [],
+  process: ["153", "162", "164", "193", "204", "213"],
+  map: ["163", "171", "183", "192", "202", "212"],
+  "mixed-charts": ["154", "172", "194", "203", "214"],
+  opinion: ["152", "163", "181", "192", "193", "201", "211"],
+  discussion: ["153", "173", "182", "191", "212"],
+  "advantages-disadvantages": ["154"],
   "problems-solutions": [],
-  "two-part": ["172", "202", "204", "214"],
-  outweigh: ["171", "184", "203", "213"],
+  "two-part": ["151", "161", "162", "172", "202", "204", "214"],
+  outweigh: ["164", "171", "184", "203", "213"],
   "positive-negative": ["174", "183", "194"],
 };
 

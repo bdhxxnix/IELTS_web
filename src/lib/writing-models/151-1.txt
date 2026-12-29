@@ -1,0 +1,11 @@
+澳大利亚五个城市的饮品消费
+
+先找出五座城市共同的最低项，再说明阿德莱德为何是例外。
+
+The bar chart compares the proportions of residents of five Australian cities who bought fresh or instant coffee or visited a café for tea or coffee during a four-week period.
+
+Going to a café was the most popular activity in four cities. Adelaide was the exception, with virtually equal figures for café visits and instant coffee purchases. Buying fresh coffee came last everywhere.
+
+Melbourne and Hobart recorded the highest rates of café attendance, at approximately 64% each, followed closely by Sydney at 61%. In Brisbane the figure was about 55%, while in Adelaide it was just under half.
+
+Hobart also led in instant coffee purchases, at around 54%, slightly ahead of Brisbane. The equivalent figures ranged from 46% in Sydney to 50% in Adelaide. Sydney, however, had the largest proportion of fresh coffee buyers, at roughly 44%. Melbourne was only a percentage point behind, whereas in Brisbane and Adelaide barely a third of residents had bought fresh coffee.

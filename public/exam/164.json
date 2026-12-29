@@ -375,5 +375,20 @@
     "In what ways can technology in the classroom be helpful?",
     "Do you agree that students are often better at using technology than their teachers?",
     "Do you believe that computers will ever replace human teachers?"
+  ],
+  "w1": [
+    "WRITING TASK 1",
+    "You should spend about 20 minutes on this task.",
+    "The diagram below shows the process for recycling plastic bottles.",
+    "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "Write at least 150 words.",
+    "@chart"
+  ],
+  "w2": [
+    "You should spend about 40 minutes on this task.",
+    "Write about the following topic:",
+    "In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+    "Write at least 250 words."
   ]
 }
