@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils/cn";
 
 interface FileUploaderProps {
   onFileSelect: (file: File) => void;
+  validateFile?: (file: File) => Promise<string>;
   accept?: string;
   maxSizeMB?: number;
   label?: string;
@@ -13,6 +14,7 @@ interface FileUploaderProps {
 
 export function FileUploader({
   onFileSelect,
+  validateFile,
   accept = ".pdf,.docx,.txt",
   maxSizeMB = 10,
   label = "上传文件",
@@ -22,17 +24,27 @@ export function FileUploader({
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const selection = useRef(0);
   const validateAndSet = useCallback(
-    (file: File) => {
+    async (file: File) => {
+      const version = ++selection.current;
       setError(null);
       if (file.size > maxSizeMB * 1024 * 1024) {
         setError(`文件大小不能超过${maxSizeMB}MB`);
         return;
       }
+      if (validateFile) {
+        const problem = await validateFile(file);
+        if (version !== selection.current) return;
+        if (problem) {
+          setError(problem);
+          return;
+        }
+      }
       setSelectedFile(file);
       onFileSelect(file);
     },
-    [maxSizeMB, onFileSelect],
+    [maxSizeMB, onFileSelect, validateFile],
   );
 
   const handleDrop = useCallback(
@@ -54,6 +66,7 @@ export function FileUploader({
   );
 
   const removeFile = useCallback(() => {
+    selection.current++;
     setSelectedFile(null);
     setError(null);
     if (inputRef.current) inputRef.current.value = "";
@@ -74,7 +87,7 @@ export function FileUploader({
           </p>
         </div>
         <button
-          onClick={removeFile}
+          type="button" aria-label="移除文件" onClick={removeFile}
           className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-red-50 hover:text-red-500"
         >
           <X size={18} />

@@ -2,6 +2,7 @@
 
 import type { AssessmentData } from "@/lib/types";
 import { Textarea } from "@/components/shared/Textarea";
+import { validateWritingFile } from "@/lib/writing-file";
 import { FileUploader } from "./FileUploader";
 
 interface StepWritingProps {
@@ -46,7 +47,7 @@ export function StepWriting({ data, updateData, errors }: StepWritingProps) {
       <div>
         <h2 className="text-2xl font-semibold text-slate-900">提交一篇作文</h2>
         <p className="mt-2 text-sm text-slate-500">
-          选择一个写作题目，粘贴你的作文或上传文件。以下题目均为本平台原创诊断题目，非IELTS官方真题。
+          选择一个写作题目，粘贴作文或选择文件。选择文件只在本机检查格式并记录文件名，文件不会上传或参与评分。以下题目均为本平台原创诊断题目，非IELTS官方真题。
         </p>
       </div>
 
@@ -93,13 +94,18 @@ export function StepWriting({ data, updateData, errors }: StepWritingProps) {
 
       {/* File upload */}
       <div>
-        <p className="mb-2 text-sm font-medium text-slate-700">或上传文件</p>
-        <FileUploader
+        <p className="mb-2 text-sm font-medium text-slate-700">或记录作文文件名</p>
+        {data.writingFileName && <p className="mb-2 break-all text-sm">
+          已记录 {data.writingFileName} <button type="button" onClick={() => updateData({ writingFileName: null })}>移除记录</button>
+        </p>}
+        {!data.writingFileName && <FileUploader
+          label="选择作文文件"
+          validateFile={validateWritingFile}
           onFileSelect={(file) =>
             updateData({ writingFileName: file.name })
           }
           accept=".pdf,.docx,.txt"
-        />
+        />}
       </div>
     </div>
   );

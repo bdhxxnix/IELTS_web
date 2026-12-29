@@ -36,7 +36,7 @@ export function EssayGrade(input: EssayGradeProps) {
   const [local, setLocal] = useState(false);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   useEffect(() => {
-    setLocal(["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname));
+    if (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_LOCAL_GRADING === "true") setLocal(["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname));
   }, []);
   const request = useRef<AbortController | null>(null);
   useEffect(() => {
@@ -53,11 +53,12 @@ export function EssayGrade(input: EssayGradeProps) {
   }, [text, task, prompt, reference, promptId]);
 
   async function assess(remote = false) {
-    if (request.current && !local) return;
+    if (request.current && !pending) return;
     if (pending) {
       request.current?.abort();
       request.current = null;
       setPending(false);
+      setMessage(local ? "已取消批改。" : "已停止等待。已提交的请求可能仍会计入今日次数。");
       return;
     }
     if (review && !remote) {
@@ -74,7 +75,13 @@ export function EssayGrade(input: EssayGradeProps) {
     const controller = new AbortController();
     request.current = controller;
     setPending(true);
-    const timeout = window.setTimeout(() => controller.abort(), 420000);
+    const timeout = window.setTimeout(() => {
+      if (request.current !== controller) return;
+      controller.abort();
+      request.current = null;
+      setPending(false);
+      setMessage("批改超时，请稍后重试。");
+    }, remote ? 70000 : 420000);
     try {
       if (remote) {
         const uid = await session();
@@ -102,6 +109,7 @@ export function EssayGrade(input: EssayGradeProps) {
         setMessage(saved ? "已保存到「我的作文」。" : "保存失败，请复制批改结果。");
         return;
       }
+      if (process.env.NODE_ENV !== "development" && process.env.NEXT_PUBLIC_LOCAL_GRADING !== "true") return;
       const assessment = await grade(input, controller.signal);
       if (request.current !== controller) return;
       setResult(assessment);
@@ -122,10 +130,10 @@ export function EssayGrade(input: EssayGradeProps) {
 
   return (
     <section lang="zh-CN" className="mt-4 text-sm leading-6">
-      <button type="button" disabled={!text.trim() || (pending && !local)} onClick={()=>assess()}
+      <button type="button" disabled={!text.trim()} onClick={()=>assess()}
         title={!text.trim() ? "请输入作文后即可批改" : undefined}
         className="exam-grade rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
-        {pending ? (local ? "取消批改" : "正在批改…") : review ? "收起反馈" : "批改作文"}
+        {pending ? (local ? "取消批改" : "停止等待") : review ? "收起反馈" : "批改作文"}
       </button>
       {input.checklist?.length ? <details className="essay-self-check">
         <summary>完成自评清单</summary>
