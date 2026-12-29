@@ -26,6 +26,7 @@ export interface PracticeDraft {
   promptId: string;
   essayText: string;
   startedAt: number;
+  elapsedSeconds?: number;
   durationMinutes: number;
 }
 
@@ -72,11 +73,12 @@ export function clearPracticeHistory(): void {
 
 // ─── Draft (auto-save) ──────────────────────────────────────────
 
-export function savePracticeDraft(draft: PracticeDraft): void {
+export function savePracticeDraft(draft: PracticeDraft): boolean {
   try {
     studyStore.setItem(DRAFT_KEY, JSON.stringify(draft));
+    return true;
   } catch {
-    // Silently fail
+    return false;
   }
 }
 

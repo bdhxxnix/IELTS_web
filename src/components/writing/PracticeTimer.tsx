@@ -5,6 +5,7 @@ import { Timer, Pause } from "@phosphor-icons/react";
 
 interface PracticeTimerProps {
   durationMinutes: number;
+  elapsedSeconds?: number;
   running: boolean;
   onTimeUp: () => void;
   className?: string;
@@ -12,11 +13,12 @@ interface PracticeTimerProps {
 
 export function PracticeTimer({
   durationMinutes,
+  elapsedSeconds = 0,
   running,
   onTimeUp,
   className = "",
 }: PracticeTimerProps) {
-  const totalSeconds = durationMinutes * 60;
+  const totalSeconds = Math.max(1, durationMinutes * 60 - elapsedSeconds);
   const [remaining, setRemaining] = useState(totalSeconds);
   const onTimeUpRef = useRef(onTimeUp);
   onTimeUpRef.current = onTimeUp;

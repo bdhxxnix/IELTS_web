@@ -3,7 +3,7 @@
 import { EssayGrade } from "@/components/writing/EssayGrade";
 import { Annotations } from "@/components/study/Annotations";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Textarea } from "@/components/shared/Textarea";
@@ -84,25 +84,21 @@ export function PracticeWorkspace() {
     }
   }, []);
 
-  // Auto-save draft every 10s during writing
-  const autoSaveRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  useEffect(() => {
-    if (phase === "writing" && taskMode && selectedPromptId) {
-      autoSaveRef.current = setInterval(() => {
-        savePracticeDraft({
-          taskType: taskMode,
-          promptId: selectedPromptId,
-          essayText,
-          startedAt: startTime ?? Date.now(),
-          durationMinutes:
-            taskMode === "task1" ? TASK1_DURATION : TASK2_DURATION,
-        });
-      }, 10000);
-    }
-    return () => {
-      if (autoSaveRef.current) clearInterval(autoSaveRef.current);
-    };
-  }, [phase, taskMode, selectedPromptId, essayText, startTime]);
+  const [saveError, setSaveError] = useState(false);
+  const [resumedSeconds, setResumedSeconds] = useState(0);
+
+  function editEssay(value: string) {
+    setEssayText(value);
+    if (!taskMode || !selectedPromptId || !startTime) return;
+    setSaveError(!savePracticeDraft({
+      taskType: taskMode,
+      promptId: selectedPromptId,
+      essayText: value,
+      startedAt: startTime,
+      elapsedSeconds: Math.max(0, Math.floor((Date.now() - startTime) / 1000)),
+      durationMinutes: taskMode === "task1" ? TASK1_DURATION : TASK2_DURATION,
+    }));
+  }
 
   // Navigate phases
   const goTo = useCallback(
@@ -120,7 +116,9 @@ export function PracticeWorkspace() {
     setTaskMode(pendingDraft.taskType);
     setSelectedPromptId(pendingDraft.promptId);
     setEssayText(pendingDraft.essayText);
-    setStartTime(Date.now());
+    const elapsed = Math.min(pendingDraft.elapsedSeconds ?? 0, pendingDraft.durationMinutes * 60 - 1);
+    setResumedSeconds(elapsed);
+    setStartTime(Date.now() - elapsed * 1000);
     setTimerRunning(true);
     setShowResumePrompt(false);
     setPendingDraft(null);
@@ -154,6 +152,8 @@ export function PracticeWorkspace() {
     }
     setEssayText("");
     setTimerRunning(true);
+    setResumedSeconds(0);
+    setSaveError(false);
     setStartTime(Date.now());
     goTo("writing", 1);
   };
@@ -177,7 +177,11 @@ export function PracticeWorkspace() {
         timeTakenSeconds: elapsed,
         checklistScores: {},
       };
-      savePracticeSession(session);
+      if (!savePracticeSession(session)) {
+        setSaveError(true);
+        return;
+      }
+      setSaveError(false);
       clearPracticeDraft();
     }
 
@@ -459,6 +463,7 @@ export function PracticeWorkspace() {
       <div className="flex items-center justify-between mb-4">
         <PracticeTimer
           durationMinutes={duration}
+          elapsedSeconds={resumedSeconds}
           running={timerRunning}
           onTimeUp={handleTimeUp}
         />
@@ -478,10 +483,11 @@ export function PracticeWorkspace() {
         }
         rows={taskMode === "task1" ? 16 : 20}
         value={essayText}
-        onChange={(e) => setEssayText(e.target.value)}
+        onChange={(e) => editEssay(e.target.value)}
         className="font-serif"
       />
 
+      {saveError && <p role="alert">保存失败，请复制正文备份，释放存储空间后重试。</p>}
       {/* Bottom Bar */}
       <div className="mt-6 flex items-center justify-between">
         <button
@@ -654,7 +660,7 @@ export function PracticeWorkspace() {
                 继续
               </button>
               <button
-                onClick={handleDismissResume}
+                aria-label="丢弃草稿" onClick={handleDismissResume}
                 className="rounded-full p-1.5 text-amber-400 hover:text-amber-600 hover:bg-amber-100 transition-colors"
               >
                 <X size={16} />
@@ -664,9 +670,9 @@ export function PracticeWorkspace() {
         </div>
       )}
 
-      <AnimatePresence mode="wait" custom={direction}>
+      {!showResumePrompt && <AnimatePresence mode="wait" custom={direction}>
         {renderPhase()}
-      </AnimatePresence>
+      </AnimatePresence>}
     </div>
   );
 }
