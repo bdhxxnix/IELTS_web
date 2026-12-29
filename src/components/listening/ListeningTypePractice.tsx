@@ -138,9 +138,13 @@ export function ListeningTypePractice() {
               <h3 className="text-lg font-semibold text-slate-900">Questions {exercise.questions[0]}–{exercise.questions.at(-1)}</h3>
               <div className="flex flex-wrap items-center gap-3">
                 <button type="button" onClick={() => setFocusedId(focused ? null : exercise.id)} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-300 hover:text-blue-700">{focused ? "退出专注" : "专注模式"}</button>
-                <audio controls preload="none" className="h-9 max-w-full" src={base + "c" + exercise.volume + "/" + (exercise.test + 1) + "-" + exercise.part + ".mp3"} aria-label={"Questions " + exercise.questions[0] + "–" + exercise.questions.at(-1) + " 听力音频"} />
+                {!exercise.scriptOnly && <audio controls preload="none" className="h-9 max-w-full" src={base + "c" + exercise.volume + "/" + (exercise.test + 1) + "-" + exercise.part + ".mp3"} aria-label={"Questions " + exercise.questions[0] + "–" + exercise.questions.at(-1) + " 听力音频"} />}
               </div>
             </div>
+            {exercise.scriptOnly && <details className="mb-4">
+              <summary>本部分暂无录音，展开原文练习</summary>
+              {exercise.scriptOnly.map((line, i) => <p key={i}>{line}</p>)}
+            </details>}
             {exercise.type === "map" && (() => {
               const mapPath = base + "exam/" + exercise.volume + (exercise.test + 1) + "map.jpg";
               return <figure className="my-4" key="map-image">

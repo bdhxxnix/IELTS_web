@@ -153,7 +153,9 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
   const [scriptRetry, setScriptRetry] = useState(0);
   const review = attempts[reviewIndex];
   const reviewScope = id + skill[0] + (reviewPart + 1);
-  const transcript = scripts?.[reviewPart] ?? content?.["a" + (reviewPart + 1)];
+  const scriptOnly = content?.["scriptOnly" + (part + 1)];
+  const reviewScriptOnly = content?.["scriptOnly" + (reviewPart + 1)];
+  const transcript = reviewScriptOnly ?? scripts?.[reviewPart] ?? content?.["a" + (reviewPart + 1)];
   const audio = useRef<HTMLAudioElement>(null);
 
   function openHistory() {
@@ -387,7 +389,7 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
           <div className="review-parts">
             {parts[skill].map((label, i) => <button key={label} aria-pressed={i === reviewPart}
               onClick={() => setReviewPart(i)}>{label}</button>)}
-            {skill === "listening" && <audio key={reviewPart} controls preload="none" aria-label="复听原音"
+            {skill === "listening" && !reviewScriptOnly && <audio key={reviewPart} controls preload="none" aria-label="复听原音"
               src={media + (test+1) + "-" + (reviewPart+1) + ".mp3"} />}
           </div>
           <div className="review-columns" key={reviewIndex + "-" + reviewPart}>
@@ -410,7 +412,11 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
         </>}
       </div>
     </dialog>}
-    {skill==="listening" && <audio ref={audio} key={part} controls aria-label="听力原音" preload="metadata" src={media+(test+1)+"-"+(part+1)+".mp3"}/>}
+    {skill === "listening" && scriptOnly && <details>
+      <summary>本部分暂无录音，展开原文练习</summary>
+      {scriptOnly.map((line, i) => <p key={i}>{line}</p>)}
+    </details>}
+    {skill==="listening" && !scriptOnly && <audio ref={audio} key={part} controls aria-label="听力原音" preload="metadata" src={media+(test+1)+"-"+(part+1)+".mp3"}/>}
     {split && <div className="exam-mobile-tabs">
       <button aria-pressed={mobilePane==="text"} onClick={() => setMobilePane("text")}>{caption}</button>
       <button aria-pressed={mobilePane==="answer"} onClick={() => setMobilePane("answer")}>{editor}</button>

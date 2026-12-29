@@ -10,6 +10,7 @@ export type Exercise = {
   type: QuestionType;
   lines: string[];
   controls: string[];
+  scriptOnly?: string[];
 };
 function markers(line: string) {
   const result: number[] = [];
@@ -41,14 +42,14 @@ export function groupExercises(paper: PaperText, volume: Volume, test: number): 
       const text = block.join(" ").toLowerCase();
       let type: QuestionType;
       if (text.includes("@map") || /label the map/.test(text)) type = "map";
-      else if (/match|each of the following|for each of the following|which comment|comments from the box/.test(text) ||
+      else if (/match|each topic|each of the following|for each of the following|which comment|comments from the box/.test(text) ||
         /choose (?:four|five|six|seven|eight|nine|ten) answers from (?:the )?box/.test(text) ||
         /write the correct letter,? a[–-][a-h],? next to/.test(text)) type = "matching";
       else if (/choose\s+(two|three|four|five|six)\s+letters/.test(text) ||
         questions.some(n => paired.includes(n) || paired.includes(n - 1))) type = "multiple-choice";
       else if (questions.every(n => !controls[n - 1])) type = "fill-blank";
       else type = "choice";
-      result.push({ id: volume + "-" + test + "-" + part + "-" + start, volume, test, part, questions, type, lines: block, controls });
+      result.push({ id: volume + "-" + test + "-" + part + "-" + start, volume, test, part, questions, type, lines: block, controls, scriptOnly: paper["scriptOnly" + part] });
     }
   }
   const merged: Exercise[] = [];
