@@ -12,6 +12,52 @@ function paper(
 // Slashes separate accepted variants, underscores preserve spaces.
 // Each pair index is the first question of an unordered two-answer group.
 export const books = {
+  15: {
+    tests: [
+      paper([12,13,15,17,18], [18,22,26,30], [30,31,32], 32),
+      paper([33,34,36,38,39], [39,42,46,51], [51,52,53], 53),
+      paper([54,56,58,59,60], [60,64,68,73], [73,74,75], 75),
+      paper([76,77,79,81,82], [82,86,90,95], [95,96,97], 97),
+    ],
+    keys: {
+      listening: [
+        "Jamieson afternoon communication week 10/ten suit passport personality feedback time A B A C river 1422 top pass steam capital G F A E B C C A B D shelter oil roads insects grass/grasses water soil dry simple nest/nests",
+        "Eustatis review dance Chat healthy posters wood lake insects blog C A B C E C B A G D B D B C G B D C H F irrigation women wire/wires seed/seeds posts transport preservation fish/fishes bees design",
+        "furniture meetings diary detail/details 1_year/one_year deliveries tidy team heavy customer B A C B C B B D A E page size graphic/graphics structure purpose assumption/assumptions A C C B mud clay metal hair bath/baths disease/diseases perfume salt science tax",
+        "journalist shopping Staunfirth return 23.70 online delay information platform/platforms parking D C G H A E A D A C B A B A A A B B A C wealth technology power textile/textiles machines newspapers local lighting windows advertising",
+      ],
+      reading: [
+        "oval husk seed mace FALSE NOT_GIVEN TRUE Arabs plague lime Run Mauritius tsunami C B E G D human_error car-sharing/car_sharing ownership mileage C D A E A C C D A B E A D E B expeditions/unique_expeditions uncontacted/isolated surface/land_surface",
+        "B C F D E A safety traffic carriageway mobile dangerous communities healthy F A D A genetic_traits heat_loss ears fat/insulating_fat emissions/carbon_emissions B C A C C A B B D F H C D E NOT_GIVEN YES NO NO",
+        "TRUE FALSE NOT_GIVEN TRUE NOT_GIVEN FALSE TRUE resignation materials miners family collectors income iii vi v x iv viii i wheels film filter waste performance servicing C B F A E D F B C G B D A A",
+        "water diet drought erosion desert branches/its_branches/huarango_branches/the_branches leaves_and_bark/bark_and_leaves/leaves_bark/bark_leaves trunk/its_trunk/huarango_trunk/the_trunk NOT_GIVEN FALSE TRUE FALSE NOT_GIVEN NOT_GIVEN FALSE TRUE FALSE FALSE TRUE words finger direction commands fires technology award D E F H B C D B YES NOT_GIVEN NO YES NOT_GIVEN D",
+      ],
+    },
+    pairs: { listening: [[29],[21,23],[17,19],[17,19]], reading: [[23,25],[],[],[]] },
+  },
+  16: {
+    tests: [
+      paper([12,13,15,17,18], [18,22,26,31], [31,32,33], 33),
+      paper([34,35,37,39,40], [40,44,49,54], [54,55,56], 56),
+      paper([57,58,60,62,63], [63,67,71,75], [75,76,77], 77),
+      paper([78,79,81,83,84], [84,88,92,97], [97,98,99], 99),
+    ],
+    keys: {
+      listening: [
+        "egg tower car animals bridge movie/film decorate Wednesdays Fradstone parking C A B C H C G B I A C E B E D C A H F G practical publication choices negative play capitalism depression logic opportunity practice/practise",
+        "frame 195 payment Grandparents colour/color hand background focus ten_days/10_days plastic C B A A C D A B B C B A C C history paper humans/people stress graph evaluate creativity therapy fitness balance brain motivation isolation calories obesity habit",
+        "park blue reference story rain snack medication helmet tent 199 A C B C D F A H C G C D C E C A B A A C grandmother decade equipment economic basic round bone rough style sheep",
+        "28th 550 Chervil garage garden parking wood bridge monument March C A B B C F A I E H B C B C C F D E B A spice/spices colony/settlement fat head movement balance/balancing brain smell rats forest",
+      ],
+      reading: [
+        "FALSE FALSE NOT_GIVEN TRUE TRUE FALSE TRUE violent tool meat photographer game frustration iv vii ii v i viii vi city priests trench location B D B D C D G E C F B A C A B C",
+        "TRUE NOT_GIVEN TRUE FALSE FALSE TRUE TRUE NOT_GIVEN Ridgeway documents soil fertility Rhiannon D C A G B H E YES NO NOT_GIVEN YES NOT_GIVEN NO B C B D D A C F G FALSE NOT_GIVEN NOT_GIVEN TRUE TRUE",
+        "FALSE NOT_GIVEN FALSE TRUE TRUE lightweight bronze levels hull triangular music grain towboats D C F H G B microorganisms/micro-organisms reindeer insects B C A C NOT_GIVEN TRUE TRUE NOT_GIVEN FALSE FALSE H D G C A warm/warm_winter summer mustard_plants/mustard_plant/mustard",
+        "posts canal ventilation lid weight climbing FALSE NOT_GIVEN FALSE TRUE gold architect/architect's_name/the_architect/the_architect's_name/architect's harbour/harbor/the_harbour/the_harbor A B D B D H F B C YES NO NOT_GIVEN YES iii vi ii i vii v C B A NO NOT_GIVEN YES NO YES",
+      ],
+    },
+    pairs: { listening: [[21,23],[19],[11,13,21,23],[21,23]], reading: [[25],[],[23,25],[]] },
+  },
   17: {
     tests: [
       paper([3,4,6,8,9], [9,13,17,21], [21,22,23], 23),

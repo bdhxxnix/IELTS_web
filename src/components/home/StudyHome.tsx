@@ -23,7 +23,7 @@ export function StudyHome() {
         <div>
           <p className="kicker">IELTS ACADEMIC</p>
           <h1 id="home-title">今天，练哪一科？</h1>
-          <p className="welcome-copy">用一段听写或一篇阅读热身，也可以从剑桥雅思 17–21 的 {paperCount} 套真题中选一套，按考试节奏练习。</p>
+          <p className="welcome-copy">用一段听写或一篇阅读热身，也可以从剑桥雅思 15–21 的 {paperCount} 套真题中选一套，按考试节奏练习。</p>
           <div className="welcome-actions mt-7 flex flex-wrap items-center gap-5">
             <Link href="/listening/real-exam" className="ink-link">开始听力真题 <ArrowUpRight size={18} weight="bold" aria-hidden="true" /><LinkProgress /></Link>
             <Link href="/assessment" className="home-secondary-link">评估备考重点</Link>
