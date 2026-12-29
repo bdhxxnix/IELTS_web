@@ -14,7 +14,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@cloudbase/js-sdk": "^3.12.1",
+    "@cloudbase/js-sdk": "^4.0.0",
     "@hookform/resolvers": "^3.9.1",
     "@phosphor-icons/react": "^2.1.7",
     "clsx": "^2.1.1",
