@@ -11,8 +11,8 @@ for (const volume of [15, 16]) {
     assert.equal(scripts.length, 4);
     for (const [i, script] of scripts.entries()) {
       assert.ok(script.join(" ").length > 1500);
-      if (id === "154" && i < 2) assert.deepEqual(paper["scriptOnly" + (i + 1)], script);
-      else assert.ok(statSync("public/c" + volume + "/" + (test + 1) + "-" + (i + 1) + ".mp3").size > 100000);
+      assert.equal(paper["scriptOnly" + (i + 1)], undefined);
+      assert.ok(statSync("public/c" + volume + "/" + (test + 1) + "-" + (i + 1) + ".mp3").size > 100000);
     }
     for (const skill of ["listening", "reading"]) {
       const keys = books[volume].keys[skill][test].split(" ");
