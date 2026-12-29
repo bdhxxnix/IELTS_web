@@ -4,7 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-public-env.mjs",
     "build": "next build",
+    "test": "node --test tests/*.mjs && node scripts/check-essay.mjs",
+    "test:database": "bash scripts/test-database.sh",
+    "test:grading": "node scripts/build-essay-function.mjs && node scripts/test-essay-function.mjs",
+    "package:pages": "node scripts/check-public-env.mjs && node scripts/prepare-pages.mjs",
     "start": "next start",
     "lint": "next lint"
   },

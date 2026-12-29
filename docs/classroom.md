@@ -20,7 +20,7 @@
 
 ## 管理员首次上线
 
-1. 确认 CloudBase 环境和数据库备份。用 `tcb db pg migration up -e <环境ID> --dry-run` 核对只有预期的迁移待执行。先按顺序应用至 `20261229140000_classroom_consent.sql`，再发布前端。既有成员保留原分享选择，旧版使用 UID 加班的入口将失效。确认后去掉 `--dry-run` 执行。现有师生绑定保留。
+1. 确认 CloudBase 环境和数据库备份。用 `tcb db pg migration up -e <环境ID> --dry-run` 核对只有预期的迁移待执行。按 [发布顺序](security-operations.md) 分阶段迁移数据库和前端。既有成员保留原分享选择，旧版使用 UID 加班的入口将失效。确认后去掉 `--dry-run` 执行。现有师生绑定保留。
 2. 在 CloudBase PostgreSQL 管理控制台签发激活码。已有用户优先绑定页面显示的完整 UID。
 
 ```sql

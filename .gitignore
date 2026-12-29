@@ -51,3 +51,11 @@ skills-lock.json
 # Local source library and editor recovery files
 /exams/
 *.swp
+
+# Private environment overrides and local database exports
+.env
+.env.*
+!.env.example
+*.dump
+*.pgpass
+*.backup
