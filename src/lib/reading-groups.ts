@@ -18,9 +18,10 @@ function questionNumbers(lines: string[]) {
 
 function classify(lines: string[], control: string): ReadingType {
   if (control === "true" || control === "yes") return "judgement";
-  if (control === "roman") return "matching";
+  if (control?.startsWith("roman")) return "matching";
   if (/^Complete each sentence with the correct ending/im.test(lines.join("\n"))) return "matching";
   const text = lines.join(" ").toLowerCase();
+  if (/answer the questions below/.test(text)) return "short-answer";
   if (/true\s*\/\s*false\s*\/\s*not given|yes\s*\/\s*no\s*\/\s*not given|true,?\s*false.*not given|yes,?\s*no.*not given/.test(text)) return "judgement";
   if (/match|matching|which paragraph|which section|which person|which researcher|choose the correct heading|list of headings|paragraphs a.?[–-]/.test(text)) return "matching";
   if (/choose (?:the )?correct letter|choose two|choose three|choose the correct answer|which (?:two|three|one)/.test(text)) return "choice";
@@ -68,3 +69,8 @@ export function makeExercises(paper: PaperText, volume: Volume, test: number): E
   return result;
 }
 
+
+export function headingOptions(code: string) {
+  const count = Number(code.slice("roman".length)) || 9;
+  return ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"].slice(0, count);
+}

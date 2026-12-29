@@ -1,7 +1,7 @@
 "use client";
 
 import { EssayGrade } from "@/components/writing/EssayGrade";
-import { makeExercises } from "@/lib/reading-groups";
+import { headingOptions, makeExercises } from "@/lib/reading-groups";
 import { groupExercises } from "@/lib/listening-groups";
 import { studyStore } from "@/lib/study-store";
 
@@ -281,7 +281,7 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
     const type = content?.[skill+"Controls"][i];
     const options = type === "true" ? ["TRUE", "FALSE", "NOT GIVEN"]
       : type === "yes" ? ["YES", "NO", "NOT GIVEN"]
-      : type === "roman" ? ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"]
+      : type?.startsWith("roman") ? headingOptions(type)
       : type ? "ABCDEFGHIJK".slice(0, type.charCodeAt(0)-64).split("") : null;
     const props = {
       "aria-label": "第 "+n+" 题", "data-answer": i, value: answers[i] || "",
@@ -319,9 +319,9 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
     return lines.map((line,j) => {
       if (line.startsWith("@")) {
         const chart = line === "@chart";
-        const names = chart ? (id==="202" ? [id,id+"b"] : [id]) : [id+"map"];
+        const names = chart ? (id==="202" ? [id,id+"b"] : [id]) : [id + (line === "@diagram" ? "diagram" : "map")];
         return names.map(name => <a key={name} target="_blank" rel="noreferrer" href={base+"exam/"+name+".jpg"}>
-          <img className="exam-diagram" src={base+"exam/"+name+".jpg"} alt={chart?"写作图表，点击放大":"听力地图，点击放大"} loading="lazy" decoding="async"/>
+          <img className="exam-diagram" src={base+"exam/"+name+".jpg"} alt={chart?"写作图表，点击放大":line === "@diagram" ? "阅读示意图，点击放大" : "听力地图，点击放大"} loading="lazy" decoding="async"/>
         </a>);
       }
       const title = /^(Questions? \d|PART [123]|WRITING TASK)/.test(line);

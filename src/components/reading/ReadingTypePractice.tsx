@@ -13,7 +13,7 @@ import "@/components/study/practice.css";
 
 type PaperText = Record<string, string[]>;
 type ReadingType = "completion" | "judgement" | "choice" | "matching" | "short-answer";
-import { makeExercises, type Exercise } from "@/lib/reading-groups";
+import { headingOptions, makeExercises, type Exercise } from "@/lib/reading-groups";
 type LoadedPaper = { volume: Volume; test: number; paper: PaperText };
 
 const base = "/IELTS_web/";
@@ -29,7 +29,7 @@ const storageKey = (volume: Volume, test: number) => "ielts:reading-type:" + vol
 function optionsFor(code: string) {
   if (code === "true") return ["TRUE", "FALSE", "NOT GIVEN"];
   if (code === "yes") return ["YES", "NO", "NOT GIVEN"];
-  if (code === "roman") return ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"];
+  if (code?.startsWith("roman")) return headingOptions(code);
   if (code) return Array.from({ length: code.charCodeAt(0) - 64 }, (_, index) => String.fromCharCode(65 + index));
   return [];
 }
@@ -100,6 +100,12 @@ export function ReadingTypePractice() {
   }
 
   function renderLine(line: string, exercise: Exercise, lineIndex: number) {
+    if (line === "@diagram") {
+      const url = base + "exam/" + exercise.volume + (exercise.test + 1) + "diagram.jpg";
+      return <a key={lineIndex} href={url} target="_blank" rel="noreferrer">
+        <img className="exam-diagram" src={url} alt="阅读示意图，点击放大" loading="lazy" decoding="async" />
+      </a>;
+    }
     const key = storageKey(exercise.volume, exercise.test);
     const currentAnswers = answers[key] || [];
     const verdicts = checked.includes(exercise.id) ? grade(exercise.volume, "reading", exercise.test, currentAnswers) : [];
