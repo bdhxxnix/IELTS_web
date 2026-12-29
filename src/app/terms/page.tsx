@@ -13,7 +13,7 @@ export default function TermsPage() {
       <section className="min-h-[100dvh] pt-24 pb-16">
         <div className="mx-auto max-w-2xl px-4 lg:px-8">
           <h1 className="text-3xl font-semibold text-slate-900">用户协议</h1>
-          <p className="mt-2 text-sm text-slate-500">最后更新日期：[待定]</p>
+          <p className="mt-2 text-sm text-slate-500">最后更新日期：2026 年 12 月 29 日</p>
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-slate-600 text-chinese">
             {[

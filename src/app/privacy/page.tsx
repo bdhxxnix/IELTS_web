@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-2xl px-4 lg:px-8">
           <h1 className="text-3xl font-semibold text-slate-900">隐私政策</h1>
           <p className="mt-2 text-sm text-slate-500">
-            最后更新日期：[待定]
+            最后更新日期：2026 年 12 月 29 日
           </p>
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-slate-600 text-chinese">
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
                 3. 数据存储
               </h2>
               <p className="mt-3">
-                诊断数据默认保存在你的本地浏览器中。如果你使用教师服务，提交的内容将对提供服务的教师可见。我们采取合理的安全措施保护你的信息。
+                访客练习和诊断记录保存在当前浏览器，直到你清除记录或浏览器移除数据。登录后的学习记录保存在本机并同步到腾讯云开发。仅退出登录会保留本地副本。云端学习记录不会随退出登录或清理浏览器而删除。
               </p>
             </section>
 
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
                 4. 数据删除
               </h2>
               <p className="mt-3">
-                你可以随时在浏览器设置中清除本地存储的数据。如需删除已提交给教师的作文或录音，请联系客服申请。我们将在收到申请后的合理时间内处理。
+                在账号页选择「退出并清除本机记录」，可清除当前账号的本地学习副本、访客练习和诊断记录。共用设备请先确认没有他人需要保留的访客记录。撤回作文会删除该次提交及评语，退出班级会删除该班级的作文副本与评语。
               </p>
             </section>
 
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
                 5. 第三方分享
               </h2>
               <p className="mt-3">
-                我们不会在未经你明确同意的情况下，将你的个人信息、作文、录音分享给第三方，除非法律要求。
+                新加入班级时默认分享听读成绩、日期和题型统计。开启完整分享后，教师还可查看已同步的作答、草稿、批注、笔记和个人资料。暂停后，教师仍能查看成绩汇总和你单独提交的作文。已加入的学生可在「我的班级」确认当前设置。使用在线 AI 批改时，正文和题目编号会发至云端处理。
               </p>
             </section>
 
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
                 6. 联系方式
               </h2>
               <p className="mt-3">
-                如果你对隐私政策有任何疑问，请通过以下方式联系我们：[CONTACT_INFORMATION]
+                如需申请删除云端记录，请通过原报名或班级联系渠道向授课方说明要删除的记录范围，或请班级教师转交申请。请勿发送密码和验证码。
               </p>
             </section>
           </div>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  referrer: "strict-origin-when-cross-origin",
   title: {
     default: "IELTS 自习室 - 雅思冲刺诊断与个性化辅导平台",
     template: "%s | IELTS 自习室",
@@ -36,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
+        <meta httpEquiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests" />
         <script dangerouslySetInnerHTML={{ __html: 'try { document.documentElement.dataset.theme = localStorage.getItem("ielts_theme") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }' }} />
         {/* Fonts loaded at runtime via CDN — avoids build-time network dependency */}
         <link

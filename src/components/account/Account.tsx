@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef, type ReactNode, type FormEvent } from "react";
 import { authFeedback, type AuthStep } from "@/lib/auth-feedback";
 import { classroomRpc, cloud, enabled, session, wechat } from "@/lib/cloud";
-import { conflicts, flush, importGuest, resolveConflict, restore, selectOwner } from "@/lib/study-store";
+import { clearDeviceRecords, conflicts, flush, importGuest, resolveConflict, restore, selectOwner } from "@/lib/study-store";
 import { useRouter } from "next/navigation";
 import { X } from "@phosphor-icons/react/dist/csr/X";
 import { Eye } from "@phosphor-icons/react/dist/csr/Eye";
@@ -134,6 +134,28 @@ export function Account({ background, illustration }: { background: ReactNode; i
     return () => window.removeEventListener("ielts-account-open", reopen);
   }, []);
 
+  function signOut(clear: boolean) {
+    if (clear && !confirm("将清除本浏览器中当前账号的本地学习记录、冲突副本，以及访客练习和诊断记录。云端记录和其他账号的记录不受影响。确定继续吗？")) return;
+    void run(async () => {
+      try { await flush(); } catch {
+        if (clear) {
+          setFailed(true);
+          setMessage("还有未同步的记录，请先同步或处理冲突，再清除本机记录。也可以仅退出登录。");
+          return;
+        }
+        if (!confirm("部分修改尚未同步，仍要退出吗？")) return;
+      }
+      await (await cloud()).auth.signOut();
+      selectOwner("");
+      setUid("");
+      setIssues([]);
+      setVerify(undefined);
+      setVisible(false);
+      setDialogOpen(true);
+      if (clear) clearDeviceRecords(uid);
+    });
+  }
+
   function change(next: number) {
     setFailed(false);
     setMode(next);
@@ -154,14 +176,8 @@ export function Account({ background, illustration }: { background: ReactNode; i
               await flush();
               setMessage("导入完成");
             })}>导入访客练习</button>
-            <button disabled={busy} onClick={() => run(async () => {
-              try { await flush(); } catch { if (!confirm("部分修改尚未同步，仍要退出吗？")) return; }
-              await (await cloud()).auth.signOut();
-              selectOwner("");
-              setUid("");
-              setDialogOpen(true);
-              setRevision(v => v + 1);
-            })}>退出登录</button>
+            <button disabled={busy} onClick={() => signOut(false)}>退出登录</button>
+            <button disabled={busy} onClick={() => signOut(true)}>退出并清除本机记录</button>
           </div>
           {issues.map(key => <div key={key}>
             <p>两个设备修改了同一项练习，选择要保留的版本（{key.split("/").at(-1)}）。</p>

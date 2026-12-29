@@ -7,7 +7,6 @@ export const BRAND_NAME = "IELTS 自习室";
 export const ESSAY_PRICE = "[ESSAY_PRICE]";
 export const SPEAKING_PRICE = "[SPEAKING_PRICE]";
 export const ONE_TO_ONE_PRICE = "[ONE_TO_ONE_PRICE]";
-export const CONTACT_INFORMATION = "[CONTACT_INFORMATION]";
 export const RETURN_TIME = "[RETURN_TIME]";
 
 // ============================================

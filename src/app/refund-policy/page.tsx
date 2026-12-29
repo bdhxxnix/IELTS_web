@@ -15,7 +15,7 @@ export default function RefundPolicyPage() {
           <h1 className="text-3xl font-semibold text-slate-900">
             预约与退款政策
           </h1>
-          <p className="mt-2 text-sm text-slate-500">最后更新日期：[待定]</p>
+          <p className="mt-2 text-sm text-slate-500">最后更新日期：2026 年 12 月 29 日</p>
 
           <div className="mt-10 space-y-8 text-base leading-relaxed text-slate-600 text-chinese">
             {[
@@ -25,19 +25,19 @@ export default function RefundPolicyPage() {
               },
               {
                 title: "2. 改期规则",
-                body: "如需改期，请在预约时间前[待定时间]联系客服。具体改期规则以预约时的说明为准。",
+                body: "如需改期，请在课程开始前通过原预约渠道联系授课方。具体改期规则以预约时的说明为准。",
               },
               {
                 title: "3. 退款规则",
-                body: "退款规则根据服务类型和完成情况而定。具体退款条款将在服务购买前明确告知。正式上线前以实际规则替换本占位内容。",
+                body: "退款规则根据服务类型和完成情况而定。具体退款条款将在服务购买前明确告知。",
               },
               {
                 title: "4. 取消政策",
-                body: "如需取消已预约的服务，请在预约时间前[待定时间]联系客服。逾期取消可能影响退款金额。",
+                body: "如需取消已预约的服务，请在课程开始前通过原预约渠道联系授课方。取消时限和退款金额以预约时双方确认的条款为准。",
               },
               {
                 title: "5. 联系方式",
-                body: "如需改期、取消或咨询退款事宜，请联系客服：[CONTACT_INFORMATION]",
+                body: "请在原预约对话中联系授课方，说明预约日期、服务项目和申请事项。请勿发送密码或验证码。",
               },
             ].map((section) => (
               <section key={section.title}>

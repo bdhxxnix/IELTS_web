@@ -9,7 +9,7 @@ import { ClassReport } from "./ClassReport";
 import { StudentArchive } from "./StudentArchive";
 
 type Teacher = { name: string; class_name: string; invite_code: string };
-type Member = { student: string; teacher: string; nickname: string; share_details: boolean; share_all: boolean };
+type Member = { student: string; teacher: string; nickname: string; share_all: boolean };
 type Task = { id: string; body: string; student: string; done: boolean };
 type Review = { id: string; essay: string; feedback: string | null; student: string; created_at: string };
 type Result = { error: unknown; data: unknown };
@@ -17,15 +17,16 @@ type Operation = PromiseLike<Result>;
 
 async function pages<T>(query: (offset: number) => Operation) {
   const rows: T[] = [];
-  for (;;) {
+  while (rows.length < 5000) {
     const { data, error } = await query(rows.length);
     if (error || !Array.isArray(data)) throw new Error();
     rows.push(...data);
     if (data.length < 50) return rows;
   }
+  throw new Error("记录过多，请缩小查询范围");
 }
 
-async function load(uid: string) {
+async function load(uid: string, selected = "") {
   const db = await database();
   const role = await db.from("ielts_teachers").select("*").eq("uid", uid);
   const probe = await db.from("ielts_teachers").select("invite_code").eq("uid", uid);
@@ -33,21 +34,42 @@ async function load(uid: string) {
   if (role.error) throw role.error;
   const teacher = role.data?.[0] as Teacher | undefined;
   const side = teacher ? "teacher" : "student";
-  const [members, tasks, reviews, scores] = await Promise.all([
+  const [members, tasks, reviews] = await Promise.all([
     pages<Member>(i => db.from("ielts_enrollment").select("*").eq(side, uid).order("student").range(i, i + 49)),
     pages<Task>(i => db.from("ielts_tasks").select("*").eq(side, uid).order("created_at", { ascending: false }).order("id").range(i, i + 49)),
-    legacy ? [] : pages<Review>(i => db.from("ielts_reviews").select("*").eq(side, uid).order("created_at", { ascending: false }).order("id").range(i, i + 49)),
-    teacher ? pages<RecordRow>(i => db.from("ielts_records").select("owner_id,item,payload")
-      .neq("owner_id", uid).order("owner_id").order("item").range(i, i + 49)) : [],
+    legacy || (teacher && !selected) ? [] : pages<Review>(i => db.from("ielts_reviews").select("id,student,essay,feedback,created_at").eq(side, uid).eq("student", teacher ? selected : uid).order("created_at", { ascending: false }).order("id").range(i, i + 49)),
   ]);
-  const histories = new Map<string, RecordRow[]>();
-  for (const row of scores) {
-    if (!row.item.endsWith(":history")) continue;
-    const list = histories.get(row.owner_id) || [];
-    list.push(row);
-    histories.set(row.owner_id, list);
+  const summaries: RecordRow[] = [];
+  if (teacher) {
+    for (let start = 0; start < members.length; start += 25) {
+      const ids = members.slice(start, start + 25).map(m => m.student);
+      summaries.push(...await pages<RecordRow>(i => db.from("ielts_records")
+        .select("owner_id,item,payload").in("owner_id", ids).like("item", "score:ielts:c%")
+        .order("owner_id").order("item").range(i, i + 49)));
+    }
   }
-  return { legacy, teacher, members, tasks, reviews, records: scores, scores: reports(scores), histories };
+  return { legacy, teacher, members, tasks, reviews, scores: reports(summaries) };
+}
+
+function SharedReport({ student, summary }: { student: string; summary: ReturnType<typeof reports> }) {
+  const [rows, setRows] = useState<RecordRow[]>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    setRows(undefined);
+    setFailed(false);
+    database().then(db => pages<RecordRow>(i => db.from("ielts_records")
+      .select("owner_id,item,payload").eq("owner_id", student).order("item").range(i, i + 49)))
+      .then(data => { if (live) setRows(data); })
+      .catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [student, summary]);
+  if (failed) return <p role="alert">读取学习记录失败，请刷新班级数据。</p>;
+  if (!rows) return <p role="status">正在读取学习记录…</p>;
+  return <>
+    <ClassReport list={reports(rows).get(student) || []} details />
+    <StudentArchive rows={rows} />
+  </>;
 }
 
 type State = Awaited<ReturnType<typeof load>>;
@@ -85,7 +107,7 @@ export function Classroom({ uid }: { uid: string }) {
         const result = await action(await database());
         if (result.error || (checkRows && (!Array.isArray(result.data) || !result.data.length))) throw new Error();
       }
-      setState(await load(uid));
+      setState(await load(uid, student));
       setMessage(action ? "已保存" : "已刷新");
       return true;
     } catch (error) {
@@ -108,7 +130,7 @@ export function Classroom({ uid }: { uid: string }) {
   }
 
   if (!state) return <p role="status" className="mt-6">{message || "正在读取班级…"}</p>;
-  const { legacy, teacher, members, tasks, reviews, records, scores, histories } = state;
+  const { legacy, teacher, members, tasks, reviews, scores } = state;
   const member = teacher ? members.find(m => m.student === student) : members[0];
   const work = tasks.filter(t => t.student === member?.student);
   const essays = reviews.filter(r => r.student === member?.student);
@@ -172,7 +194,16 @@ export function Classroom({ uid }: { uid: string }) {
             <div><span>学生</span><span>听力均分</span><span>阅读均分</span><span>最近交卷</span></div>
             {members.map(m => {
               const list = scores.get(m.student) || [];
-              return <button key={m.student} aria-pressed={student === m.student} onClick={() => setStudent(m.student)}>
+              return <button key={m.student} aria-pressed={student === m.student} disabled={busy} onClick={async () => {
+                setBusy(true);
+                setMessage("");
+                try {
+                  setState(await load(uid, m.student));
+                  setStudent(m.student);
+                } catch {
+                  setMessage("读取学生数据失败，请重试。");
+                } finally { setBusy(false); }
+              }}>
                 <span>{m.nickname} · {m.student.slice(-5)}</span>
                 <span>{average(list.filter(a => a.subject === "听力"))}</span>
                 <span>{average(list.filter(a => a.subject === "阅读"))}</span>
@@ -183,24 +214,23 @@ export function Classroom({ uid }: { uid: string }) {
         {!!members.length && !member && <p>选择一位学生查看报告、布置作业或批改作文。</p>}
         {member && <div className="space-y-4">
           <h2>{member.nickname} · 学情报告</h2>
-          <ClassReport list={scores.get(member.student) || []} details={member.share_all} />
           {member.share_all
-            ? <StudentArchive rows={records.filter(row => row.owner_id === member.student)} />
-            : <p>学生已暂停完整记录分享，教师目前只能查看成绩汇总。</p>}
+            ? <SharedReport key={member.student} student={member.student} summary={scores} />
+            : <><ClassReport list={scores.get(member.student) || []} details={false} /><p>学生仅分享成绩汇总。</p></>}
         </div>}
       </> : member ? <>
-        <p>{member.nickname} · {member.share_all ? "已向教师分享全部学习记录。" : "已暂停完整记录分享，教师仅能查看基础成绩汇总。"}</p>
+        <p>{member.nickname} · {member.share_all ? "已向教师分享全部学习记录。" : "仅分享听读成绩汇总。"}</p>
         {!legacy && <div className="share-consent">
           <strong>完整学习记录分享</strong>
           <p>开启后，老师可查看已同步的所有听读作答、作文草稿、批注、笔记及个人资料。</p>
           <button aria-pressed={member.share_all} onClick={() => void run(db =>
-            db.from("ielts_enrollment").update({ share_all: !member.share_all }).eq("student", uid).select("student"))}>
+            db.from("ielts_enrollment").update({ share_all: !member.share_all }).eq("student", uid).eq("teacher", member.teacher).select("student"))}>
             {member.share_all ? "暂停完整记录分享" : "开启完整记录分享"}
           </button>
         </div>}
         <button onClick={() => {
           if (confirm("退出将立即停止全部记录分享，并删除班级内提交的作文副本和评语。请先保存需要的内容。确认退出？")) {
-            void run(db => db.from("ielts_enrollment").delete().eq("student", uid).select("student"));
+            void run(db => db.from("ielts_enrollment").delete().eq("student", uid).eq("teacher", member.teacher).select("student"));
           }
         }}>退出班级并停止分享</button>
       </> : legacy ? <form className="space-y-3" onSubmit={e => {
@@ -224,7 +254,7 @@ export function Classroom({ uid }: { uid: string }) {
           {preview && <>
             <h3>{preview}</h3>
             <label>我的昵称<input name="value" required maxLength={40} /></label>
-            <p className="share-warning">确认加入后，老师默认可查看你已同步及今后的完整学习记录，包括全部真题作答、草稿、批注、笔记和个人资料。加入后可随时暂停分享或退出。</p>
+            <p className="share-warning">加入后，老师默认只能查看听读成绩、日期和题型统计。完整学习记录需另行开启。主动提交批改的作文可单独撤回。</p>
           </>}
           <button aria-pressed="true">{preview ? "加入班级并分享成绩" : "核对班级"}</button>
         </form>
@@ -253,8 +283,8 @@ export function Classroom({ uid }: { uid: string }) {
         </form>}
         {work.map(t => <article key={t.id}>
           <p>{!legacy && (t.done ? "已完成 · " : "待完成 · ")}{t.body}</p>
-          {teacher ? <button onClick={() => void run(db => db.from("ielts_tasks").delete().eq("id", t.id).select("id"))}>撤回</button>
-            : !legacy && <button onClick={() => void run(db => db.from("ielts_tasks").update({ done: !t.done }).eq("id", t.id).select("id"))}>
+          {teacher ? <button onClick={() => void run(db => db.from("ielts_tasks").delete().eq("id", t.id).eq("student", member.student).eq("teacher", member.teacher).select("id"))}>撤回</button>
+            : !legacy && <button onClick={() => void run(db => db.from("ielts_tasks").update({ done: !t.done }).eq("id", t.id).eq("student", member.student).eq("teacher", member.teacher).select("id"))}>
               {t.done ? "改为未完成" : "标记完成"}</button>}
         </article>)}
         {!legacy && <>
@@ -273,14 +303,14 @@ export function Classroom({ uid }: { uid: string }) {
           <p className="whitespace-pre-wrap">{r.essay}</p>
           {teacher ? <form onSubmit={e => {
             const feedback = field(e);
-            void run(db => db.from("ielts_reviews").update({ feedback }).eq("id", r.id).select("id"));
+            void run(db => db.from("ielts_reviews").update({ feedback }).eq("id", r.id).eq("student", member.student).eq("teacher", member.teacher).select("id"));
           }}>
             <label>教师评语<textarea name="value" required maxLength={4000} defaultValue={r.feedback || ""} /></label>
             <button>保存评语</button>
           </form> : <>
             <p className="whitespace-pre-wrap">{r.feedback}</p>
             <button onClick={() => {
-              if (confirm("删除本次提交及评语？")) void run(db => db.from("ielts_reviews").delete().eq("id", r.id).select("id"));
+              if (confirm("删除本次提交及评语？")) void run(db => db.from("ielts_reviews").delete().eq("id", r.id).eq("student", member.student).eq("teacher", member.teacher).select("id"));
             }}>撤回作文</button>
           </>}
         </details>)}

@@ -163,7 +163,7 @@ export function PersonalCenter({ uid, revision, issues, busy, message, run, chil
           </div>
         </header>
         {location.hash === "#teacher-retry" && !message && <p role="alert">账号已注册，请在下方重新激活教师身份。</p>}
-        <Classroom uid={uid} />
+        <Classroom key={uid} uid={uid} />
       </>}
       {tab === 3 && <section className="paper account-panel space-y-5">
         <h2>账号设置</h2>
