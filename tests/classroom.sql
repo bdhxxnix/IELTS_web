@@ -9,6 +9,8 @@ grant usage on schema auth to authenticated;
 \ir ../cloudbase/migrations/20261229120000_attempt_detail_sharing.sql
 \ir ../cloudbase/migrations/20261229130000_full_student_records.sql
 \ir ../cloudbase/migrations/20261229140000_classroom_consent.sql
+\ir ../cloudbase/migrations/20261229160000_classroom_commands.sql
+\ir ../cloudbase/migrations/20261229180000_classroom_read_only.sql
 insert into ielts_teacher_grants(name,target_uid) values ('Teacher','teacher') returning token \gset
 set role authenticated;
 set test.uid = 'teacher';
@@ -28,20 +30,38 @@ set test.uid = 'student';
 select * from ielts_invite(:'invite_code',null);
 do $$ begin assert not exists(select from ielts_enrollment); end $$;
 select * from ielts_invite(:'invite_code','Learner');
-insert into ielts_records(item,payload) values ('score:ielts:c18:reading:0','[]'),('detail:ielts:c18:reading:0','[]'),('draft','private'),
-  ('ielts:c18:reading:0:history','[]');
-update ielts_records set payload='updated', revision=gen_random_uuid() where item='draft';
+do $$
+declare
+  rev uuid;
+  tbl text;
+begin
+  foreach tbl in array array['ielts_tasks','ielts_reviews','ielts_enrollment','ielts_teachers','ielts_records'] loop
+    assert not has_any_column_privilege(tbl,'INSERT, UPDATE');
+    assert not has_table_privilege(tbl,'DELETE');
+    assert has_table_privilege(tbl,'SELECT');
+  end loop;
+  assert not has_table_privilege('ielts_teacher_grants','SELECT');
+  assert not has_function_privilege('anon','ielts_classroom_change(text,text,text,uuid,text,boolean)','EXECUTE');
+  assert not has_function_privilege('anon','ielts_save_record(text,text,text,uuid)','EXECUTE');
+  perform ielts_save_record('student','score:ielts:c18:reading:0','[]',null);
+  perform ielts_save_record('student','detail:ielts:c18:reading:0','[]',null);
+  perform ielts_save_record('student','ielts:c18:reading:0:history','[]',null);
+  rev := ielts_save_record('student','draft','private',null);
+  assert rev is not null;
+  assert ielts_save_record('student','draft','updated',rev) is not null;
+  assert ielts_save_record('student','draft','stale',rev) is null;
+end $$;
 do $$ begin
   assert exists(select from ielts_records where item='draft' and payload='updated');
   assert not exists(select from ielts_enrollment where share_all);
 end $$;
-insert into ielts_reviews(teacher,student,essay) values ('teacher','student','essay') returning id;
+select ielts_classroom_change('student','submit','teacher',content=>'essay');
 set test.uid = 'teacher';
 do $$ begin assert (select count(*) from ielts_records) = 1; end $$;
-insert into ielts_tasks(teacher,student,body) values ('teacher','student','test') returning id;
-update ielts_tasks set done=true;
+select ielts_classroom_change('teacher','rename',content=>'Class A');
+select ielts_classroom_change('teacher','assign','student',content=>'test');
 do $$ begin assert not exists(select from ielts_tasks where done); end $$;
-update ielts_reviews set feedback='comment';
+select ielts_classroom_change('teacher','feedback','student',id,'comment') from ielts_reviews;
 set test.uid = 'other';
 do $$ begin
   assert not exists(select from ielts_records);
@@ -49,8 +69,8 @@ do $$ begin
   assert not exists(select from ielts_tasks);
 end $$;
 set test.uid = 'student';
-update ielts_tasks set done=true returning id;
-update ielts_enrollment set share_all=true returning student;
+select ielts_classroom_change('student','mark','teacher',id,enabled=>true) from ielts_tasks;
+select ielts_classroom_change('student','share','teacher',enabled=>true);
 do $$ begin assert exists(select from ielts_reviews where feedback='comment'); end $$;
 set test.uid = 'teacher';
 do $$ begin
@@ -58,18 +78,25 @@ do $$ begin
   assert exists(select from ielts_tasks where done);
 end $$;
 set test.uid = 'student';
-update ielts_enrollment set share_all=false;
+select ielts_classroom_change('student','share','teacher',enabled=>false);
 set test.uid = 'teacher';
 do $$ begin
   assert (select array_agg(item) from ielts_records) = array['score:ielts:c18:reading:0'];
 end $$;
 set test.uid = 'student';
-update ielts_enrollment set share_all=true;
+select ielts_classroom_change('student','share','teacher',enabled=>true);
 set test.uid = 'teacher';
 do $$ begin assert (select count(*) from ielts_records) = 4; end $$;
 select ielts_rotate_invite();
 set test.uid = 'student';
-delete from ielts_enrollment returning student;
+select ielts_classroom_change('student','withdraw','teacher',id) from ielts_reviews;
+do $$ begin assert not exists(select from ielts_reviews); end $$;
+select ielts_classroom_change('student','submit','teacher',content=>'second essay');
+set test.uid = 'teacher';
+select ielts_classroom_change('teacher','cancel_task','student',id) from ielts_tasks;
+do $$ begin assert not exists(select from ielts_tasks); end $$;
+set test.uid = 'student';
+select ielts_classroom_change('student','leave','teacher');
 set test.uid = 'teacher';
 do $$ begin
   assert not exists(select from ielts_records);

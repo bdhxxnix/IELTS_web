@@ -1,4 +1,4 @@
-import { database, session } from "./cloud";
+import { database, saveRecord, session } from "./cloud";
 
 type Entry = { payload: string | null; revision?: string; pending?: boolean };
 type Row = Entry & { item: string };
@@ -30,6 +30,10 @@ export function clearDeviceRecords(uid: string) {
       localStorage.removeItem(key);
     }
   }
+}
+
+export function sameOwner(uid: string) {
+  return uid === owner;
 }
 
 function current(uid: string, version: number) {
@@ -73,10 +77,27 @@ export const studyStore = {
   removeItem(item: string) { write(item, null); },
 };
 
-export function importGuest() {
-  if (!owner) return;
+export async function importGuest(removeCopies = false) {
+  const uid = owner;
+  const version = generation;
+  if (!uid || !current(uid, version)) throw new Error("请重新登录");
+  const copies = new Map<string, string>();
   for (const item of Object.keys(localStorage).filter(key => guestKey.test(key))) {
-    if (!read(prefix(owner) + item)) write(item, localStorage.getItem(item));
+    const value = localStorage.getItem(item);
+    if (value === null) continue;
+    const existing = read(prefix(uid) + item);
+    if (!existing) write(item, value);
+    if (!existing || existing.payload === value) copies.set(item, value);
+  }
+  await flush();
+  if (!current(uid, version)) throw new Error("账号已切换");
+  if (removeCopies) {
+    for (const [item, value] of copies) {
+      const saved = read(prefix(uid) + item);
+      if (saved?.revision && !saved.pending && saved.payload === value && localStorage.getItem(item) === value) {
+        localStorage.removeItem(item);
+      }
+    }
   }
 }
 
@@ -92,14 +113,9 @@ async function upload(uid: string, version: number) {
     if (await session() !== uid || !current(uid, version)) throw new Error("请重新登录");
     const before = read(key)!;
     const item = key.slice(prefix(uid).length);
-    const revision = crypto.randomUUID();
-    const values = { payload: before.payload, revision };
-    const table = db.from("ielts_records");
-    const result = before.revision
-      ? await table.update(values).eq("owner_id", uid).eq("item", item).eq("revision", before.revision).select("revision")
-      : await table.insert({ ...values, owner_id: uid, item }).select("revision");
+    let revision = await saveRecord(uid, item, before.payload, before.revision);
     if (!current(uid, version)) return;
-    if (result.error || !result.data?.length) {
+    if (!revision) {
       const remote = await db.from("ielts_records").select("payload,revision").eq("owner_id", uid).eq("item", item);
       if (!current(uid, version)) return;
       const row = remote.data?.[0];
@@ -109,10 +125,10 @@ async function upload(uid: string, version: number) {
         localStorage.setItem("conflict/" + key, JSON.stringify(row));
         throw new Error("存在不同版本");
       }
-      values.revision = String(row.revision);
+      revision = String(row.revision);
     }
     const latest = read(key)!;
-    localStorage.setItem(key, JSON.stringify({ ...latest, revision: values.revision, pending: latest.payload !== before.payload }));
+    localStorage.setItem(key, JSON.stringify({ ...latest, revision, pending: latest.payload !== before.payload }));
   }
 }
 

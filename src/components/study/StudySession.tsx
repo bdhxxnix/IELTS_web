@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { enabled, session } from "@/lib/cloud";
-import { accountKey, flush, restore, selectOwner, status, syncEvent } from "@/lib/study-store";
+import { accountKey, sameOwner, flush, restore, selectOwner, status, syncEvent } from "@/lib/study-store";
 
 export function StudySession({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(!enabled);
@@ -11,22 +11,42 @@ export function StudySession({ children }: { children: ReactNode }) {
     if (!enabled) return;
     let live = true;
     const changed = (e: Event) => setMessage((e as CustomEvent).detail);
-    const switchTab = (e: StorageEvent) => { if (e.key === accountKey) location.reload(); };
+    const reloadAccount = () => {
+      setReady(false);
+      location.reload();
+    };
+    const switchTab = (e: StorageEvent) => {
+      if (e.key === accountKey || e.key === null) reloadAccount();
+    };
+    const resume = async (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      setReady(false);
+      try {
+        const cached = localStorage.getItem(accountKey) || "";
+        const uid = cached ? await session() : "";
+        if (live && (uid !== cached || !sameOwner(cached))) reloadAccount();
+        else if (live) setReady(true);
+      } catch {
+        if (live) reloadAccount();
+      }
+    };
     const retry = () => { void flush().catch(() => status("待同步，请重试")); };
     const hide = () => { if (document.hidden) retry(); };
     window.addEventListener(syncEvent, changed);
     window.addEventListener("storage", switchTab);
+    window.addEventListener("pageshow", resume);
     window.addEventListener("online", retry);
     document.addEventListener("visibilitychange", hide);
     async function boot() {
       try {
         const cached = localStorage.getItem(accountKey) || "";
         if (!cached && !location.search.includes("code=")) return;
-        const uid = navigator.onLine ? await session() : cached;
+        const uid = await session();
+        if (localStorage.getItem(accountKey) !== cached) return;
         if (!live) return;
         selectOwner(uid || "");
         if (uid && navigator.onLine) await restore(uid);
-        else if (uid) status("离线");
+        else if (uid) status("离线，记录暂存本机");
       } catch {
         status("同步异常，请检查账号");
       } finally {
@@ -38,6 +58,7 @@ export function StudySession({ children }: { children: ReactNode }) {
       live = false;
       window.removeEventListener(syncEvent, changed);
       window.removeEventListener("storage", switchTab);
+      window.removeEventListener("pageshow", resume);
       window.removeEventListener("online", retry);
       document.removeEventListener("visibilitychange", hide);
     };

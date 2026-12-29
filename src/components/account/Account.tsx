@@ -172,8 +172,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
             <button disabled={busy} onClick={() => run(async () => { await restore(uid); setMessage("同步完成"); })}>立即同步</button>
             <button disabled={busy} onClick={() => run(async () => {
               if (!confirm("将此浏览器中的访客练习、作文和便签复制到你的账号？已有同项记录将跳过。")) return;
-              importGuest();
-              await flush();
+              await importGuest(confirm("同步成功后，是否移除内容相同的访客副本？取消将保留副本。"));
               setMessage("导入完成");
             })}>导入访客练习</button>
             <button disabled={busy} onClick={() => signOut(false)}>退出登录</button>
