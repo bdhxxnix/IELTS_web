@@ -1,6 +1,13 @@
 // localStorage persistence for writing practice sessions
 
+import type { parseAssessment } from "@/lib/essay-grader";
 import { studyStore } from "@/lib/study-store";
+
+export type EssayResult = NonNullable<ReturnType<typeof parseAssessment>> & {
+  chart?: boolean;
+  edits?: { original: string; revision: string; reason: string }[];
+  rewrite?: string;
+};
 
 export interface PracticeSession {
   id: string;
@@ -10,6 +17,7 @@ export interface PracticeSession {
   essayText: string;
   wordCount: number;
   timeTakenSeconds: number;
+  assessment?: EssayResult;
   checklistScores: Record<string, boolean>;
 }
 
@@ -29,6 +37,13 @@ const DRAFT_KEY = "ielts-practice-draft";
 export function savePracticeSession(session: PracticeSession): boolean {
   try {
     const history = loadPracticeHistory();
+    const existing = history.findLastIndex(item =>
+      item.promptId === session.promptId && item.essayText === session.essayText);
+    if (existing >= 0 && (session.assessment || history[existing].assessment)) {
+      const previous = history.splice(existing, 1)[0];
+      session = { ...previous, ...session, assessment: session.assessment ?? previous.assessment,
+        timeTakenSeconds: session.timeTakenSeconds || previous.timeTakenSeconds };
+    }
     history.push(session);
     studyStore.setItem(HISTORY_KEY, JSON.stringify(history));
     return true;

@@ -1,111 +1,289 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { database } from "@/lib/cloud";
+import { useEffect, useState, type FormEvent } from "react";
+import { classroomRpc, database } from "@/lib/cloud";
+import { average, reports, type RecordRow } from "@/lib/class-report";
+import { ClassReport } from "./ClassReport";
+import { StudentArchive } from "./StudentArchive";
 
-type Enrollment = { student: string; teacher: string; nickname: string };
-type Task = { id: string; body: string; student: string };
-type Score = { score: number; completedAt: string; breakdown?: Record<string, number[]> };
-const labels: Record<string, string> = {
-  "fill-blank": "填空", choice: "选择", "multiple-choice": "多选", map: "地图", matching: "匹配",
-  completion: "填空", judgement: "判断", "short-answer": "简答",
-};
+type Teacher = { name: string; class_name: string; invite_code: string };
+type Member = { student: string; teacher: string; nickname: string; share_details: boolean; share_all: boolean };
+type Task = { id: string; body: string; student: string; done: boolean };
+type Review = { id: string; essay: string; feedback: string | null; student: string; created_at: string };
+type Result = { error: unknown; data: unknown };
+type Operation = PromiseLike<Result>;
 
-function Scores({ uid }: { uid: string }) {
-  const [rows, setRows] = useState<{ item: string; payload: string }[]>([]);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    database().then(async db => {
-      const r = await db.from("ielts_records").select("item,payload").eq("owner_id", uid).like("item", "score:%");
-      if (r.error) throw r.error;
-      setRows((r.data || []) as typeof rows);
-    }).catch(() => setError(true));
-  }, [uid]);
-  const scores: (Score & { paper: string })[] = [];
-  const totals = new Map<string, number[]>();
-  for (const row of rows) {
-    try {
-      const [, , book, skill, test] = row.item.split(":");
-      const subject = skill === "reading" ? "阅读" : "听力";
-      for (const entry of JSON.parse(row.payload) as Score[]) {
-        if (!Number.isInteger(entry.score) || typeof entry.completedAt !== "string") continue;
-        scores.push({ ...entry, paper: book.toUpperCase() + " Test " + (+test + 1) + " " + subject });
-        for (const [key, [hits, count]] of Object.entries(entry.breakdown || {})) {
-          if (!Number.isInteger(hits) || !Number.isInteger(count) || count <= 0) continue;
-          const label = subject + (labels[key] || key);
-          const [a, b] = totals.get(label) || [0, 0];
-          totals.set(label, [a + hits, b + count]);
-        }
-      }
-    } catch { continue; }
+async function pages<T>(query: (offset: number) => Operation) {
+  const rows: T[] = [];
+  for (;;) {
+    const { data, error } = await query(rows.length);
+    if (error || !Array.isArray(data)) throw new Error();
+    rows.push(...data);
+    if (data.length < 50) return rows;
   }
-  return <div className="space-y-2">
-    <h3>已批改 {scores.length} 次</h3>
-    {error && <p>成绩加载失败</p>}
-    {!!totals.size && <p>优先练习（含未答题）　{[...totals].sort((a,b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]).slice(0,3)
-      .map(([name,[a,b]]) => name + " " + a + "/" + b).join("　")}</p>}
-    {scores.sort((a,b) => b.completedAt.localeCompare(a.completedAt)).map((s,i) =>
-      <p key={i}>{new Date(s.completedAt).toLocaleDateString()}　{s.paper}　{s.score}/40</p>)}
-  </div>;
+}
+
+async function load(uid: string) {
+  const db = await database();
+  const role = await db.from("ielts_teachers").select("*").eq("uid", uid);
+  const probe = await db.from("ielts_teachers").select("invite_code").eq("uid", uid);
+  const legacy = !!probe.error;
+  if (role.error) throw role.error;
+  const teacher = role.data?.[0] as Teacher | undefined;
+  const side = teacher ? "teacher" : "student";
+  const [members, tasks, reviews, scores] = await Promise.all([
+    pages<Member>(i => db.from("ielts_enrollment").select("*").eq(side, uid).order("student").range(i, i + 49)),
+    pages<Task>(i => db.from("ielts_tasks").select("*").eq(side, uid).order("created_at", { ascending: false }).order("id").range(i, i + 49)),
+    legacy ? [] : pages<Review>(i => db.from("ielts_reviews").select("*").eq(side, uid).order("created_at", { ascending: false }).order("id").range(i, i + 49)),
+    teacher ? pages<RecordRow>(i => db.from("ielts_records").select("owner_id,item,payload")
+      .neq("owner_id", uid).order("owner_id").order("item").range(i, i + 49)) : [],
+  ]);
+  const histories = new Map<string, RecordRow[]>();
+  for (const row of scores) {
+    if (!row.item.endsWith(":history")) continue;
+    const list = histories.get(row.owner_id) || [];
+    list.push(row);
+    histories.set(row.owner_id, list);
+  }
+  return { legacy, teacher, members, tasks, reviews, records: scores, scores: reports(scores), histories };
+}
+
+type State = Awaited<ReturnType<typeof load>>;
+type Action = (db: Awaited<ReturnType<typeof database>>) => Operation;
+
+function field(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  return String(new FormData(event.currentTarget).get("value") || "").trim();
 }
 
 export function Classroom({ uid }: { uid: string }) {
-  const [teacher, setTeacher] = useState(false);
-  const [roster, setRoster] = useState<Enrollment[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [state, setState] = useState<State>();
   const [student, setStudent] = useState("");
   const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState("");
+  const [preview, setPreview] = useState("");
+  const [activate, setActivate] = useState(false);
+
   useEffect(() => {
-    database().then(async db => {
-      const role = await db.from("ielts_teachers").select("uid").eq("uid", uid);
-      const members = await db.from("ielts_enrollment").select("*");
-      const work = await db.from("ielts_tasks").select("*").order("created_at", { ascending: false });
-      if (role.error || members.error || work.error) throw new Error();
-      setTeacher(!!role.data?.length);
-      setRoster((members.data || []) as Enrollment[]);
-      setTasks((work.data || []) as Task[]);
-    }).catch(() => setMessage("班级加载失败，请刷新。"));
+    let live = true;
+    setCode(new URLSearchParams(location.hash.slice(1)).get("join") || "");
+    setActivate(location.hash.startsWith("#teacher"));
+    load(uid).then(data => { if (live) setState(data); })
+      .catch(() => { if (live) setMessage("班级加载失败，请刷新或联系管理员。"); });
+    return () => { live = false; };
   }, [uid]);
-  const mine = roster.find(r => r.student === uid);
-  async function change(action: "join" | "leave" | "assign" | "remove", form?: FormData, id?: string) {
+
+  async function run(action?: Action, errorText = "操作失败，请刷新检查。", checkRows = true) {
+    if (busy) return;
+    setBusy(true);
+    setMessage("");
     try {
-      const db = await database();
-      const members = db.from("ielts_enrollment");
-      const work = db.from("ielts_tasks");
-      const result = action === "join" ? await members.insert({ student: uid, teacher: String(form?.get("teacher")).trim(), nickname: String(form?.get("nickname")).trim() })
-        : action === "leave" ? await members.delete().eq("student", uid)
-        : action === "assign" ? await work.insert({ teacher: uid, student, body: String(form?.get("body")).trim() })
-        : await work.delete().eq("id", id!);
-      if (result.error) throw result.error;
-      location.reload();
-    } catch { setMessage("操作失败，请检查教师 UID 或网络。"); }
+      if (action) {
+        const result = await action(await database());
+        if (result.error || (checkRows && (!Array.isArray(result.data) || !result.data.length))) throw new Error();
+      }
+      setState(await load(uid));
+      setMessage(action ? "已保存" : "已刷新");
+      return true;
+    } catch {
+      setMessage(errorText);
+      return false;
+    } finally { setBusy(false); }
   }
-  return <section className="paper mt-6 space-y-4">
-    <h2>{teacher ? "教师后台" : "我的班级"}</h2>
-    {teacher ? <>
-      <p>将上方 UID 发给学生，学生加入后即可查看成绩。</p>
-      <select value={student} aria-label="学生" onChange={e => setStudent(e.target.value)}>
-        <option value="">选择学生</option>
-        {roster.filter(r => r.teacher === uid).map(r => <option key={r.student} value={r.student}>{r.nickname} · {r.student.slice(-6)}</option>)}
-      </select>
-      {student && <>
-        <Scores key={student} uid={student} />
-        <form className="space-y-2" onSubmit={e => { e.preventDefault(); void change("assign", new FormData(e.currentTarget)); }}>
-          <label>作业内容<textarea name="body" required maxLength={500} /></label>
-          <button>布置作业</button>
+
+  async function lookup() {
+    setPreview("");
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await classroomRpc("ielts_invite", { code, display_name: null });
+      const row = result.data?.[0];
+      if (result.error || !row) throw new Error();
+      setPreview(row.teacher_name + " · " + row.class_name);
+    } catch { setMessage("未找到班级，请向老师确认邀请码。"); }
+    finally { setBusy(false); }
+  }
+
+  if (!state) return <p role="status" className="mt-6">{message || "正在读取班级…"}</p>;
+  const { legacy, teacher, members, tasks, reviews, records, scores, histories } = state;
+  const member = teacher ? members.find(m => m.student === student) : members[0];
+  const work = tasks.filter(t => t.student === member?.student);
+  const essays = reviews.filter(r => r.student === member?.student);
+  const attempts = [...scores.values()].flat();
+  const active = members.filter(m => (scores.get(m.student)?.[0]?.at || 0) >= Date.now() - 7 * 86400000);
+  const invite = location.origin + location.pathname + "#join=" + teacher?.invite_code;
+
+  return <section className="paper account-panel classroom mt-6">
+    <header className="flex flex-wrap items-center justify-between gap-3">
+      <h2>{teacher ? "教师工作台" : "我的班级"}</h2>
+      <button disabled={busy} onClick={() => void run()}>刷新数据</button>
+    </header>
+    <p role="status">{busy ? "处理中…" : message}</p>
+    <fieldset disabled={busy} className="min-w-0 space-y-5">
+      {teacher ? <>
+        {legacy ? <p>{teacher.name} · 将上方 UID 发给学生加入班级。</p> : <>
+        <h3>{teacher.name} · {teacher.class_name}</h3>
+        <div className="class-actions">
+          <span>邀请码　<b className="font-mono">{teacher.invite_code}</b></span>
+          <button onClick={async () => {
+            try { await navigator.clipboard.writeText(invite); setMessage("邀请链接已复制"); }
+            catch { setMessage("请直接复制邀请码。"); }
+          }}>复制邀请链接</button>
+          <button onClick={() => {
+            if (confirm("旧邀请码和链接将失效，已加入的学生不受影响。继续？")) {
+              void run(() => classroomRpc("ielts_rotate_invite", {}), "更换失败，请刷新。", false);
+            }
+          }}>更换邀请码</button>
+        </div>
+        <details><summary>修改班名</summary>
+          <form className="class-actions" onSubmit={e => {
+            const class_name = field(e);
+            void run(db => db.from("ielts_teachers").update({ class_name }).eq("uid", uid).select("uid"));
+          }}>
+            <label>班名<input name="value" defaultValue={teacher.class_name} required maxLength={40} /></label>
+            <button>保存班名</button>
+          </form>
+        </details>
+        </>}
+        <div className="class-stats">
+          <div>学生人数<b>{members.length}</b></div>
+          <div>近七天交卷人数<b>{active.length}</b></div>
+          <div>听读平均分<b>{average(attempts)}</b></div>
+          <div>{legacy ? "已布置作业" : "作业已完成"}<b>{!legacy && tasks.filter(t => t.done).length + "/"}{tasks.length}</b></div>
+        </div>
+        {!!attempts.length && <details>
+          <summary>班级成绩趋势 · 最近七天</summary>
+          <div className="weekly-scores">
+            {Array.from({ length: 7 }, (_, i) => {
+              const date = new Date();
+              date.setDate(date.getDate() - 6 + i);
+              const day = attempts.filter(a => new Date(a.at).toDateString() === date.toDateString());
+              return <div key={i}><span>{date.getMonth()+1}/{date.getDate()}</span>
+                <progress max={40} value={day.length ? parseFloat(average(day)) : 0} />
+                <span>{average(day)} · {day.length} 次</span></div>;
+            })}
+          </div>
+        </details>}
+        {!members.length ? <p>将邀请码私发给学生，学生确认加入后刷新名单。</p> :
+          <div className="roster">
+            <div><span>学生</span><span>听力均分</span><span>阅读均分</span><span>最近交卷</span></div>
+            {members.map(m => {
+              const list = scores.get(m.student) || [];
+              return <button key={m.student} aria-pressed={student === m.student} onClick={() => setStudent(m.student)}>
+                <span>{m.nickname} · {m.student.slice(-5)}</span>
+                <span>{average(list.filter(a => a.subject === "听力"))}</span>
+                <span>{average(list.filter(a => a.subject === "阅读"))}</span>
+                <span>{list.length ? new Date(list[0].at).toLocaleDateString() : "—"}</span>
+              </button>;
+            })}
+          </div>}
+        {!!members.length && !member && <p>选择一位学生查看报告、布置作业或批改作文。</p>}
+        {member && <div className="space-y-4">
+          <h2>{member.nickname} · 学情报告</h2>
+          <ClassReport list={scores.get(member.student) || []} details={member.share_all} />
+          {member.share_all
+            ? <StudentArchive rows={records.filter(row => row.owner_id === member.student)} />
+            : <p>学生已暂停完整记录分享，教师目前只能查看成绩汇总。</p>}
+        </div>}
+      </> : member ? <>
+        <p>{member.nickname} · {member.share_all ? "已向教师分享全部学习记录。" : "已暂停完整记录分享，教师仅能查看基础成绩汇总。"}</p>
+        {!legacy && <div className="share-consent">
+          <strong>完整学习记录分享</strong>
+          <p>开启后，老师可查看已同步的所有听读作答、作文草稿、批注、笔记及个人资料。</p>
+          <button aria-pressed={member.share_all} onClick={() => void run(db =>
+            db.from("ielts_enrollment").update({ share_all: !member.share_all }).eq("student", uid).select("student"))}>
+            {member.share_all ? "暂停完整记录分享" : "开启完整记录分享"}
+          </button>
+        </div>}
+        <button onClick={() => {
+          if (confirm("退出将立即停止全部记录分享，并删除班级内提交的作文副本和评语。请先保存需要的内容。确认退出？")) {
+            void run(db => db.from("ielts_enrollment").delete().eq("student", uid).select("student"));
+          }
+        }}>退出班级并停止分享</button>
+      </> : legacy ? <form className="space-y-3" onSubmit={e => {
+        const nickname = field(e);
+        void run(db => db.from("ielts_enrollment").insert({ student: uid, teacher: code.trim(), nickname }).select("student"));
+      }}>
+        <p>邀请码和教师激活暂未开放，已注册的老师可提供教师 UID。</p>
+        <label>教师 UID<input required value={code} onChange={e => setCode(e.target.value)} /></label>
+        <label>我的昵称<input name="value" required maxLength={40} /></label>
+        <p>加入后教师可以查看已同步的听读真题成绩、日期和题型统计。</p>
+        <button>加入班级并分享成绩</button>
+      </form> : <>
+        <form className="space-y-3" onSubmit={e => {
+          const nickname = field(e);
+          if (!preview) { void lookup(); return; }
+          void run(() => classroomRpc("ielts_invite", { code, display_name: nickname }), "加入失败，请核对邀请码并刷新。")
+            .then(ok => { if (ok) { setPreview(""); setCode(""); history.replaceState(null, "", location.pathname); } });
+        }}>
+          <label>学生邀请码<input value={code} required maxLength={12} placeholder="输入老师提供的 12 位邀请码"
+            onChange={e => { setCode(e.target.value.trim().toUpperCase()); setPreview(""); }} /></label>
+          {preview && <>
+            <h3>{preview}</h3>
+            <label>我的昵称<input name="value" required maxLength={40} /></label>
+            <p className="share-warning">确认加入后，老师默认可查看你已同步及今后的完整学习记录，包括全部真题作答、草稿、批注、笔记和个人资料。加入后可随时暂停分享或退出。</p>
+          </>}
+          <button aria-pressed="true">{preview ? "加入班级并分享成绩" : "核对班级"}</button>
         </form>
+        <details open={activate} onToggle={e => setActivate(e.currentTarget.open)}>
+          <summary>激活教师身份</summary>
+          <form className="space-y-3" onSubmit={e => {
+            const activation = field(e);
+            void run(() => classroomRpc("ielts_activate_teacher", { activation }), "激活失败，请核对账号、激活码及有效期。", false)
+              .then(ok => { if (ok) history.replaceState(null, "", location.pathname); });
+          }}>
+            <label>一次性教师激活码<input type="password" autoComplete="off" name="value" required /></label>
+            <button aria-pressed="true">激活并进入教师工作台</button>
+          </form>
+        </details>
       </>}
-    </> : mine ? <>
-      <p>{mine.nickname} · 已向教师 {mine.teacher} 分享成绩</p>
-      <button onClick={() => void change("leave")}>退出班级并停止分享</button>
-    </> : <form className="grid gap-3" onSubmit={e => { e.preventDefault(); void change("join", new FormData(e.currentTarget)); }}>
-      <label>教师 UID<input name="teacher" required /></label>
-      <label>我的昵称<input name="nickname" required maxLength={40} /></label>
-      <p>加入后，教师可查看听力和阅读的批改日期、成绩及各题型正确率。作文、便签和个人答案保持私密。</p>
-      <button>加入班级并分享成绩</button>
-    </form>}
-    {tasks.filter(t => t.student === (teacher ? student : uid)).map(t => <div key={t.id} className="whitespace-pre-wrap break-words border-t py-3">{t.body}
-      {teacher && <button onClick={() => void change("remove", undefined, t.id)}>撤回</button>}</div>)}
-    <p role="status">{message}</p>
+      {member && <div key={member.student} className="space-y-4">
+        <h3>作业{!legacy && " · 已完成 " + work.filter(t => t.done).length + "/" + work.length}</h3>
+        {teacher && <form onSubmit={e => {
+          const body = field(e);
+          const form = e.currentTarget;
+          void run(db => db.from("ielts_tasks").insert({ teacher: uid, student, body }).select("id"))
+            .then(ok => { if (ok) form.reset(); });
+        }}>
+          <label>给 {member.nickname} 的作业<textarea name="value" maxLength={500} required /></label>
+          <button>布置作业</button>
+        </form>}
+        {work.map(t => <article key={t.id}>
+          <p>{!legacy && (t.done ? "已完成 · " : "待完成 · ")}{t.body}</p>
+          {teacher ? <button onClick={() => void run(db => db.from("ielts_tasks").delete().eq("id", t.id).select("id"))}>撤回</button>
+            : !legacy && <button onClick={() => void run(db => db.from("ielts_tasks").update({ done: !t.done }).eq("id", t.id).select("id"))}>
+              {t.done ? "改为未完成" : "标记完成"}</button>}
+        </article>)}
+        {!legacy && <>
+        <h3>作文与评语 · {essays.length} 篇</h3>
+        {!teacher && <form onSubmit={e => {
+          const essay = field(e);
+          const form = e.currentTarget;
+          void run(db => db.from("ielts_reviews").insert({ teacher: member.teacher, student: uid, essay }).select("id"))
+            .then(ok => { if (ok) form.reset(); });
+        }}>
+          <label>只分享本次粘贴的题目和作文<textarea name="value" rows={5} required maxLength={16000} /></label>
+          <button>提交给老师批改</button>
+        </form>}
+        {essays.map(r => <details key={r.id}>
+          <summary>{new Date(r.created_at).toLocaleDateString()} · {r.feedback ? "已评阅" : "待评阅"} · {r.essay.slice(0, 32)}</summary>
+          <p className="whitespace-pre-wrap">{r.essay}</p>
+          {teacher ? <form onSubmit={e => {
+            const feedback = field(e);
+            void run(db => db.from("ielts_reviews").update({ feedback }).eq("id", r.id).select("id"));
+          }}>
+            <label>教师评语<textarea name="value" required maxLength={4000} defaultValue={r.feedback || ""} /></label>
+            <button>保存评语</button>
+          </form> : <>
+            <p className="whitespace-pre-wrap">{r.feedback}</p>
+            <button onClick={() => {
+              if (confirm("删除本次提交及评语？")) void run(db => db.from("ielts_reviews").delete().eq("id", r.id).select("id"));
+            }}>撤回作文</button>
+          </>}
+        </details>)}
+        </>}
+      </div>}
+    </fieldset>
   </section>;
 }

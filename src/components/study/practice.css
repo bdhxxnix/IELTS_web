@@ -216,3 +216,15 @@ html[data-theme="dark"] .review-answer span:last-child { color:#70dfb5; }
 }
 .exam-option[aria-pressed=true] b { color:white; background:var(--accent); border-color:var(--accent); }
 .exam-work .exam-option + p { margin-top:1.2em; }
+
+/* Keep the essay editor reachable before the student enters an answer. */
+.two-panes[data-show=answer] .exam-responses {
+  display:block;
+}
+.exam .exam-responses > section {
+  width:100%;
+}
+.exam .exam-grade-button:focus-visible {
+  outline:3px solid #2355cd;
+  outline-offset:3px;
+}

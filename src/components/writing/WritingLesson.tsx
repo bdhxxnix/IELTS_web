@@ -8,6 +8,7 @@ import type { Lesson } from "@/lib/writing-lessons";
 import { basePath } from "@/lib/utils/path";
 import { countWords, generateSessionId, savePracticeSession } from "@/lib/practice-storage";
 import { getChecklistForTask } from "@/lib/checklist-data";
+import { EssayGrade } from "@/components/writing/EssayGrade";
 import { ExamClock } from "@/components/study/ExamClock";
 
 const stages = ["范文精读","独立构思","自己写","对照自评"];
@@ -39,13 +40,13 @@ function analysisFor(lesson: Lesson,i:number) {
   return "细节 · 回到图中定位这一段的信息，观察作者如何组织顺序和比较。";
 }
 
-export function WritingLesson({lesson}: {lesson:Lesson}) {
+export function WritingLesson({lesson, embedded = false}: {lesson:Lesson; embedded?:boolean}) {
   const {id,task,guide,paragraphs}=lesson;
   const mode=task===1?"task1":"task2";
   const storage=guide ? "writing:"+id : "ielts:c"+id.slice(0,-3)+":writing:"+(Number(id.at(-3))-1);
   const slot=guide ? 0 : task-1;
   const planKey="writing:plan:"+id;
-  const [stage,setStage]=useState(0);
+  const [stage,setStage]=useState(embedded ? 2 : 0);
   const [plan,setPlan]=useState<string[]>([]);
   const [essay,setEssay]=useState("");
   const [ready,setReady]=useState(false);
@@ -75,6 +76,7 @@ export function WritingLesson({lesson}: {lesson:Lesson}) {
   },[focus]);
 
   function saveText(value:string) {
+    if (!started) setStarted(Date.now());
     setEssay(value);
     try {
       const draft=JSON.parse(studyStore.getItem(storage)||"[]");
@@ -90,21 +92,21 @@ export function WritingLesson({lesson}: {lesson:Lesson}) {
     window.scrollTo({top:0,behavior:"instant"});
   }
 
-  function submit() {
+  function saveSession() {
     if (saved!==essay) {
       const stored=savePracticeSession({id:generateSessionId(),date:new Date().toISOString(),taskType:mode,promptId:id,
-        essayText:essay,wordCount:words,timeTakenSeconds:Math.round((Date.now()-started)/1000),checklistScores:{}});
+        essayText:essay,wordCount:words,timeTakenSeconds:started ? Math.round((Date.now()-started)/1000) : 0,checklistScores:{}});
       if (stored) setSaved(essay);
       else setError(true);
     }
-    go(3);
+
   }
 
-  const prompt=<section className="pen-card">
-    <h2>写作题目</h2>
+  const prompt=<>
+    {!embedded && <h2>写作题目</h2>}
     <p className="mt-4 whitespace-pre-line" lang="en">{lesson.prompt}</p>
     {lesson.images.map((image,i)=><a key={image} href={basePath(image)} target="_blank" rel="noreferrer">
-      <img className="mt-4 w-full rounded-lg bg-white" src={basePath(image)} alt={lesson.label+" 图 "+(i+1)}/>
+      <img loading="lazy" className="mt-4 w-full rounded-lg bg-white" src={basePath(image)} alt={lesson.label+" 图 "+(i+1)}/>
     </a>)}
     {id==="table-gp-appointments" && <div className="mt-4 overflow-auto"><table className="text-sm">
       <thead><tr>{["Day","Appointments","Attended","Missed"].map(t=><th className="p-2" key={t}>{t}</th>)}</tr></thead>
@@ -114,7 +116,45 @@ export function WritingLesson({lesson}: {lesson:Lesson}) {
       <summary>我的提纲</summary>{questions.map((q,i)=>plan[i]&&<p className="mt-3 whitespace-pre-wrap" key={q}><b>{q}</b><br/>{plan[i]}</p>)}
     </details>}
     {stage===0 && guide && <Link className="pen-link mt-5 inline-block" href={guide}>查看题型讲解 →</Link>}
-  </section>;
+  </>;
+
+  const editor = <>
+    <textarea aria-label="我的作文" lang="en" rows={16} spellCheck={!focus} disabled={!ready}
+      value={essay} placeholder="Write your answer here…" onChange={e=>saveText(e.target.value)}/>
+
+  </>;
+
+  if (embedded) return <article className={"exam writing-exercise" + (focus ? " expanded" : "")}
+    aria-label={lesson.label} role={focus ? "dialog" : undefined} aria-modal={focus || undefined}>
+    <header className="exam-tools flex-wrap">
+      <div className="mr-auto">
+        <h2 className="font-semibold text-slate-900">{lesson.label.split(/ — | · /).at(-1)}</h2>
+        <p className="text-xs text-slate-500">{guide ? "专项练习" : "Cambridge " + id.slice(0,-3) + " · Test " + id.at(-3)}</p>
+      </div>
+      <ExamClock minutes={task === 1 ? 20 : 40} />
+      <button onClick={()=>setFocus(!focus)}>{focus ? "退出专注" : "专注模式"}</button>
+    </header>
+    <div className="exam-work">
+      <div className="exam-reference">{prompt}</div>
+      <div className="exam-responses">
+        <div className="mb-3 flex justify-between gap-2 text-sm text-slate-500">
+          <span>我的作文</span><span>{words} / {task === 1 ? 150 : 250} 词</span>
+        </div>
+        {editor}
+        <EssayGrade promptId={id} task={task === 1 ? 1 : 2} prompt={lesson.prompt} text={essay}
+          reference={task === 1 ? paragraphs.join("\n\n") : undefined}
+          checklist={getChecklistForTask(mode)} />
+        {error && <p role="alert">无法保存练习进度，请在离开前复制文章。</p>}
+      </div>
+    </div>
+    <footer className="exam-footer justify-between">
+      <Link className="pen-link" prefetch={false} href={"/writing/lesson/" + id}>范文与构思 →</Link>
+      <button disabled={!essay.trim() || saved === essay} onClick={()=>{
+        if (!started) setStarted(Date.now());
+        saveSession();
+      }}>{saved === essay ? "已保存" : "保存到我的作文"}</button>
+    </footer>
+  </article>;
 
   const model=<section className="pen-card">
     <h2>{countWords(paragraphs.join(" ")) < (task===1?150:250) ? "范文选段" : "参考范文"}</h2>
@@ -139,10 +179,11 @@ export function WritingLesson({lesson}: {lesson:Lesson}) {
     <div className="pen-columns">
       {stage===3 ? <section className="pen-card"><h2>我的作文 · {words} 词</h2>
         <p lang="en" className="my-5 whitespace-pre-wrap">{essay}</p>
-        <h2>修改清单</h2>{getChecklistForTask(mode).at(-1)?.items.map(q=>
-          <label className="mt-3 flex items-baseline gap-2 text-sm" key={q}><input type="checkbox"/>{q}</label>)}
+        <EssayGrade promptId={id} task={task === 1 ? 1 : 2} prompt={lesson.prompt} text={essay}
+          reference={task === 1 ? paragraphs.join("\n\n") : undefined}
+          checklist={getChecklistForTask(mode)} />
         <button className="pen-primary mt-5" onClick={()=>go(2)}>返回修改</button>
-      </section> : prompt}
+      </section> : <section className="pen-card">{prompt}</section>}
       {(stage===0||stage===3) && model}
       {stage===1 && <section className="pen-card">
         <h2>我的提纲</h2>
@@ -157,9 +198,8 @@ export function WritingLesson({lesson}: {lesson:Lesson}) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <ExamClock minutes={task===1?20:40}/><span>{words} / {task===1?150:250} 词</span>
         </div>
-        <textarea aria-label="我的作文" lang="en" rows={16} spellCheck={!focus} disabled={!ready}
-          value={essay} placeholder="Write your answer here…" onChange={e=>saveText(e.target.value)}/>
-        <button className="pen-primary mt-4" disabled={!essay.trim()} onClick={submit}>提交并自评</button>
+        {editor}
+        <button className="pen-primary mt-4" disabled={!essay.trim()} onClick={()=>{saveSession();go(3);}}>批改作文</button>
       </section>}
     </div>
     {stage<2 && <div className="mt-5 flex justify-end"><button className="pen-primary" onClick={()=>go(stage+1)}>{stage?"开始写作":"开始构思"} →</button></div>}

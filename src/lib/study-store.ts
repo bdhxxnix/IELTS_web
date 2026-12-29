@@ -126,3 +126,16 @@ export async function restore(uid: string) {
   }
   await flush();
 }
+
+// Read only this account's objective test attempts, including imported guest history.
+export function personalScores(uid: string) {
+  if (!uid || owner !== uid || localStorage.getItem(accountKey) !== uid) return [];
+  const root = prefix(uid);
+  return Object.keys(localStorage).flatMap(key => {
+    if (!key.startsWith(root)) return [];
+    const match = /^(ielts:c\d+:(?:reading|listening):\d+):history$/.exec(key.slice(root.length));
+    if (!match) return [];
+    const payload = studyStore.getItem(match[0]);
+    return ["score:", "detail:"].map(kind => ({ owner_id: uid, item: kind + match[1], payload }));
+  });
+}

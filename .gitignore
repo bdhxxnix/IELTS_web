@@ -47,3 +47,7 @@ next-env.d.ts
 .codex/skills/
 .chatgpt/skills/
 skills-lock.json
+
+# Local source library and editor recovery files
+/exams/
+*.swp

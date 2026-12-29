@@ -24,3 +24,23 @@ export async function session() {
 export async function database() {
   return (await cloud()).rdb();
 }
+
+// The installed rdb client exposes table operations only.
+export async function classroomRpc(
+  name: "ielts_invite" | "ielts_activate_teacher" | "ielts_rotate_invite",
+  args: Record<string, string | null>,
+) {
+  const { accessToken } = await (await cloud()).auth.getAccessToken();
+  if (!accessToken) throw new Error("请重新登录");
+  const response = await fetch(
+    "https://" + cloudbaseConfig.envId + ".api.tcloudbasegateway.com/v1/rdb/rest/rpc/" + name,
+    {
+      method: "POST",
+      headers: { Authorization: "Bearer " + accessToken, "Content-Type": "application/json" },
+      body: JSON.stringify(args),
+    },
+  );
+  if (!response.ok) throw new Error("班级操作失败");
+  const data: { teacher_name: string; class_name: string }[] = name === "ielts_invite" ? await response.json() : [];
+  return { data, error: null };
+}

@@ -17,7 +17,7 @@ export default function ReadingPracticePage() {
     <SkillNav skill="reading" />
     <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 lg:px-8">
       <h1 className="mb-6 text-3xl font-bold text-slate-950">阅读练习</h1>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="practice-options grid gap-5 md:grid-cols-3">
         {items.map(item => item.disabled
           ? <article id="basic" key={item.href} className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6">
               <span className="text-sm font-semibold text-slate-400">{item.number}</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { EssayGrade } from "@/components/writing/EssayGrade";
 import { makeExercises } from "@/lib/reading-groups";
 import { groupExercises } from "@/lib/listening-groups";
 import { studyStore } from "@/lib/study-store";
@@ -30,6 +31,7 @@ type Transcript = Record<string, string[]>;
 type PracticeAttempt = {
   completedAt: string;
   durationSeconds: number;
+  missed?: number[];
   answers: string[];
   correctAnswers: string[];
   score: number;
@@ -41,7 +43,7 @@ function formatDuration(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function Practice({ skill }: { skill: Skill }) {
+export function Practice({ skill, references }: { skill: Skill; references?: Record<string, string> }) {
   const [volume, setVolume] = useState<Volume>(volumes[0]);
   const [test, setTest] = useState(0);
   const [focus, setFocus] = useState(false);
@@ -84,12 +86,12 @@ export function Practice({ skill }: { skill: Skill }) {
           <span className="wide-only">{focus ? "退出" : "专注模式"}</span>
         </button>
       </header>
-      <Paper key={volume+":"+test} volume={volume} skill={skill} test={test} onRedo={() => setTimerVersion(value => value + 1)}/>
+      <Paper references={references} key={volume+":"+test} volume={volume} skill={skill} test={test} onRedo={() => setTimerVersion(value => value + 1)}/>
     </section>
   );
 }
 
-function Paper({volume,skill,test,onRedo}: {volume:Volume;skill:Skill;test:number;onRedo:() => void}) {
+function Paper({volume,skill,test,onRedo,references}: {references?: Record<string, string>; volume:Volume;skill:Skill;test:number;onRedo:() => void}) {
   const [generation, setGeneration] = useState(0);
   const [part, setPart] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
@@ -233,6 +235,7 @@ function Paper({volume,skill,test,onRedo}: {volume:Volume;skill:Skill;test:numbe
       }
       const attempt: PracticeAttempt = {
         breakdown,
+        missed: graded.flatMap((item, i) => item.correct ? [] : [i + 1]),
         annotations,
         completedAt: new Date().toISOString(),
         durationSeconds: Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000)),
@@ -247,6 +250,8 @@ function Paper({volume,skill,test,onRedo}: {volume:Volume;skill:Skill;test:numbe
         studyStore.setItem(historyStorage, JSON.stringify(next));
         studyStore.setItem("score:" + storage, JSON.stringify(next.map(({ score, completedAt, breakdown }) =>
           ({ score, completedAt, breakdown }))));
+        studyStore.setItem("detail:" + storage, JSON.stringify(next.map(({ completedAt, durationSeconds, missed }) =>
+          ({ completedAt, durationSeconds, missed }))));
       }
       catch { /* keep this session's history visible */ }
     }
@@ -423,6 +428,7 @@ function Paper({volume,skill,test,onRedo}: {volume:Volume;skill:Skill;test:numbe
           : objective ? <>{renderText(content[section])}<Annotations scope={id + section} initial={annotations[id + section]} onChange={saveMarks} /></> :
           <textarea aria-label="练习草稿" placeholder={skill==="writing"?"Write your response here…":"Note your key ideas here…"}
             spellCheck={false} value={essay} onChange={e=>edit(part,e.target.value)}/>}
+        {content && skill === "writing" && <EssayGrade promptId={id + "-" + (part + 1)} reference={references?.[id]} key={id + section} text={essay} task={part === 0 ? 1 : 2} prompt={content[section].join(" ")} />}
       </div>
     </div>
     {skill === "listening" && marked && attempts.length > 0 && <button onClick={openHistory}>查看听力原文</button>}

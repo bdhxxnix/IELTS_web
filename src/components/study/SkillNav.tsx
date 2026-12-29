@@ -21,8 +21,9 @@ export function SkillNav({ skill }: { skill: Skill }) {
   const practice = writing ? tabs.writing.some(([key]) => key === current) : !!path;
   const modes = [[writing ? "/skills" : "", "技巧"], [writing ? "" : "/practice", "练习"]];
 
-  return <div className="skill-bar border-b border-slate-200 bg-white pt-[72px]">
+  return <div data-skill={skill} className="skill-bar border-b border-slate-200 bg-white pt-[72px]">
     <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 lg:px-8">
+      <strong className="skill-label">{names[skill]}</strong>
       <nav aria-label={names[skill]+"板块"} className="skill-modes">
         {modes.map(([suffix, label], i) => <Link key={label} href={root+suffix}
           aria-current={Number(practice) === i ? "true" : undefined}>{label}<LinkProgress /></Link>)}

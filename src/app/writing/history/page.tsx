@@ -1,5 +1,6 @@
 "use client";
 
+import { EssayFeedback } from "@/components/writing/EssayGrade";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadPracticeHistory, type PracticeSession } from "@/lib/practice-storage";
@@ -17,6 +18,7 @@ export default function HistoryPage() {
       return <details className="pen-card mb-3" key={item.id}>
         <summary>{title}　<span className="text-sm font-normal">{new Date(item.date).toLocaleString("zh-CN")} · {item.wordCount} 词</span></summary>
         <p lang="en" className="my-5 whitespace-pre-wrap">{item.essayText}</p>
+        {item.assessment && <EssayFeedback task={item.taskType === "task1" ? 1 : 2} result={item.assessment} />}
         <Link className="pen-link" href={"/writing/lesson/"+item.promptId}>查看题目与范文 →</Link>
       </details>;
     })}

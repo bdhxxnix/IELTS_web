@@ -36,3 +36,15 @@ For every new Cambridge listening test, add it to real-exam practice and extract
 ## Testing and Changes
 
 No test runner is configured. Check affected routes and run a production build when validating changes. Use short imperative commit subjects, optionally with `feat:`. Pull requests should describe user-visible changes, affected routes, checks, and layout screenshots.
+
+## Development Branches
+
+Use `main` for integration and releases. Before editing, check the current branch and working tree. Develop and test each area only on its matching branch:
+
+- `listening` for listening, audio, and dictation.
+- `reading` for reading passages and exercises.
+- `writing` for essays, feedback, and grading.
+- `speaking` for speaking lessons and practice.
+- `accounts` for login, profiles, classroom management, and account sync.
+
+Start each area from the latest integrated changes. Keep shared code changes with the feature that requires them. Split independent changes across their respective branches and merge verified work into `main`. Use separate Git worktrees for concurrent work.

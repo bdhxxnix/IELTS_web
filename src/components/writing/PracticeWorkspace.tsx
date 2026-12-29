@@ -1,5 +1,6 @@
 "use client";
 
+import { EssayGrade } from "@/components/writing/EssayGrade";
 import { Annotations } from "@/components/study/Annotations";
 
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -34,7 +35,6 @@ import { Shuffle } from "@phosphor-icons/react/dist/csr/Shuffle";
 import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight";
-import { Check } from "@phosphor-icons/react/dist/csr/Check";
 import { ClockCounterClockwise } from "@phosphor-icons/react/dist/csr/ClockCounterClockwise";
 import { ChartLine } from "@phosphor-icons/react/dist/csr/ChartLine";
 import { Timer as TimerIcon } from "@phosphor-icons/react/dist/csr/Timer";
@@ -70,9 +70,6 @@ export function PracticeWorkspace() {
   const [timerRunning, setTimerRunning] = useState(false);
   const [startTime, setStartTime] = useState<number | null>(null);
   const [timeTaken, setTimeTaken] = useState(0);
-  const [checklistScores, setChecklistScores] = useState<
-    Record<string, boolean>
-  >({});
 
   // Resume draft on mount
   const [showResumePrompt, setShowResumePrompt] = useState(false);
@@ -184,12 +181,6 @@ export function PracticeWorkspace() {
       clearPracticeDraft();
     }
 
-    // Init checklist
-    const groups = getChecklistForTask(taskMode ?? "task2");
-    const initial: Record<string, boolean> = {};
-    groups.forEach((g) => g.items.forEach((item) => (initial[item] = false)));
-    setChecklistScores(initial);
-
     goTo("results", 1);
   };
 
@@ -201,7 +192,6 @@ export function PracticeWorkspace() {
     setTaskMode(null);
     setSelectedPromptId(null);
     setEssayText("");
-    setChecklistScores({});
     setTimerRunning(false);
     setStartTime(null);
     setTimeTaken(0);
@@ -213,10 +203,6 @@ export function PracticeWorkspace() {
     setEssayText("");
     clearPracticeDraft();
     goTo("type-select", -1);
-  };
-
-  const toggleChecklistItem = (item: string) => {
-    setChecklistScores((prev) => ({ ...prev, [item]: !prev[item] }));
   };
 
   // ─── Derived data ───────────────────────────────
@@ -240,9 +226,6 @@ export function PracticeWorkspace() {
       : TASK2_PROMPTS.find((p) => p.id === selectedPromptId);
 
   const checklistGroups = taskMode ? getChecklistForTask(taskMode) : [];
-
-  const checklistDone = Object.values(checklistScores).filter(Boolean).length;
-  const checklistTotal = Object.keys(checklistScores).length;
 
   const isTask1 = (p: unknown): p is Task1Prompt =>
     taskMode === "task1";
@@ -513,7 +496,7 @@ export function PracticeWorkspace() {
           disabled={essayText.trim().length === 0}
           className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition-colors disabled:opacity-40 disabled:pointer-events-none active:scale-[0.97]"
         >
-          提交并自评
+          批改作文
           <ArrowRight size={16} />
         </button>
       </div>
@@ -594,6 +577,9 @@ export function PracticeWorkspace() {
         </div>
       </div>
 
+      <EssayGrade promptId={selectedPromptId ?? ""} reference={selectedPrompt?.modelAnswer} key={selectedPromptId} text={essayText}
+        task={taskMode === "task1" ? 1 : 2} prompt={selectedPrompt?.prompt ?? ""}
+        checklist={checklistGroups} />
       {/* Essay Comparison */}
       <EssayComparison
         userEssay={essayText}
@@ -621,88 +607,6 @@ export function PracticeWorkspace() {
             <ArrowRight size={14} />
           </Link>
         </div>
-      </div>
-
-      {/* Self-evaluation Checklist */}
-      <div className="mt-8">
-        <h3 className="text-base font-semibold text-slate-900">自我评估清单</h3>
-        <p className="mt-1 text-sm text-slate-500 text-chinese">
-          对照检查，勾选你已完成的项目
-        </p>
-
-        <div className="mt-4 space-y-6">
-          {checklistGroups.map((group) => {
-            const doneInGroup = group.items.filter(
-              (item) => checklistScores[item],
-            ).length;
-
-            const colorMap = {
-              green: "border-l-green-400",
-              blue: "border-l-blue-400",
-              purple: "border-l-purple-400",
-            };
-
-            return (
-              <div
-                key={group.label}
-                className={`rounded-xl border border-slate-200 bg-white p-4 border-l-4 ${colorMap[group.color]}`}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-semibold text-slate-800">
-                    {group.label}
-                  </h4>
-                  <span className="text-xs text-slate-400">
-                    {doneInGroup}/{group.items.length}
-                  </span>
-                </div>
-                <ul className="space-y-2">
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      <button
-                        onClick={() => toggleChecklistItem(item)}
-                        className="flex items-start gap-2.5 text-left w-full"
-                      >
-                        <span
-                          className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border-2 transition-colors mt-0.5 ${
-                            checklistScores[item]
-                              ? "bg-green-500 border-green-500"
-                              : "border-slate-300 hover:border-slate-400"
-                          }`}
-                        >
-                          {checklistScores[item] && (
-                            <Check size={12} weight="bold" className="text-white" />
-                          )}
-                        </span>
-                        <span
-                          className={`text-sm leading-relaxed ${
-                            checklistScores[item]
-                              ? "text-slate-500 line-through"
-                              : "text-slate-700"
-                          }`}
-                        >
-                          {item}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Checklist Score Summary */}
-      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-        <p className="text-sm text-slate-500">
-          自我评估完成度：
-          <span className="font-semibold text-slate-800">
-            {" "}
-            {checklistDone} / {checklistTotal}{" "}
-          </span>
-          {checklistTotal > 0 &&
-            `(${Math.round((checklistDone / checklistTotal) * 100)}%)`}
-        </p>
       </div>
 
       {/* Actions */}

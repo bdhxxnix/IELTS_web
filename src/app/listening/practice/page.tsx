@@ -17,7 +17,7 @@ export default function ListeningPracticePage() {
     <SkillNav skill="listening" />
     <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 lg:px-8">
       <h1 className="mb-6 text-3xl font-bold text-slate-950">听力练习</h1>
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="practice-options grid gap-5 md:grid-cols-3">
         {items.map(item => <Link key={item.href} href={item.href} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
           <span className="text-sm font-semibold text-blue-600">{item.number}</span>
           <h2 className="mt-7 text-2xl font-semibold text-slate-950">{item.title}</h2>
