@@ -29,6 +29,7 @@ grammar: assess sentence variety, punctuation, frequency and impact of errors.
 Bands: 1 isolated words, 2 fragments, 3 meaning often lost, 4 frequent breakdowns or minimal development, 5 limited, repetitive or partially developed, 6 generally clear with uneven support or noticeable errors, 7 clear and developed with occasional lapses, 8 precise and thorough with rare slips, 9 exceptional control throughout. Do not reward length alone.`;
 
 export async function grade(input: Submission, signal?: AbortSignal) {
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_LOCAL_GRADING !== "true") return null;
   if (checkEssay(input)) return null;
   const response = await fetch("http://127.0.0.1:11434/api/chat", {
     method: "POST", signal,

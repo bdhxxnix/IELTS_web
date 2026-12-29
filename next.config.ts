@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_LOCAL_GRADING: process.env.NEXT_PUBLIC_LOCAL_GRADING === "true" ? "true" : "false",
+  },
   output: "export",
   basePath: "/IELTS_web",
   // Static course pages can be reused across short study sessions.
