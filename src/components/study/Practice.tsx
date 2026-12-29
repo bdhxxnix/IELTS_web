@@ -416,7 +416,7 @@ function Paper({volume,skill,test,onRedo,references}: {references?: Record<strin
       <summary>本部分暂无录音，展开原文练习</summary>
       {scriptOnly.map((line, i) => <p key={i}>{line}</p>)}
     </details>}
-    {skill==="listening" && !scriptOnly && <audio ref={audio} key={part} controls aria-label="听力原音" preload="metadata" src={media+(test+1)+"-"+(part+1)+".mp3"}/>}
+    {skill==="listening" && content && !scriptOnly && <audio ref={audio} key={part} controls aria-label="听力原音" preload="metadata" src={media+(test+1)+"-"+(part+1)+".mp3"}/>}
     {split && <div className="exam-mobile-tabs">
       <button aria-pressed={mobilePane==="text"} onClick={() => setMobilePane("text")}>{caption}</button>
       <button aria-pressed={mobilePane==="answer"} onClick={() => setMobilePane("answer")}>{editor}</button>
