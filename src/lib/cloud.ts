@@ -40,7 +40,13 @@ export async function classroomRpc(
       body: JSON.stringify(args),
     },
   );
-  if (!response.ok) throw new Error("班级操作失败");
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    throw Object.assign(new Error("班级操作失败"), {
+      status: response.status,
+      code: payload?.message === "Unenrolled account required" ? payload.message : payload?.code,
+    });
+  }
   const data: { teacher_name: string; class_name: string }[] = name === "ielts_invite" ? await response.json() : [];
   return { data, error: null };
 }

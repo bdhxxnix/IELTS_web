@@ -162,7 +162,7 @@ export function PersonalCenter({ uid, revision, issues, busy, message, run, chil
             <p>{teacher ? "查看学生进度、布置作业并提供反馈。" : "加入老师的班级，查看作业并按需分享学习记录。"}</p>
           </div>
         </header>
-        {location.hash === "#teacher-retry" && <p role="alert">账号已注册，请向管理员核对激活码后重新激活教师身份。</p>}
+        {location.hash === "#teacher-retry" && !message && <p role="alert">账号已注册，请在下方重新激活教师身份。</p>}
         <Classroom uid={uid} />
       </>}
       {tab === 3 && <section className="paper account-panel space-y-5">

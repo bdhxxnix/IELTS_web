@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, type ReactNode, type FormEvent } from "react";
+import { authFeedback, type AuthStep } from "@/lib/auth-feedback";
 import { classroomRpc, cloud, enabled, session, wechat } from "@/lib/cloud";
 import { conflicts, flush, importGuest, resolveConflict, restore, selectOwner } from "@/lib/study-store";
 import { useRouter } from "next/navigation";
@@ -24,6 +25,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
   const [mode, setMode] = useState(0);
   const [verify, setVerify] = useState<Verify>();
   const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(true);
   const [issues, setIssues] = useState<string[]>([]);
   useEffect(() => {
@@ -34,16 +36,18 @@ export function Account({ background, illustration }: { background: ReactNode; i
       setUid(id || "");
       selectOwner(id || "");
       if (id) setIssues(conflicts(id));
-    }).catch(() => setMessage("暂时无法验证登录状态，请检查网络。")).finally(() => { setBusy(false); setReady(true); });
+    }).catch(error => { setFailed(true); setMessage(authFeedback(error, "session", !navigator.onLine)); }).finally(() => { setBusy(false); setReady(true); });
   }, []);
 
-  async function run(job: () => Promise<void>) {
+  async function run(job: () => Promise<void>, step?: AuthStep) {
+    setFailed(false);
     setBusy(true);
     setMessage("");
     try { await job(); if (uid) setRevision(v => v + 1); }
-    catch {
-      setIssues(conflicts(uid));
-      setMessage(uid ? "操作未完成，请检查网络和同步冲突后重试。" : "验证未完成，请检查账号、密码或验证码后重试。");
+    catch (error) {
+      setFailed(true);
+      if (uid) setIssues(conflicts(uid));
+      setMessage(step ? authFeedback(error, step, !navigator.onLine) : "操作未完成，请检查网络和同步冲突后重试。");
     } finally { setBusy(false); }
   }
 
@@ -54,7 +58,8 @@ export function Account({ background, illustration }: { background: ReactNode; i
     if (activation) {
       try {
         await classroomRpc("ielts_activate_teacher", { activation });
-      } catch {
+      } catch (error) {
+        setMessage("账号已注册。" + authFeedback(error, "activate", !navigator.onLine));
         history.replaceState(null, "", location.pathname + "#teacher-retry");
         setUid(id);
         setDialogOpen(false);
@@ -73,7 +78,10 @@ export function Account({ background, illustration }: { background: ReactNode; i
     const email = String(form.get("identity")).trim();
     const password = String(form.get("password"));
     const activation = mode === 4 ? String(form.get("activation")).trim() : undefined;
+    const step: AuthStep = verify ? "verify" : mode === 0 ? "password" : mode === 1 ? "register" :
+      mode === 2 ? "send" : mode === 3 ? "reset" : "teacher";
     void run(async () => {
+      if (!navigator.onLine) throw new Error("offline");
       if (verify) return verify(String(form.get("code")).trim());
       const { auth } = await cloud();
       if (mode === 0) {
@@ -83,7 +91,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
       }
       if (mode === 3) {
         const { data, error } = await auth.resetPasswordForEmail(email);
-        if (error || !data?.updateUser) throw error;
+        if (error || !data?.updateUser) throw error ?? new Error("NO_OTP_HANDLER");
         setVerify(() => async (nonce: string) => {
           const result = await data.updateUser!({ nonce, password });
           if (result.error) throw result.error;
@@ -91,7 +99,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
         });
       } else {
         const { data, error } = (mode === 1 || mode === 4) ? await auth.signUp({ email, password }) : await auth.signInWithOtp({ email });
-        if (error || !data?.verifyOtp) throw error;
+        if (error || !data?.verifyOtp) throw error ?? new Error("NO_OTP_HANDLER");
         setVerify(() => async (token: string) => {
           const result = await data.verifyOtp!({ token });
           if (result.error) throw result.error;
@@ -99,7 +107,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
         });
       }
       setMessage("请查收邮箱验证码。");
-    });
+    }, step);
   }
   async function oauth() {
     const { auth } = await cloud();
@@ -127,6 +135,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
   }, []);
 
   function change(next: number) {
+    setFailed(false);
     setMode(next);
     setVisible(false);
     setVerify(undefined);
@@ -163,7 +172,7 @@ export function Account({ background, illustration }: { background: ReactNode; i
             })}>{local ? "保留本机" : "保留云端"}</button>)}
           </div>)}
 
-    {wechat && <button disabled={busy} onClick={() => run(oauth)}>绑定微信</button>}
+    {wechat && <button disabled={busy} onClick={() => run(oauth, "wechat")}>绑定微信</button>}
   </PersonalCenter>;
 
   const registering = mode === 1 || mode === 4;
@@ -208,14 +217,14 @@ export function Account({ background, illustration }: { background: ReactNode; i
                 {mode === 4 && <label>一次性教师激活码<input name="activation" type="password" autoComplete="off" required placeholder="请输入教师激活码" /></label>}
               </>}
               {mode === 0 && !verify && <button type="button" className="auth-forgot" disabled={busy} onClick={() => change(3)}>忘记密码？</button>}
-              <p role="status">{message}</p>
+              <p role={failed ? "alert" : "status"}>{message}</p>
               <button className="auth-submit" disabled={busy}>{busy ? "请稍候…" : verify ? "确认验证码" : mode ? "发送验证码" : "登录"}</button>
             </form>
             <div className="auth-switch">
               {verify ? <button disabled={busy} onClick={() => change(mode)}>返回修改信息</button>
                 : registering || mode === 3 ? <button disabled={busy} onClick={() => change(0)}>已有账号，返回登录</button>
                 : <>{[1, 4].map(index => <button key={index} disabled={busy} onClick={() => change(index)}>{modes[index]}</button>)}</>}
-              {wechat && <button disabled={busy} onClick={() => run(oauth)}>微信扫码登录</button>}
+              {wechat && <button disabled={busy} onClick={() => run(oauth, "wechat")}>微信扫码登录</button>}
             </div>
           </>}
           <a className="auth-guide" href="/IELTS_web/classroom-guide">教师与学生使用手册</a>

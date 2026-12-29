@@ -1,5 +1,7 @@
 "use client";
 
+import { authFeedback } from "@/lib/auth-feedback";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { classroomRpc, database } from "@/lib/cloud";
 import { average, reports, type RecordRow } from "@/lib/class-report";
@@ -74,7 +76,7 @@ export function Classroom({ uid }: { uid: string }) {
     return () => { live = false; };
   }, [uid]);
 
-  async function run(action?: Action, errorText = "操作失败，请刷新检查。", checkRows = true) {
+  async function run(action?: Action, errorText: string | ((error: unknown) => string) = "操作失败，请刷新检查。", checkRows = true) {
     if (busy) return;
     setBusy(true);
     setMessage("");
@@ -86,8 +88,8 @@ export function Classroom({ uid }: { uid: string }) {
       setState(await load(uid));
       setMessage(action ? "已保存" : "已刷新");
       return true;
-    } catch {
-      setMessage(errorText);
+    } catch (error) {
+      setMessage(typeof errorText === "string" ? errorText : errorText(error));
       return false;
     } finally { setBusy(false); }
   }
@@ -230,7 +232,7 @@ export function Classroom({ uid }: { uid: string }) {
           <summary>激活教师身份</summary>
           <form className="space-y-3" onSubmit={e => {
             const activation = field(e);
-            void run(() => classroomRpc("ielts_activate_teacher", { activation }), "激活失败，请核对账号、激活码及有效期。", false)
+            void run(() => classroomRpc("ielts_activate_teacher", { activation }), error => authFeedback(error, "activate", !navigator.onLine), false)
               .then(ok => { if (ok) history.replaceState(null, "", location.pathname); });
           }}>
             <label>一次性教师激活码<input type="password" autoComplete="off" name="value" required /></label>

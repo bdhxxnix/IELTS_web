@@ -232,3 +232,17 @@ html[data-theme="dark"] .teacher-note > span, html[data-theme="dark"] .teacher-e
 .archive-item { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: var(--tint); }
 .archive-item pre { max-height: 380px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 0; font-size: 12px; line-height: 1.65; }
 html[data-theme="dark"] .share-consent, html[data-theme="dark"] .share-warning { color: #eedba7; background: #392f19; }
+
+.auth-window form [role="alert"] {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid #c2413b;
+  background: #fff1f0;
+  color: #97271f;
+  line-height: 1.6;
+  font-size: 14px;
+}
+html[data-theme="dark"] .auth-window form [role="alert"] {
+  background: #421e24;
+  color: #ffd2cf;
+}
