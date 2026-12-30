@@ -1,5 +1,6 @@
 {
   "l1": [
+    "Complete the notes below.",
     "Write ONE WORD AND/OR A NUMBER for each answer.",
     "Hinchingbrooke Country Park",
     "The park",
@@ -7,7 +8,7 @@
     "Habitats: wetland, grassland and woodland",
     "Wetland: lakes, ponds and a {2}",
     "Wildlife includes birds, insects and animals",
-    "Subjects studied in educational visits",
+    "Subjects studied in educational visits include",
     "Science: Children look at {3} about plants, etc.",
     "Geography: includes learning to use a {4} and compass",
     "History: changes in land use",
@@ -18,7 +19,7 @@
     "Children learn new {8} and gain self-confidence.",
     "Practical issues",
     "Cost per child: £{9}",
-    "Adults: such as {10},"
+    "Adults, such as {10}, free"
   ],
   "l2": [
     "Questions 11-15",
@@ -38,15 +39,16 @@
     "C the cookery demonstration",
     "{14} For the first evening with the French visitors host families are advised to",
     "A take them for a walk round the town.",
-    "B go toa local restaurant.",
+    "B go to a local restaurant.",
     "C have a meal at home.",
     "{15} On Saturday evening there will be the chance to",
     "A listen to a concert.",
     "B watch a match.",
     "C take part in a competition.",
     "Questions 16—20",
-    "Label the map below. Choose A–H.",
-    "@11",
+    "Label the map below.",
+    "Write the correct letter, A–H, next to Questions 16–20.",
+    "@map",
     "{16} Farm shop",
     "{17} Disabled entry",
     "{18} Adventure playground",
