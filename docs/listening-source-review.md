@@ -2,9 +2,17 @@
 
 Compared the 112 listening parts in books 15–21 with text extracted from the local PDFs. Inspected flagged pages visually. The review covers question text and file presence. Audio playback, full transcript accuracy, typography and browser rendering were outside this pass.
 
-## Source issues left unchanged
+## OCR corrections in the digital exercises
 
-Cambridge 20 Test 1, PDF page 8 contains “arriver”, “wasd1:1elared” and “8'desof” in the urban rivers notes. Page 5 prints “A E” in the direction for questions 19–20. A clearer source is needed before replacing these expressions.
+Cambridge 20 Test 1, PDF page 8 has damaged text in the urban rivers notes. The transcript supports “a river”, “was declared” and “sides of”. The five choices on page 5 establish the range A–E. Cambridge 19 Test 1, page 14 shows question 39 followed by “quality” with no stray characters.
+
+## Transcript follow-up
+
+Screened transcripts for OCR damage and corrected 25 files. The printed audioscripts supplied missing phrases, including the gum tree introduction in Cambridge 15 Test 1 (page 101) and the bike-sharing discussion in Cambridge 16 Test 4 (page 120). The Cambridge 20 Test 4 heading on PDF page 120 confirms the name Chembe Bird Sanctuary. The number of transcript entries per part is unchanged. This check did not include listening to each recording.
+
+## Awaiting confirmation
+
+Cambridge 20 Test 3 Part 1, question 4. PDF page 85 gives “Aaron” and page 166 prints “Aaron. A R O N.” The spelling omits the second A. Preserved both the answer and transcript pending verification against the recording.
 
 ## Confirmed omissions
 
