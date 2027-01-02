@@ -94,7 +94,7 @@ export function ListeningTypePractice() {
     const key = storageKey(exercise.volume, exercise.test);
     const currentAnswers = answers[key] || [];
     const verdicts = checked.includes(exercise.id) ? grade(exercise.volume, "listening", exercise.test, currentAnswers) : [];
-    return <p key={line} className={/^Questions?\b|^(Choose|Complete|Write|Match|Label|Do the following)/i.test(line) ? "font-medium text-slate-700" : ""}>
+    return <p key={line} className={/^Questions?\b|^(Choose|Complete|Write|Match|Label|Do the following)/i.test(line) ? "italic text-slate-600" : ""}>
       {chunks.map((chunk, i) => {
         const match = chunk.match(/^\{(\d+)\}$/);
         if (!match) return <span key={i}>{chunk}</span>;
@@ -104,10 +104,10 @@ export function ListeningTypePractice() {
         return <label key={i} className="mx-1 inline-flex items-center gap-1 align-middle">
           <b className="rounded bg-blue-50 px-2 py-1 text-xs text-blue-700">{n}</b>
           {options.length ? <select aria-label={"第 " + n + " 题"} value={currentAnswers[n - 1] || ""} onChange={event => edit(exercise, n, event.target.value)}
-            className="max-w-40 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm">
+            className="max-w-40 rounded-lg border border-slate-300 bg-white px-2 py-2 text-base">
             <option value="">选择</option>{options.map(option => <option key={option}>{option}</option>)}
           </select> : <input aria-label={"第 " + n + " 题"} value={currentAnswers[n - 1] || ""} onChange={event => edit(exercise, n, event.target.value)}
-            className="w-32 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm" autoComplete="off" />}
+            className="w-32 rounded-lg border border-slate-300 bg-white px-2 py-2 text-base" autoComplete="off" />}
           {verdict && <span className={verdict.correct ? "text-emerald-700" : "text-rose-700"}>{verdict.correct ? "✓" : "✗ " + verdict.key}</span>}
         </label>;
       })}
@@ -154,7 +154,7 @@ export function ListeningTypePractice() {
                 <figcaption className="mt-2 text-xs text-slate-500">点击图片可放大</figcaption>
               </figure>;
             })()}
-            <div>
+            <div className="listening-questions">
               {exercise.lines.filter(line => line !== "@map").map((line, index) => <div key={index}>{renderLine(line, exercise)}</div>)}
               <Annotations scope={"listening-" + exercise.id} />
             </div>

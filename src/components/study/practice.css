@@ -119,7 +119,6 @@ html[data-theme="dark"] .review-answer span:last-child { color:#70dfb5; }
   overscroll-behavior:contain;
   scrollbar-width:thin;
   scrollbar-color:#bdcce4 transparent;
-  font:400 var(--type)/1.72 Arial, sans-serif;
   overflow-wrap:anywhere;
 }
 .exam-work > div > * { margin-inline:auto; max-width:74ch; }
