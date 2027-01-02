@@ -26,6 +26,7 @@ import {
   type Entry,
 } from "@/lib/dictation";
 import { DictationPractice } from "./DictationPractice";
+import { WordNotes, useWordNotes } from "./WordNotes";
 import "./dictation.css";
 
 const groups = [
@@ -90,11 +91,16 @@ export function Dictation({
       if (!ok) setAudioError(id);
     }
   }
-  function term(word: string, phon: string, id: string) {
+  const notes = useWordNotes(book);
+  function term(word: string, phon: string, id: string, entry?: Entry) {
     return (
       <div className="wl-term">
         <div>
-          <strong lang="en">{word}</strong>
+          {entry ? (
+            <WordNotes entry={entry} notes={notes} />
+          ) : (
+            <strong lang="en">{word}</strong>
+          )}
           <button
             type="button"
             aria-label={(playing === id ? "停止朗读 " : "朗读 ") + word}
@@ -291,8 +297,9 @@ export function Dictation({
           ))}
         </div>
       ) : book ? (
-        <div className="wl-panel">
+        <div className="wl-panel wl-book">
           <div className="wl-tools">
+            <h2>待复习 · {entries.length} 词</h2>
             {entries.length ? (
               <>
                 <button
@@ -316,7 +323,7 @@ export function Dictation({
           {[...new Set(entries.map((e) => e.chap))].map((ch) => {
             const group = entries.filter((e) => e.chap === ch);
             return (
-              <div key={ch}>
+              <div key={ch} className="wl-book-group">
                 <div className="wl-tools">
                   <h2>单元 {ch}</h2>
                   <button
@@ -329,13 +336,15 @@ export function Dictation({
                     练习本单元错词
                   </button>
                 </div>
-                {group.map((e) => (
-                  <div className="wl-line" key={e.word}>
-                    {term(e.word, e.phon, e.word)}
-                    <span>{e.mean}</span>
-                    <span className="wl-errors">错 {e.n} 次</span>
-                  </div>
-                ))}
+                <div className="wl-pairs">
+                  {group.map((e) => (
+                    <div className="wl-pair" key={e.word}>
+                      {term(e.word, e.phon, e.word, e)}
+
+                      <span className="wl-errors">错 {e.n} 次</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             );
           })}
