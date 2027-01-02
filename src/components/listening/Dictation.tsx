@@ -148,6 +148,14 @@ export function Dictation({
     if (!practice) refresh();
   }, [vocabulary, practice]);
   const units = Object.keys(vocabulary);
+  // Keep original corpus keys for drafts, history and wrong words.
+  const unitLabels = new Map<string, string>();
+  const chapters = groups.map((group, index) => {
+    const list = units.filter((key) => key.startsWith(group.id + "."));
+    list.forEach((key, i) => unitLabels.set(key, `${index + 1}.${i + 1}`));
+    return { ...group, list };
+  });
+  const unitLabel = (key: string) => unitLabels.get(key) ?? key;
   const latest = Object.keys(drafts).sort((a, b) =>
     (drafts[b].savedAt || "").localeCompare(drafts[a].savedAt || ""),
   )[0];
@@ -215,7 +223,7 @@ export function Dictation({
   const title = practice
     ? practice.chapter
       ? "单元 " +
-        chapter +
+        unitLabel(chapter) +
         " · " +
         (practice.draft.shuffle ? "乱序" : "顺序") +
         "听写"
@@ -225,7 +233,7 @@ export function Dictation({
       : book
         ? "错词本"
         : chapter
-          ? "单元 " + chapter
+          ? "单元 " + unitLabel(chapter)
           : "王陆语料库听写";
   const filled = drafts[next]?.values.filter((v) => v.trim()).length || 0;
   const topic = groups.find((g) => next.startsWith(g.id + "."))?.name;
@@ -325,7 +333,7 @@ export function Dictation({
             return (
               <div key={ch} className="wl-book-group">
                 <div className="wl-tools">
-                  <h2>单元 {ch}</h2>
+                  <h2>单元 {unitLabel(ch)}</h2>
                   <button
                     onClick={() =>
                       retry(
@@ -429,7 +437,7 @@ export function Dictation({
                 {latest ? "上次练习" : "建议从这里开始"}
               </div>
               <h2>
-                {topic} · 单元 {next}
+                {topic} · 单元 {unitLabel(next)}
               </h2>
               <div className="wl-meter">
                 <progress value={filled} max={vocabulary[next].length} />
@@ -471,8 +479,7 @@ export function Dictation({
             </span>
           </div>
           <div className="wl-groups">
-            {groups.map(({ id, name, hint }) => {
-              const list = units.filter((k) => k.startsWith(id + "."));
+            {chapters.map(({ id, name, hint, list }, index) => {
               const open = filter === id;
               return (
                 <div key={id}>
@@ -493,7 +500,7 @@ export function Dictation({
                     <span>
                       <strong>{name}</strong>
                       <small>
-                        第 {id} 章 · {hint}
+                        第 {index + 1} 章 · {hint}
                       </small>
                     </span>
                     <span className="wl-count">{list.length} 个单元</span>
@@ -509,7 +516,7 @@ export function Dictation({
                           top();
                         }}
                       >
-                        <strong>单元 {k}</strong>
+                        <strong>单元 {unitLabel(k)}</strong>
                         <span>{vocabulary[k].length} 词</span>
                         <span>
                           {drafts[k]
