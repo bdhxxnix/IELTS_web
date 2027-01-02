@@ -1,6 +1,17 @@
 "use client";
 import { useEffect, useRef, useState, useLayoutEffect } from "react";
-import { SpeakerHigh } from "@phosphor-icons/react/dist/ssr";
+import {
+  SpeakerHigh,
+  SkipBack,
+  SkipForward,
+  SlidersHorizontal,
+  ArrowsOut,
+  ArrowsIn,
+  X,
+  ArrowLeft,
+  Play,
+  Stop,
+} from "@phosphor-icons/react/dist/ssr";
 import { createPlayer } from "@/lib/dictation-audio";
 import {
   isOk,
@@ -14,9 +25,13 @@ import {
 
 const defaults = { auto: false, rate: 1, rep: 1, gap: 2, voice: "tts" };
 export function DictationPractice({
+  back,
+  title,
   session,
   finish,
 }: {
+  back: () => void;
+  title: string;
   session: Session;
   finish: (result: Attempt) => void;
 }) {
@@ -28,7 +43,7 @@ export function DictationPractice({
     ...defaults,
     ...load("audio", {}),
   }));
-  const [showSettings, setShowSettings] = useState(false);
+  const settingsDialog = useRef<HTMLDialogElement>(null);
   const [message, setMessage] = useState("");
   const [warning, setWarning] = useState("");
   const [playing, setPlaying] = useState(-1);
@@ -225,96 +240,138 @@ export function DictationPractice({
   return (
     <div className="wl-panel work" data-focus={focused}>
       <div className="wl-controls">
-        <div className="wl-tools">
-          <button
-            onClick={() => play(Math.max(0, active - 1))}
-            disabled={!active}
-          >
-            上一词
+        <div className="wl-session">
+          <button className="wl-back" onClick={back}>
+            <ArrowLeft weight="bold" size={17} />
+            返回
           </button>
-          <button onClick={() => play(active)}>重播 · F2</button>
+          <h1>{title}</h1>
           <button
-            onClick={() => play(active + 1)}
-            disabled={active === words.length - 1}
+            className="wl-quiet"
+            aria-pressed={focused}
+            onClick={() => setFocused(!focused)}
           >
-            下一词
+            {focused ? <ArrowsIn size={18} /> : <ArrowsOut size={18} />}
+            {focused ? "退出专注" : "专注"}
+          </button>
+        </div>
+        <div className="wl-player">
+          <button
+            aria-label="上一词"
+            title="上一词"
+            disabled={!active}
+            onClick={() => play(active - 1)}
+          >
+            <SkipBack weight="fill" size={17} />
+          </button>
+          <button className="primary" onClick={() => play(active)}>
+            <SpeakerHigh size={19} />
+            重播 <kbd>F2</kbd>
+          </button>
+          <button
+            aria-label="下一词"
+            title="下一词"
+            disabled={active === words.length - 1}
+            onClick={() => play(active + 1)}
+          >
+            <SkipForward weight="fill" size={17} />
           </button>
           <button
             aria-pressed={continuous}
             onClick={() => (continuous ? stop() : play(0, true))}
           >
+            {continuous ? (
+              <Stop size={15} weight="fill" />
+            ) : (
+              <Play size={15} weight="fill" />
+            )}
             {continuous ? "停止" : "连播"}
           </button>
+          <span>Enter 下一词 · 留空跳过</span>
           <button
-            aria-expanded={showSettings}
-            onClick={() => {
-              setShowSettings(!showSettings);
-              if (!showSettings && window.innerWidth <= 680)
-                window.scrollTo(0, 0);
-            }}
+            aria-haspopup="dialog"
+            onClick={() => settingsDialog.current?.showModal()}
           >
+            <SlidersHorizontal size={19} />
             设置
           </button>
         </div>
-        {showSettings && (
-          <div className="wl-tools">
-            {(["rate", "rep", "gap", "voice"] as const).map((key, i) => (
-              <label key={key}>
-                {["语速", "重复次数", "间隔（秒）", "发音"][i]}{" "}
-                <select
-                  value={settings[key]}
-                  onChange={(e) => {
-                    stop();
-                    const next = {
-                      ...settings,
-                      [key]:
-                        key === "voice"
-                          ? e.target.value
-                          : Number(e.target.value),
-                    };
-                    setSettings(next);
-                    save("audio", next);
-                  }}
-                >
-                  {(key === "rate"
-                    ? [0.75, 1, 1.25]
-                    : key === "voice"
-                      ? ["tts", "real"]
-                      : [1, 2, 3]
-                  ).map((x) => (
-                    <option key={x} value={x}>
-                      {x === "tts" ? "合成语音" : x === "real" ? "词典发音" : x}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-            <button
-              aria-pressed={settings.auto}
-              onClick={() => {
-                const next = { ...settings, auto: !settings.auto };
-                setSettings(next);
-                save("audio", next);
-              }}
-            >
-              自动发音{settings.auto ? "开" : "关"}
-            </button>
-            <button onClick={() => play(active, false, true)}>试听</button>
+        <dialog
+          ref={settingsDialog}
+          aria-label="听写设置"
+          className="wl-settings"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) settingsDialog.current?.close();
+          }}
+        >
+          <div>
+            <div className="wl-session">
+              <h2>听写设置</h2>
+              <button
+                aria-label="关闭设置"
+                onClick={() => settingsDialog.current?.close()}
+              >
+                <X size={19} />
+              </button>
+            </div>
+            <div className="wl-options">
+              {(["rate", "rep", "gap", "voice"] as const).map((key, i) => (
+                <label key={key}>
+                  {["语速", "重复次数", "间隔（秒）", "发音"][i]}{" "}
+                  <select
+                    value={settings[key]}
+                    onChange={(e) => {
+                      stop();
+                      const next = {
+                        ...settings,
+                        [key]:
+                          key === "voice"
+                            ? e.target.value
+                            : Number(e.target.value),
+                      };
+                      setSettings(next);
+                      save("audio", next);
+                    }}
+                  >
+                    {(key === "rate"
+                      ? [0.75, 1, 1.25]
+                      : key === "voice"
+                        ? ["tts", "real"]
+                        : [1, 2, 3]
+                    ).map((x) => (
+                      <option key={x} value={x}>
+                        {x === "tts"
+                          ? "合成语音"
+                          : x === "real"
+                            ? "词典发音"
+                            : x}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ))}
+              <button
+                aria-pressed={settings.auto}
+                onClick={() => {
+                  const next = { ...settings, auto: !settings.auto };
+                  setSettings(next);
+                  save("audio", next);
+                }}
+              >
+                自动发音{settings.auto ? "开" : "关"}
+              </button>
+              <button onClick={() => play(active, false, true)}>试听</button>
+            </div>
+            <h3>输入对齐 · 第 {active + 1} 词</h3>
+            <div className="wl-tools">
+              <button onClick={() => align(1)}>插空</button>
+              <button onClick={() => align(-1)}>上移</button>
+              <button disabled={!undo.current.length} onClick={() => align(0)}>
+                撤销对齐
+              </button>
+            </div>
           </div>
-        )}
-      </div>
-      <div className="wl-tools">
-        <span className="mr-auto text-sm text-slate-600">
-          Enter 下一词 · 留空可跳过
-        </span>
-        <button aria-pressed={focused} onClick={() => setFocused(!focused)}>
-          {focused ? "退出专注" : "专注模式"}
-        </button>
-        <button onClick={() => align(1)}>插空</button>
-        <button onClick={() => align(-1)}>上移</button>
-        <button disabled={!undo.current.length} onClick={() => align(0)}>
-          撤销对齐
-        </button>
+        </dialog>
       </div>
       {words.map((word, i) => (
         <div className="wl-row" key={i} data-active={active === i}>
@@ -325,7 +382,7 @@ export function DictationPractice({
           >
             <SpeakerHigh size={20} />
           </button>
-          <span className="text-sm text-slate-500">{i + 1}</span>
+          <span className="wl-num">{i + 1}</span>
           <input
             className="dictation-english"
             aria-label={"第 " + (i + 1) + " 个单词"}
@@ -379,7 +436,7 @@ export function DictationPractice({
         </div>
       ))}
       <footer className="wl-check">
-        <div className="flex-1 text-sm" role="status">
+        <div className="wl-status" role="status">
           {warning ||
             message ||
             (checked

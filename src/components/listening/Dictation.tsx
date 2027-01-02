@@ -1,4 +1,15 @@
 "use client";
+import {
+  CaretDown,
+  CaretRight,
+  Headphones,
+  BookOpen,
+  TextAa,
+  Quotes,
+  Stack,
+  Play,
+  BookmarkSimple,
+} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
@@ -14,6 +25,27 @@ import {
 import { DictationPractice } from "./DictationPractice";
 import "./dictation.css";
 
+const groups = [
+  {
+    id: "3",
+    name: "名词听写",
+    hint: "人物、物品与场所，注意单复数",
+    icon: BookOpen,
+  },
+  {
+    id: "4",
+    name: "形容词与副词",
+    hint: "辨别描述性词汇和词尾变化",
+    icon: TextAa,
+  },
+  {
+    id: "5",
+    name: "短语与搭配",
+    hint: "听清连续发音，练习多词拼写",
+    icon: Quotes,
+  },
+  { id: "11", name: "综合听写", hint: "混合练习单词与短语", icon: Stack },
+];
 export function Dictation({
   vocabulary,
 }: {
@@ -132,31 +164,40 @@ export function Dictation({
         : chapter
           ? "单元 " + chapter
           : "王陆语料库听写";
+  const filled = drafts[next]?.values.filter((v) => v.trim()).length || 0;
+  const topic = groups.find((g) => next.startsWith(g.id + "."))?.name;
   const home = !chapter && !book && !practice && !review;
   return (
     <section className="wl mx-auto max-w-7xl px-4 pb-16 pt-8 lg:px-8">
-      <header className="mb-6 flex flex-wrap items-center gap-4">
-        {home ? (
-          <Link className="wl-back" href="/listening/practice">
-            ← 返回听力练习
-          </Link>
-        ) : (
-          <button className="wl-back" onClick={back}>
-            ← 返回{practice || review ? (book ? "错词本" : "单元记录") : "章节"}
-          </button>
-        )}
-        <h1 className="text-2xl font-bold text-slate-950 sm:text-3xl">
-          {title}
-        </h1>
-        {home && (
-          <button className="ml-auto" onClick={() => setBook(true)}>
-            错词本 · {entries.length}
-          </button>
-        )}
-      </header>
+      {!practice && (
+        <header className="mb-6 flex flex-wrap items-center gap-4">
+          {home ? (
+            <Link className="wl-back" href="/listening/practice">
+              ← 返回听力练习
+            </Link>
+          ) : (
+            <button className="wl-back" onClick={back}>
+              ← 返回{review ? (book ? "错词本" : "单元记录") : "章节"}
+            </button>
+          )}
+          <h1 className="text-2xl font-bold text-slate-950 sm:text-3xl">
+            {title}
+          </h1>
+          {home && (
+            <button className="ml-auto" onClick={() => setBook(true)}>
+              <BookmarkSimple size={18} /> 错词本 · {entries.length}
+            </button>
+          )}
+        </header>
+      )}
       {warning && <p role="alert">{warning}</p>}
       {practice ? (
-        <DictationPractice session={practice} finish={finish} />
+        <DictationPractice
+          back={back}
+          title={title}
+          session={practice}
+          finish={finish}
+        />
       ) : review ? (
         <div className="wl-panel">
           <h2>
@@ -294,61 +335,104 @@ export function Dictation({
         </div>
       ) : (
         <>
-          <div className="wl-panel flex flex-wrap items-center justify-between gap-4">
-            <div>
+          <div className="wl-resume">
+            <div className="wl-feature">
+              <div className="wl-caption">
+                <Headphones size={19} weight="bold" />
+                {latest ? "上次练习" : "建议从这里开始"}
+              </div>
               <h2>
-                {latest ? "上次练习" : "推荐练习"} · 单元 {next}
+                {topic} · 单元 {next}
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                {latest
-                  ? "已填 " + drafts[next].values.filter(Boolean).length + " / "
-                  : ""}
-                {vocabulary[next].length} 词　·　已完成{" "}
-                {units.filter((ch) => history[ch]?.length).length} /{" "}
-                {units.length} 个单元
-              </p>
+              <div className="wl-meter">
+                <progress value={filled} max={vocabulary[next].length} />
+                {filled} / {vocabulary[next].length} 词
+              </div>
             </div>
+            <svg aria-hidden="true" viewBox="0 0 240 94" className="wl-wave">
+              {Array.from({ length: 40 }, (_, i) => {
+                const h =
+                  5 +
+                  Math.abs(Math.sin(i * 1.82)) *
+                    Math.sin((i * Math.PI) / 40) ** 2 *
+                    (55 + 30 * Math.cos(i * 0.47));
+                return (
+                  <rect
+                    key={i}
+                    x={6 * i}
+                    width="3.5"
+                    rx="2"
+                    y={(94 - h) / 2}
+                    height={h}
+                  />
+                );
+              })}
+            </svg>
             <button
               className="primary"
               onClick={() => start(next, false, !!latest)}
             >
-              {latest ? "继续" : "开始"}听写 →
+              <Play weight="fill" size={16} />
+              {latest ? "继续" : "开始"}听写
             </button>
           </div>
-          <nav className="wl-tools" aria-label="筛选章节">
-            {["", ...new Set(units.map((k) => k.split(".")[0]))].map((n) => (
-              <button
-                key={n}
-                aria-pressed={filter === n}
-                onClick={() => setFilter(n)}
-              >
-                {n ? "第 " + n + " 章" : "全部"}
-              </button>
-            ))}
-          </nav>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {units
-              .filter((k) => !filter || k.startsWith(filter + "."))
-              .map((k) => (
-                <button
-                  key={k}
-                  className="unit"
-                  onClick={() => {
-                    setChapter(k);
-                    top();
-                  }}
-                >
-                  <strong className="block text-lg">单元 {k}</strong>
-                  <span className="mt-2 block text-sm text-slate-600">
-                    {vocabulary[k].length} 词
-                    {drafts[k]
-                      ? " · 继续练习"
-                      : history[k]?.length
-                        ? " · 上次 " + history[k].at(-1)?.pct + "%"
-                        : ""}
-                  </span>
-                </button>
-              ))}
+          <div className="wl-heading">
+            <h2>按章节练习</h2>
+            <span>
+              已完成 {units.filter((ch) => history[ch]?.length).length} /{" "}
+              {units.length} 个单元
+            </span>
+          </div>
+          <div className="wl-groups">
+            {groups.map(({ id, name, hint, icon: Icon }) => {
+              const list = units.filter((k) => k.startsWith(id + "."));
+              const open = filter === id;
+              return (
+                <div key={id}>
+                  <button
+                    className="wl-group"
+                    aria-expanded={open}
+                    aria-controls={"units-" + id}
+                    onClick={() => setFilter(open ? "" : id)}
+                  >
+                    <span className="wl-symbol">
+                      <Icon size={23} />
+                    </span>
+                    <span>
+                      <strong>{name}</strong>
+                      <small>
+                        第 {id} 章 · {hint}
+                      </small>
+                    </span>
+                    <span className="wl-count">{list.length} 个单元</span>
+                    <CaretDown size={17} />
+                  </button>
+                  <div id={"units-" + id} hidden={!open}>
+                    {list.map((k) => (
+                      <button
+                        key={k}
+                        className="wl-unit"
+                        onClick={() => {
+                          setChapter(k);
+                          top();
+                        }}
+                      >
+                        <strong>单元 {k}</strong>
+                        <span>{vocabulary[k].length} 词</span>
+                        <span>
+                          {drafts[k]
+                            ? "已填 " + drafts[k].values.filter(Boolean).length
+                            : history[k]?.length
+                              ? "上次 " + history[k].at(-1)?.pct + "%"
+                              : "未练习"}
+                        </span>
+                        <CaretRight size={16} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </>
       )}
