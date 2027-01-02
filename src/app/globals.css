@@ -262,7 +262,7 @@ html[data-theme="dark"] .guides > details[open] > summary,html[data-theme="dark"
 .exam button:hover { color:#173fae; background:#eef3ff; }
 .exam-sections { min-height:50px; background:#fff; }
 .exam-sections button[aria-pressed=true]:not(.source-switch) { box-shadow:inset 0 -2px 0 #244bc8; }
-.exam-work > div { font-family:var(--font-sans); line-height:1.78; }
+.exam-work > div, .listening-questions, .dictation-english { font:400 var(--type, 17px)/1.72 Arial, sans-serif; }
 .exam-reference { background:#fff; }
 .exam-responses { background:#fcfdff; }
 .exam-work .exam-heading { color:#173f9e; font-size:1.12em; letter-spacing:-.015em; }
@@ -476,3 +476,11 @@ html[data-theme="dark"] .subject :is(.subject-name, .subject-action) { color: va
   .home-shell .welcome { padding: 28px 20px 12px; }
   .welcome .welcome-actions { gap: 12px; margin-top: 18px; }
 }
+
+[data-listening-card] { --rule:var(--line); --accent:#244bc8; container-type:inline-size; scroll-margin-top:84px; }
+[data-listening-card] .exam-footer {display:flex;align-items:center;gap:10px;padding:14px 0 0;background:transparent}
+[data-listening-card] .exam-numbers {display:flex;flex-wrap:wrap}
+[data-listening-card] .field-control {max-width:100%}
+[data-listening-card] .field-control input {min-width:0}
+[data-listening-card] h3 {font-size:18px}
+[data-listening-card] button {font-size:14px}

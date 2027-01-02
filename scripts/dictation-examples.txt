@@ -1,0 +1,65 @@
+ideal|a|ideally idealise idealistic|The shallow bay is ideal for beginners learning to sail.
+extinct|a|extinction|The species became extinct when its last breeding ground disappeared.
+punctual|a|punctually punctuality|Please be punctual as the tour starts at nine sharp.
+prolific|a|prolifically|The prolific author published three novels in a single year.
+latin|na|Latinate Latinise|Many scientific names come from Latin.
+agricultural|a|agriculture agriculturally|The new railway crosses a large area of agricultural land.
+athletic|a|athlete athletics athletically|Swimming helped her improve her athletic performance.
+labor-consuming|a|labor consume consumption|Sorting the samples by hand was a labor-consuming task.
+exotic|a|exotically exoticism|The greenhouse contains exotic plants from tropical islands.
+children's|n|child children childhood|The children's library is on the ground floor.
+coastal|a|coast coastline|The coastal path is closed during high tide.
+bananas|n|banana|We bought a bunch of bananas at the market.
+interruption|n|interrupt uninterrupted|The lecture continued without interruption.
+cattle|n||The farmer moved the cattle to higher ground before the flood.
+determination|n|determine determined|Her determination helped her finish the course.
+permission|n|permit permissible|Visitors need permission to take photographs inside the museum.
+digestive|a|digest digestion|Fibre helps keep the digestive system healthy.
+comprehensive|a|comprehensively comprehensiveness|The guide offers a comprehensive list of local services.
+pregnant|a|pregnancy|The clinic offers free classes for pregnant women.
+damp|a|dampen dampness|The towels were still damp after an hour in the sun.
+obvious|a|obviously|The cause of the delay was not immediately obvious.
+vocal|a|vocally vocalist|Local residents were vocal in their opposition to the plan.
+complex|a|complexity|The diagram explains a complex process in simple steps.
+stable|a|stability stabilise|Water temperatures remained stable throughout the experiment.
+natural|a|nature naturally|The reading room has plenty of natural light.
+beneficial|a|benefit beneficially|Short breaks are beneficial for concentration.
+insufficient|a|insufficiently insufficiency sufficient|There was insufficient evidence to support the theory.
+vertical|a|vertically|Draw a vertical line through the centre of the circle.
+portable|a|portability|You can borrow a portable recorder from reception.
+thriving|a|thrive|The village has a thriving fishing industry.
+objective|an|objectively objectivity|The researchers needed an objective measure of progress.
+enthusiastic|a|enthusiasm enthusiast enthusiastically|The students were enthusiastic about the field trip.
+sensitive|a|sensitivity sensitively|These instruments are sensitive to changes in temperature.
+influential|a|influence|Her research was influential in shaping public policy.
+aggressive|a|aggression aggressively|The birds become aggressive during the breeding season.
+compulsory|a|compulsorily compulsion|Attendance at the safety briefing is compulsory.
+innovative|a|innovate innovation|The team developed an innovative way to filter water.
+household|na|householder|The survey recorded household spending on transport.
+grateful|a|gratitude gratefully|We are grateful for your help with the survey.
+contributory|a|contribute contribution contributor|Poor visibility was a contributory factor in the accident.
+packaging|n|pack package|The company uses recycled paper for its packaging.
+stylish|a|style stylishly|The hotel has a stylish rooftop restaurant.
+invalid|a|valid invalidate|The ticket is invalid after six o'clock.
+imaginable|a|imagine imagination|The shop sells every imaginable type of bicycle.
+administrative|a|administration administer administrator|The post involves a range of administrative duties.
+steady|a|steadily steadiness|There has been a steady rise in visitor numbers.
+standard|na|standardise standardisation|Breakfast is included in the standard room rate.
+automatic|a|automatically automation|The building has automatic doors at both entrances.
+cautious|a|caution cautiously|The researchers were cautious about drawing conclusions.
+occasional|a|occasion occasionally|Expect occasional showers along the coast.
+durable|a|durability|The seats are covered in a durable fabric.
+permanent|a|permanently permanence|The museum has a permanent exhibition on local history.
+surprising|a|surprise surprisingly|The survey produced some surprising results.
+valuable|a|value valuation|Volunteering gave her valuable work experience.
+confusing|a|confuse confusion|Several visitors found the signs confusing.
+subjective|a|subjectively subjectivity|The assessment relies on subjective judgements.
+partly|r|part partial partially|The project was partly funded by the university.
+underground|ar||The new station has an underground car park.
+medium|an||The jacket is available in small, medium and large.
+accountable|a|accountability|The committee is accountable to its members.
+commercial|a|commerce commercially|The harbour is still used for commercial fishing.
+reflective|a|reflect reflection|Cyclists should wear reflective clothing at night.
+implement|v|implementation|The council plans to implement the changes in June.
+permanently|r|permanent permanence|The old entrance has been permanently closed.
+electronically|r|electronic electronics|All applications must be submitted electronically.

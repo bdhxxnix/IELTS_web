@@ -1,0 +1,6 @@
+类别,音频文件,开始秒,结束秒,题面,标准答案,其他可接受写法,首错提示,录音原文
+字母,示例.mp3,0,4,Booking code,BPJ,,注意开头两个辅音的送气差异,"B, P, J."
+姓名,示例.mp3,5,12,Surname,Bennett,,留意中间和末尾的双写,"Bennett. That's B, E, double N, E, double T."
+地名,示例.mp3,13,19,Street name (___ Road),Millbrook,,只填 Road 前的部分,"Millbrook Road. M, I, double L, B, R, double O, K."
+时间,示例.mp3,20,28,Final appointment time (p.m.),3:45,03:45|15:45,注意说话人最后改成的时间,"Let's say half past three. Actually, make that a quarter to four."
+数字,示例.mp3,29,34,Number of tickets,30,,留意更正后的数字,"Thirteen? Sorry, thirty tickets."
