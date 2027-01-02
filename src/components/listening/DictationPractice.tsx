@@ -212,7 +212,6 @@ export function DictationPractice({
           mean: word.m,
           chap: old?.chap || chapter,
           n: (old?.n || 0) + 1,
-          d: new Date().toLocaleDateString("zh-CN"),
         };
         errors.current.add(i);
       }

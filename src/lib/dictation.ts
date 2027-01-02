@@ -49,7 +49,6 @@ export type Entry = {
   mean: string;
   chap: string;
   n: number;
-  d: string;
 };
 export type Draft = {
   shuffle: boolean;

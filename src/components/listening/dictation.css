@@ -79,7 +79,7 @@ html[data-theme="dark"] .wl {
   padding: 14px 0;
   overflow-wrap: anywhere;
 }
-.wl-line :last-child {
+.wl-line > :last-child {
   margin-left: auto;
 }
 .wl progress {
@@ -498,5 +498,241 @@ html[data-theme="dark"] .wl .text-emerald-700 {
   }
   .wl-resume button {
     width: 100%;
+  }
+}
+.wl-cover {
+  width: 100px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: none;
+}
+.wl-unit-page {
+  display: grid;
+  gap: 16px;
+}
+.wl-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+  padding: 0 0 0 26px;
+}
+.wl-banner img {
+  width: 34%;
+  height: 148px;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 35%);
+}
+.wl-banner .wl-tools {
+  margin-bottom: 0;
+}
+.wl button.wl-shuffle {
+  background: #f4efff;
+  color: #6736aa;
+  border-color: #ded0fa;
+}
+.wl .wl-history button,
+.wl button.wl-shuffle:hover {
+  background: #e5f7f1;
+  color: #066857;
+  border-color: #bbe7d9;
+}
+.wl-history h2 {
+  margin-bottom: 16px;
+}
+.wl-history .wl-line {
+  gap: 18px;
+  color: var(--muted);
+}
+.wl-history strong {
+  font-size: 17px;
+  color: var(--teal);
+}
+.wl {
+  --teal: #067763;
+  --purple: #7544b9;
+  --orange: #ad4a0c;
+}
+html[data-theme="dark"] .wl {
+  --teal: #66d4b7;
+  --purple: #c6a7ff;
+  --orange: #ffb679;
+}
+.wl-stats .wl-heading {
+  margin: 0 0 18px;
+}
+.wl-stats dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: var(--muted);
+  text-align: center;
+}
+.wl-stats dl > div + div {
+  border-left: 1px solid var(--rule);
+}
+.wl-stats dd {
+  font-size: 26px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.wl-stats dl > div:nth-child(2) dd {
+  color: var(--purple);
+}
+.wl-stats dl > div:last-child dd {
+  color: var(--teal);
+}
+.wl-stats p {
+  margin-top: 22px;
+  text-align: center;
+  color: var(--muted);
+}
+.wl-chart {
+  position: relative;
+  margin: 46px 12px 35px 50px;
+  height: 122px;
+  color: var(--blue);
+}
+.wl-chart svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  overflow: visible;
+}
+.wl-gridline {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--rule);
+}
+.wl-gridline span {
+  position: absolute;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 12px;
+}
+.wl-plot {
+  position: absolute;
+  height: 100%;
+  top: 0;
+}
+.wl-plot strong {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border: 2px solid var(--paper);
+}
+.wl-plot span,
+.wl-plot small {
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+}
+.wl-plot span {
+  bottom: 11px;
+  background: var(--paper);
+}
+.wl-plot small {
+  top: calc(100% + 12px);
+  color: var(--muted);
+}
+.wl-line:has(.wl-term) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(70px, 0.6fr);
+  gap: 14px;
+}
+.wl-term > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wl-term strong {
+  font:
+    600 17px/1.4 Arial,
+    sans-serif;
+}
+.wl-term button {
+  color: var(--blue);
+  background: var(--tint);
+  border: 0;
+  min-height: 36px;
+  width: 36px;
+  flex: none;
+  border-radius: 50%;
+  padding: 0;
+}
+.wl-term button[aria-pressed="true"] {
+  background: #244bc8;
+  color: white;
+}
+.wl-ipa {
+  font:
+    400 16px/1.55 "DejaVu Sans",
+    "Segoe UI",
+    "Arial Unicode MS",
+    Arial,
+    sans-serif;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.wl-errors {
+  color: var(--orange);
+  font-weight: 600;
+}
+@media (max-width: 680px) {
+  .wl-cover {
+    width: 62px;
+    height: 56px;
+  }
+  .wl-banner {
+    padding: 0;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .wl-banner img {
+    width: 100%;
+    height: 100px;
+    mask-image: none;
+  }
+  .wl-banner > div {
+    padding: 0 14px 14px;
+  }
+  .wl-banner button {
+    padding: 7px 10px;
+  }
+  .wl-stats dd {
+    font-size: 21px;
+  }
+  .wl-stats dt {
+    font-size: 13px;
+  }
+  .wl-chart {
+    margin-inline: 38px 6px;
+  }
+  .wl-plot small {
+    font-size: 11px;
+  }
+  .wl-chart:has(.wl-plot:nth-last-child(5))
+    .wl-plot:nth-last-child(even)
+    :is(small, span) {
+    display: none;
+  }
+  .wl-line:has(.wl-term) {
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+  }
+  .wl-line:has(.wl-term) > :nth-child(2) {
+    grid-row: 2;
+  }
+  .wl-line:has(.wl-term) > :last-child {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 100px;
   }
 }

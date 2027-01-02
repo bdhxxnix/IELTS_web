@@ -6,6 +6,10 @@
 > **Design Read:** "Reading this as: premium SaaS landing + diagnostic platform for Chinese university students, with a bright academic-modern language, blue gradient hero, bold orange section anchors, white card-based content, and restrained motion."
 
 ---
+## 学习界面设计原则
+
+平衡练习效率与趣味性，以帮助学生持续回访、完成练习和复习错题为目标。优先保证开始、继续、返回、重播和检查随手可用。章节使用轻量风景图帮助辨认，答题区保持安静。用稳定的颜色区分操作和指标，同时保留文字或图标。趋势只使用真实记录，数据不足时明确说明。评估留存时同时关注复练完成率和下次独立答对率，避免用点击量代替学习效果。
+
 
 ## 0. DIAL CONFIGURATION
 

@@ -3,15 +3,18 @@ import {
   CaretDown,
   CaretRight,
   Headphones,
-  BookOpen,
-  TextAa,
-  Quotes,
-  Stack,
+  SpeakerHigh,
+  Stop,
+  Shuffle,
+  ListNumbers,
   Play,
   BookmarkSimple,
 } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { createPlayer } from "@/lib/dictation-audio";
+import { pronunciation } from "@/lib/dictation-ipa";
+import { DictationStats } from "./DictationStats";
+import { useState, useEffect, useRef } from "react";
 import {
   load,
   save,
@@ -30,21 +33,18 @@ const groups = [
     id: "3",
     name: "名词听写",
     hint: "人物、物品与场所，注意单复数",
-    icon: BookOpen,
   },
   {
     id: "4",
     name: "形容词与副词",
     hint: "辨别描述性词汇和词尾变化",
-    icon: TextAa,
   },
   {
     id: "5",
     name: "短语与搭配",
     hint: "听清连续发音，练习多词拼写",
-    icon: Quotes,
   },
-  { id: "11", name: "综合听写", hint: "混合练习单词与短语", icon: Stack },
+  { id: "11", name: "综合听写", hint: "混合练习单词与短语" },
 ];
 export function Dictation({
   vocabulary,
@@ -57,7 +57,64 @@ export function Dictation({
   const [practice, setPractice] = useState<Session>();
   const [review, setReview] = useState<Attempt>();
   const [all, setAll] = useState(false);
-  const [recent, setRecent] = useState(false);
+  const [alphabetical, setAlphabetical] = useState(false);
+  const player = useRef<ReturnType<typeof createPlayer> | null>(null);
+  const [playing, setPlaying] = useState("");
+  const [audioError, setAudioError] = useState("");
+  const sequence = useRef(0);
+  useEffect(() => {
+    setPlaying("");
+    setAudioError("");
+    return () => {
+      sequence.current++;
+      player.current?.dispose();
+      player.current = null;
+    };
+  }, [book, review, practice]);
+  async function speak(word: string, id: string) {
+    const request = ++sequence.current;
+    setAudioError("");
+    if (playing === id) {
+      player.current?.stop();
+      setPlaying("");
+      return;
+    }
+    setPlaying(id);
+    player.current ??= createPlayer(() => {});
+    const { voice, rate } = load("audio", { voice: "tts", rate: 1 });
+    const ok = await player.current
+      .play(word, { voice, rate })
+      .catch(() => false);
+    if (request === sequence.current) {
+      setPlaying("");
+      if (!ok) setAudioError(id);
+    }
+  }
+  function term(word: string, phon: string, id: string) {
+    return (
+      <div className="wl-term">
+        <div>
+          <strong lang="en">{word}</strong>
+          <button
+            type="button"
+            aria-label={(playing === id ? "停止朗读 " : "朗读 ") + word}
+            aria-pressed={playing === id}
+            onClick={() => speak(word, id)}
+          >
+            {playing === id ? (
+              <Stop size={16} weight="fill" />
+            ) : (
+              <SpeakerHigh size={19} />
+            )}
+          </button>
+        </div>
+        <span className="wl-ipa" lang="en-fonipa">
+          {pronunciation(word, phon)}
+        </span>
+        {audioError === id && <small role="status">播放失败，请重试</small>}
+      </div>
+    );
+  }
   const [history, setHistory] = useState<Record<string, Attempt[]>>({});
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [errors, setErrors] = useState<Record<string, Entry>>({});
@@ -91,7 +148,7 @@ export function Dictation({
   const next = latest || units.find((ch) => !history[ch]?.length) || units[0];
   const records = history[chapter] || [];
   const entries = Object.values(errors).sort((a, b) =>
-    recent ? Date.parse(b.d) - Date.parse(a.d) : b.n - a.n,
+    alphabetical ? a.word.localeCompare(b.word, "en") : b.n - a.n,
   );
   function top() {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -223,8 +280,7 @@ export function Dictation({
           {!all && !review.wrong.length && <p>全部正确！</p>}
           {(all ? review.all : review.wrong)?.map((item, i) => (
             <div className="wl-line" key={i}>
-              <strong className="dictation-english">{item.w}</strong>
-              <span>{item.p}</span>
+              {term(item.w, item.p, String(i))}
               <span>{item.m}</span>
               {item.ok ? (
                 "✓"
@@ -249,8 +305,8 @@ export function Dictation({
                 >
                   练习全部错词
                 </button>
-                <button onClick={() => setRecent(!recent)}>
-                  按{recent ? "错误次数" : "最近日期"}排序
+                <button onClick={() => setAlphabetical(!alphabetical)}>
+                  按{alphabetical ? "错误次数" : "字母"}排序
                 </button>
               </>
             ) : (
@@ -275,12 +331,9 @@ export function Dictation({
                 </div>
                 {group.map((e) => (
                   <div className="wl-line" key={e.word}>
-                    <strong className="dictation-english">{e.word}</strong>
-                    <span>{e.phon}</span>
+                    {term(e.word, e.phon, e.word)}
                     <span>{e.mean}</span>
-                    <span>
-                      错 {e.n} 次 · {e.d}
-                    </span>
+                    <span className="wl-errors">错 {e.n} 次</span>
                   </div>
                 ))}
               </div>
@@ -288,50 +341,75 @@ export function Dictation({
           })}
         </div>
       ) : chapter ? (
-        <div className="wl-panel">
-          <h2>
-            {vocabulary[chapter].length} 词 · 已练 {records.length} 次
-          </h2>
-          <div className="wl-tools">
-            {drafts[chapter] && (
-              <button
-                className="primary"
-                onClick={() => start(chapter, false, true)}
-              >
-                继续听写 · 已填 {drafts[chapter].values.filter(Boolean).length}
-              </button>
-            )}
-            <button
-              className={drafts[chapter] ? "" : "primary"}
-              onClick={() => start(chapter)}
-            >
-              顺序听写
-            </button>
-            <button onClick={() => start(chapter, true)}>乱序听写</button>
-          </div>
-          {records
-            .slice()
-            .reverse()
-            .map((r) => (
-              <div key={r.n} className="wl-line">
-                <b>第 {r.n} 次</b>
-                {new Date(r.date).toLocaleDateString()} ·{" "}
-                {r.mode === "shuffle" ? "乱序" : "顺序"}
-                <progress value={r.pct} max="100" />
-                {r.correct} / {r.total} · {r.pct}%
-                {r.wrong && (
+        <div className="wl-unit-page">
+          <div className="wl-panel wl-banner">
+            <div>
+              <h2>
+                {groups.find((g) => chapter.startsWith(g.id + "."))?.name} ·{" "}
+                {vocabulary[chapter].length} 词
+              </h2>
+              <div className="wl-tools">
+                {drafts[chapter] && (
                   <button
-                    onClick={() => {
-                      setReview(r);
-                      setAll(false);
-                      top();
-                    }}
+                    className="primary"
+                    onClick={() => start(chapter, false, true)}
                   >
-                    查看批改
+                    继续听写 · 已填{" "}
+                    {drafts[chapter].values.filter(Boolean).length}
                   </button>
                 )}
+                <button
+                  className={drafts[chapter] ? "" : "primary"}
+                  onClick={() => start(chapter)}
+                >
+                  <ListNumbers size={18} />
+                  顺序听写
+                </button>
+                <button
+                  className="wl-shuffle"
+                  onClick={() => start(chapter, true)}
+                >
+                  <Shuffle size={18} />
+                  乱序听写
+                </button>
               </div>
-            ))}
+            </div>
+            <img
+              alt=""
+              src={"/IELTS_web/dictation/" + chapter.split(".")[0] + ".webp"}
+            />
+          </div>
+          <DictationStats records={records} />
+          {!!records.length && (
+            <div className="wl-panel wl-history">
+              <h2>练习记录</h2>
+              {records
+                .slice()
+                .reverse()
+                .map((r) => (
+                  <div key={r.n} className="wl-line">
+                    <b>第 {r.n} 次</b>
+                    {new Date(r.date).toLocaleDateString("zh-CN")} ·{" "}
+                    {r.mode === "shuffle" ? "乱序" : "顺序"}
+                    <span>
+                      答对 {r.correct} / {r.total}
+                    </span>
+                    <strong>{r.pct}%</strong>
+                    {r.wrong && (
+                      <button
+                        onClick={() => {
+                          setReview(r);
+                          setAll(false);
+                          top();
+                        }}
+                      >
+                        查看批改
+                      </button>
+                    )}
+                  </div>
+                ))}
+            </div>
+          )}
         </div>
       ) : (
         <>
@@ -384,7 +462,7 @@ export function Dictation({
             </span>
           </div>
           <div className="wl-groups">
-            {groups.map(({ id, name, hint, icon: Icon }) => {
+            {groups.map(({ id, name, hint }) => {
               const list = units.filter((k) => k.startsWith(id + "."));
               const open = filter === id;
               return (
@@ -395,9 +473,14 @@ export function Dictation({
                     aria-controls={"units-" + id}
                     onClick={() => setFilter(open ? "" : id)}
                   >
-                    <span className="wl-symbol">
-                      <Icon size={23} />
-                    </span>
+                    <img
+                      alt=""
+                      className="wl-cover"
+                      width="100"
+                      height="56"
+                      loading="lazy"
+                      src={"/IELTS_web/dictation/" + id + ".webp"}
+                    />
                     <span>
                       <strong>{name}</strong>
                       <small>
