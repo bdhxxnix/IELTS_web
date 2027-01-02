@@ -47,4 +47,20 @@ Use `main` for integration and releases. Before editing, check the current branc
 - `speaking` for speaking lessons and practice.
 - `accounts` for login, profiles, classroom management, and account sync.
 
-Start each area from the latest integrated changes. Keep shared code changes with the feature that requires them. Split independent changes across their respective branches and merge verified work into `main`. Use separate Git worktrees for concurrent work.
+Start each area from the latest integrated changes. Keep shared code changes with the feature that requires them. Split independent changes across their respective branches. Leave completed and tested work on its feature branch for user review. Only merge into `main` after the user has reviewed the changes and explicitly authorized the merge. Use separate Git worktrees for concurrent work.
+
+## PRD 与开发流程（所有分支）
+
+- 开发前先读取 [网站总体 PRD](docs/overall-requirements.md)，再按父到子的顺序读取相关模块和页面 PRD。所有分支（包括已有分支）开始新任务前先取得 main 最新的 AGENTS.md 和相关 PRD；跨模块变更需覆盖每条相关需求链。
+- 文档树为 docs/overall-requirements.md → docs/<模块>/README.md → docs/<模块>/<页面>.md。模块使用 landing-page、listening、reading、writing、speaking、accounts 等目录。全局规范放 docs/design-system/，历史截图放 docs/design-history/。子文档链接直接父文档，注明适用路由、状态、版本和继承的验收编号。
+- 缺少子 PRD 时以最近已存在的父 PRD 为依据，在实现新功能或改变交互前补齐相关需求。子 PRD 细化父级规则；发生冲突时遵循用户最新明确要求，同步修订受影响的父子文档，未明确的冲突提请确认。
+- 按总 PRD 第 7 节模板记录流程、设计稿、响应式、异常状态与验收用例。交付时逐项说明对应 PRD、验收证据与未验证项。原型和参考素材不等于验收通过。
+- 首页与跨页动效使用 animation 分支。功能与文档变更按范围提交，合并到 main 仍须用户明确授权。
+
+## 待开发清单
+
+1. 对照原题，补齐听力题目中缺少的加粗格式，确保加粗范围与原题一致。
+2. 在网站各页面适当加入与内容相关的图片素材，让整个网站更生动、灵动。
+3. 在雅思写作批改中分别展示四项得分：任务完成情况（Task 1）或任务回应（Task 2）、连贯与衔接、词汇资源、语法多样性与准确性。
+4. 为页面切换和练习互动增加更多动效，提升网站的可玩性和观赏性。
+5. 在听力和阅读练习中加入语法检查功能。
