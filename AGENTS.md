@@ -64,3 +64,48 @@ Start each area from the latest integrated changes. Keep shared code changes wit
 3. 在雅思写作批改中分别展示四项得分：任务完成情况（Task 1）或任务回应（Task 2）、连贯与衔接、词汇资源、语法多样性与准确性。
 4. 为页面切换和练习互动增加更多动效，提升网站的可玩性和观赏性。
 5. 在听力和阅读练习中加入语法检查功能。
+
+## Publish the full site to GitHub Pages
+
+Production is https://andyielts.top/IELTS_web/ from the root of `gh-pages`. A push to `main` alone does not confirm publication. The custom workflow may be blocked even when the branch-based Pages build works. For an authorized full release, push reviewed source to `main` first. From the repository root with Node 22, installed dependencies and the production public key in the root `.env.local`, run in Bash (use fresh temporary worktrees, leave unrelated edits alone):
+
+```bash
+set -euo pipefail
+root=$PWD
+git fetch origin main gh-pages
+src=$(mktemp -d)
+site=$(mktemp -d)
+git worktree add --detach "$src" origin/main
+git worktree add --no-checkout "$site" gh-pages
+test "$(git rev-parse gh-pages)" = "$(git rev-parse origin/gh-pages)"
+ln -s "$root/node_modules" "$src/node_modules"
+grep '^NEXT_PUBLIC_CLOUDBASE_KEY=' "$root/.env.local" > "$src/.env.local"
+cd "$src"
+export PAGES_ORIGIN=https://andyielts.top
+release=$(git rev-parse --short HEAD)
+npm test
+npm run build
+npm run package:pages
+cd "$site"
+git restore --source=HEAD --staged --worktree -- . ':(exclude)IELTS_web/**'
+cp -a "$src/pages-dist/." .
+test "$(cat CNAME)" = andyielts.top
+test -f .nojekyll
+test -s IELTS_web/listening/dictation.html
+git add -f -- IELTS_web IELTS_web.txt index.html .nojekyll
+git diff --cached --stat | tail
+git commit -qm "Publish full site from main $release"
+git push origin gh-pages
+git rev-parse HEAD
+```
+
+Use the packaged tree for per-page CSP hashes. Preserve root redirects and CNAME. Never publish raw `out/`, env files or source. If branch tips differ, reconcile before publishing without force. Check the **pages build and deployment** run for the pushed `gh-pages` SHA at https://github.com/bdhxxnix/IELTS_web/actions. After success verify live bytes, including changed routes (retry after CDN propagation if stale):
+
+```bash
+for page in index listening/dictation listening/real-exam reading writing speaking account; do
+  curl -fsSL "$PAGES_ORIGIN/IELTS_web/$page.html?release=$(git rev-parse HEAD)" | cmp - "IELTS_web/$page.html"
+done
+cd "$root"
+git worktree remove "$site"
+git worktree remove "$src"
+```
